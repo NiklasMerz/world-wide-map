@@ -14,7 +14,7 @@ export function renderLegend(index: MapIndex) {
   const a = index.activity;
   const hills =
     a?.source === 'github'
-      ? `Hills show where specs are busy: commits and updated issues in each spec's GitHub repo over the
+      ? `Hills show where specs are busy: commits and updated issues and pull requests in each spec's GitHub repo over the
          <strong>${a.windowDays} days to ${formatDate(a.fetchedAt)}</strong>, added up for the specs nearby.
          For specs that share a repo, only their own folder and label count.`
       : `Hills show how often specs nearby are referenced by other specs (no GitHub data in this build).`;

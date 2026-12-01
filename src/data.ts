@@ -22,11 +22,13 @@ export interface NodeInfo {
 export interface SpecActivity {
   repo: string;
   commits: number;
+  /** issues and pull requests updated in the window */
   issues: number;
-  commitScope: 'repo' | 'path' | 'shared';
-  issueScope: 'repo' | 'label' | 'shared';
-  path?: string;
-  label?: string;
+  commitScope: 'repo' | 'path' | 'file' | 'remainder' | 'shared';
+  issueScope: 'repo' | 'label' | 'remainder' | 'shared' | 'unattributed';
+  paths?: string[];
+  labels?: string[];
+  mainSpec?: string;
 }
 export interface ActivityMeta {
   source: 'github' | 'references';

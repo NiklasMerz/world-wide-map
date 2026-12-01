@@ -94,20 +94,26 @@ export class Panel {
     const window = `${meta.windowDays} days to ${formatDate(meta.fetchedAt)}`;
     if (!a) return `<h3>Activity</h3><p class="meta">No GitHub repo known for this spec, so it adds nothing to the hills.</p>`;
     const repo = esc(a.repo.replace('https://github.com/', ''));
+    const code = (xs?: string[]) => (xs ?? []).map((x) => `<code>${esc(x)}</code>`).join(', ');
+    const main = a.mainSpec ? this.index.nodes[a.mainSpec]?.label ?? a.mainSpec : '';
     const commits = {
       repo: `in ${repo}`,
-      path: `touching <code>${esc(a.path)}</code> in ${repo}`,
+      path: `touching ${code(a.paths)} in ${repo}`,
+      file: `touching ${code(a.paths)} in ${repo}`,
+      remainder: `in ${repo}, not counting the folders of the other specs in it`,
       shared: `estimated: an even share of ${repo}, which holds several specs`,
     }[a.commitScope];
     const issues = {
       repo: `in ${repo}`,
-      label: `labelled <code>${esc(a.label)}</code>`,
-      shared: `estimated: an even share of ${repo}'s issues, which has no label for this spec`,
+      label: `labelled ${code(a.labels)}`,
+      remainder: `in ${repo}, not counting those labelled for the other specs in it`,
+      shared: `estimated: an even share of ${repo}, which has no label for this spec`,
+      unattributed: `can't be told apart from ${esc(main)}'s in ${repo}, so they count there`,
     }[a.issueScope];
     return `<h3>Activity, last ${window}</h3>
       <ul class="activity">
         <li><strong>${a.commits}</strong> commits ${commits}</li>
-        <li><strong>${a.issues}</strong> issues updated, ${issues}</li>
+        <li>${a.issueScope === 'unattributed' ? 'Issues and pull requests' : `<strong>${a.issues}</strong> issues and pull requests updated,`} ${issues}</li>
       </ul>`;
   }
 

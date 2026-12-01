@@ -69,8 +69,13 @@ Every run writes the final positions back to `data/layout-seed.json`. That is ho
 
 Hills show where specs are busy. The legend on the map and each spec's panel show the time window and the raw numbers.
 
-* **What counts:** commits on the default branch and issues updated (opened, commented on or closed) in the **90 days** before the fetch (`WINDOW_DAYS` in `scripts/fetch/github.ts`). Pull requests aren't counted separately.
-* **Specs sharing a repo:** 339 of about 690 specs live in one of 27 shared repos (all CSS specs are in `w3c/csswg-drafts`). For those, commits only count when they touch the spec's own folder (or its file, for specs at the repo root), and issues only count when they carry a label named after the spec, like `css-grid-2`. Without such a label, the repo's issues are split evenly across its specs; the panel marks that as an estimate.
+* **What counts:** commits on the default branch, plus issues and pull requests updated (opened, commented on, merged or closed) in the **90 days** before the fetch (`WINDOW_DAYS` in `scripts/fetch/github.ts`). Issues and PRs are counted with GitHub search (`updated:>=date`).
+* **All levels of a series count:** CSS Grid includes `css-grid-1`, `-2` and `-3`, since new work usually happens in the newest level.
+* **Specs sharing a repo:** 339 of about 690 specs live in one of 27 shared repos (all CSS specs are in `w3c/csswg-drafts`, SVG 2 and its modules in `w3c/svgwg`). For those:
+  * **Commits** count when they touch the spec's own folders. When a folder holds several specs (the HTTP WG keeps all RFCs in `specs/`) or a spec sits at the repo root, only its own file counts.
+  * **Issues and PRs** count when they carry a label named after one of the spec's levels, like `css-grid-3`.
+  * **The repo's main spec**, the only one at the repo root (SVG 2 in `w3c/svgwg`), also gets everything its siblings can't claim: commits outside their folders and issues without their labels.
+  * **Other specs without a label** get an even share of the repo's remaining issues, marked as an estimate in the panel. If the repo has a main spec, they get none, because their issues can't be told apart from the main spec's.
 * **Score:** `log(1 + commits + issues)` per spec. The log keeps HTML (about 1,000 events per quarter) from flattening everything else.
 * **Hills:** each spec raises the ground around it by its score, with a Gaussian falloff (`SIGMA` in `terrain.ts`), so clusters of busy specs merge into ranges. The colour bands are relative: they compare places on this map, not absolute counts.
 * **Groups** don't raise hills. Their dot size comes from their participant count, a separate scale.

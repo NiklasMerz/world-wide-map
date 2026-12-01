@@ -62,16 +62,24 @@ console.log(`w3c: ${w3c.length} open groups`);
 // 5. GitHub activity per spec (optional, needs GITHUB_TOKEN)
 // One target per spec series, using the current level's repo, source path and label.
 const ov = await loadOverrides();
-const bySeries = new Map<string, ActivityTarget>();
+// Every level of a series counts, as long as it lives in the current level's repo.
+const levels = new Map<string, { repo: string; sourcePath?: string; shortname: string; current: boolean }[]>();
 for (const s of index.results) {
   if (!s.nightly?.repository) continue;
   const key: string = s.series?.shortname ?? s.shortname;
-  const isCurrent = (s.series?.currentSpecification ?? s.shortname) === s.shortname;
-  if (bySeries.has(key) && !isCurrent) continue;
-  bySeries.set(key, { key, repo: s.nightly.repository, sourcePath: s.nightly.sourcePath, label: s.shortname });
+  (levels.get(key) ?? levels.set(key, []).get(key)!).push({
+    repo: s.nightly.repository,
+    sourcePath: s.nightly.sourcePath,
+    shortname: s.shortname,
+    current: (s.series?.currentSpecification ?? s.shortname) === s.shortname,
+  });
 }
-const targets = [...bySeries.values()];
-for (const c of ov.specs) if (c.repo) targets.push({ key: c.id, repo: c.repo, label: c.id });
+const targets: ActivityTarget[] = [...levels].map(([key, list]) => {
+  const repo = (list.find((l) => l.current) ?? list[0]).repo;
+  const same = list.filter((l) => l.repo === repo);
+  return { key, repo, sourcePaths: same.flatMap((l) => (l.sourcePath ? [l.sourcePath] : [])), labels: same.map((l) => l.shortname) };
+});
+for (const c of ov.specs) if (c.repo) targets.push({ key: c.id, repo: c.repo, sourcePaths: [], labels: [c.id] });
 
 if (offline) {
   console.log('github: offline, keeping cached activity');
