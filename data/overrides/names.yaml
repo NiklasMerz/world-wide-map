@@ -1,0 +1,17 @@
+# Names for countries and continents.
+#
+# Names come from the data: the words that the titles in a country have in common, or else the
+# specs everything in it links to (see docs/how-the-map-is-built.md). When a generated name is
+# misleading, give a better one here.
+#
+# Key: the most connected spec of the country or continent, shown in its panel as "centred on".
+# A country keeps its key as long as that spec stays its centre; the build warns when a key no
+# longer matches anything.
+#
+# countries:
+#   fetch: Fetch & Security
+# continents:
+#   html: Web Platform
+
+countries: {}
+continents: {}
