@@ -3,11 +3,13 @@ import './app.css';
 import { Map as MlMap, NavigationControl, setWorkerUrl, type MapGeoJSONFeature } from 'maplibre-gl';
 // MapLibre v6 looks for its worker next to its own module, which doesn't survive bundling.
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
-import { mapStyle } from './style.ts';
+import { mapStyle, SCHEME } from './style.ts';
 import { loadIndex } from './data.ts';
 import { Panel } from './panel.ts';
 import { REPO } from './config.ts';
 import { renderLegend } from './legend.ts';
+
+document.documentElement.dataset.scheme = SCHEME;
 
 setWorkerUrl(workerUrl);
 

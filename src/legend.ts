@@ -33,9 +33,9 @@ export function renderLegend(index: MapIndex) {
       <p>Colours are relative to the rest of the map, not absolute counts. Click a spec for its numbers.</p>
       <h2>Places</h2>
       <ul>
-        <li>${dot('#f7f0dc', C.ink)} Spec: bigger means more activity</li>
+        <li>${dot(C.spec, C.ink)} Spec: bigger means more activity</li>
         <li>${dot(C.ink, C.ink)} Most connected spec of a country</li>
-        <li>${dot('#7d4b6e', C.ink)} Group: bigger means more participants</li>
+        <li>${dot(C.group, C.ink)} Group: bigger means more participants</li>
         <li>${dot('#2c6a3c', '#fffaf0', 4)} Web feature, Baseline widely available</li>
         <li>${dot('#3f78a3', '#14283a', 4)} Web feature, Baseline newly available</li>
         <li>${dot('#f3ead2', '#8a5a26', 3.5, 1.8)} Web feature, limited availability</li>
@@ -45,7 +45,7 @@ export function renderLegend(index: MapIndex) {
          cluster inside it. Both are named for the words their titles share, or else for the specs everything there links to.</p>
       <h2>Lines</h2>
       <ul>
-        <li>${line(C.ink, '3 1.5', 0.75, 1.4)} Border between countries</li>
+        <li>${line(C.border, '3 1.5', C.borderOpacity, 1.4)} Border between countries</li>
         <li>${line(C.route, '', 0.75, 2.5)} Flight route: strongly linked countries on one continent</li>
         <li>${line(C.route, '2 3', 0.6, 2)} Ferry route: strongly linked countries across the sea</li>
       </ul>
