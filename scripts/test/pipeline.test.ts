@@ -36,3 +36,23 @@ test('generated GeoJSON is well-formed', { skip: !built }, async () => {
     }
   }
 });
+
+test('every country is one piece of land, apart from the archipelago of unlinked groups', { skip: !built }, async () => {
+  const g: Graph = await readJson(join(BUILD, 'graph.json'));
+  const fc = await readJson(join(OUT, 'countries.geojson'));
+  for (const f of fc.features) {
+    const k = g.countries![f.properties.id];
+    if (g.continents![k.continent].archipelago) continue;
+    assert.equal(f.geometry.coordinates.length, 1, `country "${k.name}" is in ${f.geometry.coordinates.length} pieces`);
+  }
+});
+
+test('country names are unique', { skip: !built }, async () => {
+  const g: Graph = await readJson(join(BUILD, 'graph.json'));
+  const seen = new Map<string, number>();
+  for (const k of g.countries!) {
+    assert.ok(k.name, `country ${k.id} has no name`);
+    assert.ok(!seen.has(k.name), `"${k.name}" names countries ${seen.get(k.name)} and ${k.id}`);
+    seen.set(k.name, k.id);
+  }
+});

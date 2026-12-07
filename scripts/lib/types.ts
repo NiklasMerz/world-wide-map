@@ -60,6 +60,31 @@ export interface Graph {
   nodes: GraphNode[];
   edges: GraphEdge[];
   features: Feature[];
-  continents?: { id: number; island: boolean; anchor: string; subtitle: string }[];
-  countries?: { id: number; continent: number; anchor: string; subtitle: string }[];
+  continents?: Continent[];
+  countries?: Country[];
+}
+
+export type NameSource = 'theme' | 'hub' | 'override';
+
+export interface Continent {
+  id: number;
+  /** fewer than three members */
+  island: boolean;
+  /** the groups with no links at all, gathered in one place */
+  archipelago?: boolean;
+  /** most connected spec */
+  anchor: string;
+  name: string;
+  nameSource: NameSource;
+  /** most common groups */
+  subtitle: string;
+}
+
+export interface Country {
+  id: number;
+  continent: number;
+  anchor: string;
+  name: string;
+  nameSource: NameSource;
+  subtitle: string;
 }

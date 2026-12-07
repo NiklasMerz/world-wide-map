@@ -41,8 +41,9 @@ jobs:
       - uses: actions/cache@v6
         with:
           path: data/layout-seed.json
-          key: layout-seed-${{ github.run_id }}
-          restore-keys: layout-seed-
+          # v2: nested layout (countries as discs); older seeds would bring back the old positions
+          key: layout-seed-v2-${{ github.run_id }}
+          restore-keys: layout-seed-v2-
 
       - name: Build map data
         run: npm run data

@@ -1,76 +1,265 @@
 /**
- * ForceAtlas2 layout. Intra-cluster edges are boosted so continents stay compact.
- * Seeded from data/layout-seed.json so scheduled builds keep the geography stable.
+ * Layout in three nested steps, so that every country is one patch of land and every continent
+ * one landmass:
+ *
+ *   1. specs and groups inside each country: ForceAtlas2 on the country's own links, then fitted
+ *      into a disc whose area grows with the number of members (most connected in the middle)
+ *   2. countries inside each continent: ForceAtlas2 on the links between countries, so neighbours
+ *      are the countries that reference each other most, then packed edge to edge
+ *   3. continents: the same with sea between them
+ *
+ * A single force layout over everything leaves countries interleaved: a spec pulled towards a
+ * neighbouring country ends up as a foreign town inside it.
+ *
+ * Seeded from data/layout-seed.json (relative positions at every level), so scheduled builds keep
+ * the geography where it was.
  */
 import { join } from 'node:path';
 import UndirectedGraph from 'graphology';
 import forceAtlas2 from 'graphology-layout-forceatlas2';
-import { BUILD, ROOT, exists, hash, readJson, rng, writeJson } from '../lib/util.ts';
-import type { Graph } from '../lib/types.ts';
+import { BUILD, ROOT, exists, hash, readJson, writeJson } from '../lib/util.ts';
+import type { Graph, GraphNode } from '../lib/types.ts';
+
+type P = [number, number];
 
 const SEED_FILE = join(ROOT, 'data', 'layout-seed.json');
+const SPACING = 10; // distance between neighbouring places
+const COUNTRY_GAP = 2; // countries touch, with room for a border
+const SEA = 45; // open water between continents
+const LONE_SPACING = 3.2; // the unlinked groups are islets, not one landmass
+const MAX_STRETCH = 0.35; // countries are ellipses, the long side up to 1.35² ≈ 1.8 × the short one
+
 const data: Graph = await readJson(join(BUILD, 'graph.json'));
-const seed: Record<string, [number, number]> = exists(SEED_FILE) ? await readJson(SEED_FILE) : {};
+const seed: Record<string, P> = exists(SEED_FILE) ? await readJson(SEED_FILE) : {};
+const seeded = Object.keys(seed).length > 0;
 const byId = new Map(data.nodes.map((n) => [n.id, n]));
 
-const g = new (UndirectedGraph as any)({ type: 'undirected' });
+const centroid = (ps: P[]): P => [ps.reduce((s, p) => s + p[0], 0) / ps.length, ps.reduce((s, p) => s + p[1], 0) / ps.length];
+/** Starting point for things the seed doesn't know: a deterministic spot on a ring. */
+const ring = (key: string, r: number): P => {
+  const a = ((hash(key) % 3600) / 3600) * Math.PI * 2;
+  return [Math.cos(a) * r, Math.sin(a) * r];
+};
 
-// Initial positions: seed if known; else around the seeded centroid of the continent; else a ring by continent
-const r = rng(7);
-const contCentroid = new Map<number, [number, number, number]>();
-for (const n of data.nodes) {
-  const p = seed[n.id];
-  if (!p) continue;
-  const c = contCentroid.get(n.continent!) ?? [0, 0, 0];
-  contCentroid.set(n.continent!, [c[0] + p[0], c[1] + p[1], c[2] + 1]);
-}
-const nCont = data.continents!.length;
-for (const n of data.nodes) {
-  let p = seed[n.id];
-  if (!p) {
-    const c = contCentroid.get(n.continent!);
-    const jitter = () => (r() - 0.5) * 20;
-    if (c) p = [c[0] / c[2] + jitter(), c[1] / c[2] + jitter()];
-    else {
-      const a = (n.continent! / nCont) * Math.PI * 2 + (hash(n.id) % 100) / 300;
-      const rad = 300 + (n.continent! % 3) * 120;
-      p = [Math.cos(a) * rad + jitter(), Math.sin(a) * rad + jitter()];
-    }
+/** ForceAtlas2 over items with weighted links; returns positions by key. */
+function force(keys: string[], links: Map<string, number>, start: (k: string) => P, size: (k: string) => number = () => 1): Map<string, P> {
+  if (keys.length === 1) return new Map([[keys[0], [0, 0]]]);
+  const g = new (UndirectedGraph as any)({ type: 'undirected' });
+  for (const k of keys) {
+    const [x, y] = start(k);
+    g.addNode(k, { x, y, size: size(k) });
   }
-  g.addNode(n.id, { x: p[0], y: p[1], size: 1 + (n.size ?? 0) });
+  for (const [pair, w] of links) {
+    const [a, b] = pair.split('\t');
+    if (a !== b && g.hasNode(a) && g.hasNode(b)) g.addEdge(a, b, { weight: w });
+  }
+  forceAtlas2.assign(g, {
+    iterations: seeded ? 200 : 600,
+    getEdgeWeight: 'weight',
+    settings: { ...forceAtlas2.inferSettings(g), gravity: 1, scalingRatio: 4, edgeWeightInfluence: 1, barnesHutOptimize: keys.length > 300 },
+  });
+  const out = new Map<string, P>();
+  g.forEachNode((k: string, a: any) => out.set(k, [a.x, a.y]));
+  return out;
 }
 
-for (const e of data.edges) {
-  const a = byId.get(e.source)!, b = byId.get(e.target)!;
-  const factor = a.country === b.country ? 4 : a.continent === b.continent ? 1.5 : 0.15;
-  g.mergeEdge(e.source, e.target, { weight: e.weight * factor });
+/** Push circles apart until none overlap; for the first `pullFor` rounds also pull them together so they pack tightly. */
+function pack(items: { key: string; p: P; r: number }[], gap: number, pullFor: number) {
+  if (items.length < 2) return;
+  for (let it = 0; it < pullFor + 150; it++) {
+    const c = centroid(items.map((i) => i.p));
+    const pull = it < pullFor ? 0.02 : 0; // stop pulling at the end so the last pushes settle overlaps
+    for (const i of items) {
+      i.p[0] += (c[0] - i.p[0]) * pull;
+      i.p[1] += (c[1] - i.p[1]) * pull;
+    }
+    let moved = false;
+    for (let a = 0; a < items.length; a++)
+      for (let b = a + 1; b < items.length; b++) {
+        const A = items[a], B = items[b];
+        let dx = B.p[0] - A.p[0], dy = B.p[1] - A.p[1];
+        let d = Math.hypot(dx, dy);
+        const min = A.r + B.r + gap;
+        if (d >= min) continue;
+        if (d < 1e-6) [dx, dy, d] = [1, 0, 1];
+        const push = (min - d) / 2;
+        // bigger circles move less
+        const wa = B.r / (A.r + B.r), wb = A.r / (A.r + B.r);
+        A.p[0] -= (dx / d) * push * 2 * wa;
+        A.p[1] -= (dy / d) * push * 2 * wa;
+        B.p[0] += (dx / d) * push * 2 * wb;
+        B.p[1] += (dy / d) * push * 2 * wb;
+        moved = true;
+      }
+    if (!moved && pull === 0) break;
+  }
 }
 
-// Islands (and other disconnected bits) need something to hold them near the mainland:
-// a weak tether to their continent's anchor would be circular, so use global gravity instead.
-forceAtlas2.assign(g, {
-  iterations: Object.keys(seed).length ? 300 : 1200,
-  getEdgeWeight: 'weight',
-  settings: {
-    ...forceAtlas2.inferSettings(g),
-    gravity: 1,
-    scalingRatio: 8,
-    edgeWeightInfluence: 1,
-    barnesHutOptimize: true,
-    adjustSizes: false,
-  },
-});
+const pairKey = (a: string, b: string) => (a < b ? `${a}\t${b}` : `${b}\t${a}`);
+function linksBetween(keyOf: (n: GraphNode) => string | undefined) {
+  const links = new Map<string, number>();
+  for (const e of data.edges) {
+    const a = keyOf(byId.get(e.source)!), b = keyOf(byId.get(e.target)!);
+    if (a === undefined || b === undefined || a === b) continue;
+    links.set(pairKey(a, b), (links.get(pairKey(a, b)) ?? 0) + e.weight);
+  }
+  return links;
+}
 
-const next: Record<string, [number, number]> = {};
-g.forEachNode((id: string, attr: any) => {
-  const n = byId.get(id)!;
-  n.x = attr.x;
-  n.y = attr.y;
-  next[id] = [Math.round(attr.x * 100) / 100, Math.round(attr.y * 100) / 100];
-});
+const continents = data.continents!;
+const countries = data.countries!;
+const membersOf = new Map<number, GraphNode[]>();
+for (const n of data.nodes) (membersOf.get(n.country!) ?? membersOf.set(n.country!, []).get(n.country!)!).push(n);
+const seedCentroid = (ns: GraphNode[]): P | undefined => {
+  const ps = ns.map((n) => seed[n.id]).filter(Boolean);
+  return ps.length ? centroid(ps) : undefined;
+};
+
+// --- 1. places inside each country -------------------------------------------------
+const local = new Map<string, P>(); // node → offset from its country's centre (the mean of its places)
+const countryRadius = new Map<number, number>();
+for (const k of countries) {
+  const members = membersOf.get(k.id) ?? [];
+  const lone = continents[k.continent].archipelago;
+  const spacing = lone ? SPACING * LONE_SPACING : SPACING;
+  // disc with one place per spacing² of area
+  const R = Math.max(spacing * 0.6, spacing * Math.sqrt(members.length / Math.PI));
+  // stretch into an ellipse of the same area, turned at random, so continents aren't heaps of bubbles
+  const h = hash(`shape:${k.anchor}`);
+  const stretch = lone || members.length < 4 ? 1 : 1 + ((h % 1000) / 1000) * MAX_STRETCH;
+  // packing treats countries as circles: big enough for the long side, minus a little so they interlock
+  countryRadius.set(k.id, R * (1 + (stretch - 1) * 0.6));
+  const sc = seedCentroid(members);
+
+  // everyone was here last time, and nobody arrived from another country (they'd sit far off):
+  // keep the places exactly where they were
+  const inside = (m: GraphNode) => seed[m.id] && Math.hypot(seed[m.id][0] - sc![0], seed[m.id][1] - sc![1]) <= R * stretch * 1.15 + 1;
+  if (sc && members.every(inside)) {
+    for (const m of members) local.set(m.id, [seed[m.id][0] - sc[0], seed[m.id][1] - sc[1]]);
+    continue;
+  }
+  const turn = (((h >>> 10) % 1000) / 1000) * Math.PI;
+  const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+  const ids = new Set(members.map((m) => m.id));
+  const links = linksBetween((n) => (ids.has(n.id) ? n.id : undefined));
+  const pos = force(members.map((m) => m.id), links, (id) => {
+    const s = seed[id];
+    if (!s || !sc) return ring(id, 10);
+    // undo last time's turn and stretch
+    const [x, y] = [s[0] - sc[0], s[1] - sc[1]];
+    return [(x * cos + y * sin) / stretch, (-x * sin + y * cos) * stretch];
+  }, (id) => 1 + (byId.get(id)!.size ?? 0));
+  // keep each place's direction from the centre, spread distances evenly over the disc
+  const c = centroid([...pos.values()]);
+  const order = [...pos].map(([id, p]) => ({ id, a: Math.atan2(p[1] - c[1], p[0] - c[0]), d: Math.hypot(p[0] - c[0], p[1] - c[1]) }))
+    .sort((a, b) => a.d - b.d || a.id.localeCompare(b.id));
+  const placed = order.map((o, i): [string, P] => {
+    const r = order.length === 1 ? 0 : R * Math.sqrt((i + 0.5) / order.length);
+    const [u, v] = [Math.cos(o.a) * r * stretch, (Math.sin(o.a) * r) / stretch];
+    return [o.id, [u * cos - v * sin, u * sin + v * cos]];
+  });
+  const mid = centroid(placed.map(([, p]) => p));
+  for (const [id, p] of placed) local.set(id, [p[0] - mid[0], p[1] - mid[1]]);
+}
+
+/**
+ * Place circles (countries in a continent, or continents in the world). With a complete seed they
+ * stay where they were; new ones start next to what they link to; overlaps are then pushed apart.
+ * Without any seed: ForceAtlas2 on the links, scaled to the circles' sizes, then packed tightly.
+ */
+function arrange(keys: string[], radius: (k: string) => number, links: Map<string, number>, seedPos: (k: string) => P | undefined, gap: number, ringR: number): Map<string, P> {
+  const known = new Map(keys.flatMap((k) => (seedPos(k) ? [[k, seedPos(k)!] as [string, P]] : [])));
+  // something that moved here from elsewhere (a country now on another continent) is far from
+  // the rest; place it like a newcomer
+  if (known.size > 1)
+    for (const [k, p] of [...known]) {
+      const others = [...known].filter(([o]) => o !== k);
+      const touching = others.some(([o, q]) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= radius(k) + radius(o) + gap * 1.5 + SPACING);
+      if (!touching) known.delete(k);
+    }
+  let items: { key: string; p: P; r: number }[];
+  if (known.size) {
+    const near = (k: string): P => {
+      let x = 0, y = 0, w = 0;
+      for (const [o, p] of known) {
+        const lw = links.get(pairKey(k, o)) ?? 0;
+        [x, y, w] = [x + p[0] * lw, y + p[1] * lw, w + lw];
+      }
+      const mid = centroid([...known.values()]);
+      const jitter = ring(k, radius(k));
+      return w ? [x / w + jitter[0], y / w + jitter[1]] : [mid[0] + ring(k, ringR)[0], mid[1] + ring(k, ringR)[1]];
+    };
+    items = keys.map((k) => ({ key: k, p: [...(known.get(k) ?? near(k))] as P, r: radius(k) }));
+    pack(items, gap, known.size === keys.length ? 0 : 150);
+  } else {
+    const pos = force(keys, links, (k) => ring(k, ringR), (k) => radius(k) / SPACING);
+    // force layouts work in their own units; scale to the circles' sizes before packing
+    const ps = [...pos.values()], mid = centroid(ps);
+    const spread = Math.max(1e-6, ...ps.map((p) => Math.hypot(p[0] - mid[0], p[1] - mid[1])));
+    const total = Math.sqrt(keys.reduce((s, k) => s + (radius(k) + gap) ** 2, 0));
+    items = keys.map((k) => {
+      const p = pos.get(k)!;
+      return { key: k, p: [((p[0] - mid[0]) / spread) * total, ((p[1] - mid[1]) / spread) * total] as P, r: radius(k) };
+    });
+    pack(items, gap, 450);
+  }
+  return new Map(items.map((i) => [i.key, i.p]));
+}
+
+// --- 2. countries inside each continent -----------------------------------------------
+const countryOffset = new Map<number, P>(); // country → offset from its continent's centre (the mean of its countries)
+const continentRadius = new Map<number, number>();
+const countryLinks = linksBetween((n) => String(n.country));
+const countrySeed = new Map(countries.map((k) => [k.id, seedCentroid(membersOf.get(k.id) ?? [])]));
+const continentSeed = new Map(continents.map((c) => {
+  const ps = countries.filter((k) => k.continent === c.id).map((k) => countrySeed.get(k.id)).filter((p): p is P => !!p);
+  return [c.id, ps.length ? centroid(ps) : undefined];
+}));
+for (const c of continents) {
+  const ks = countries.filter((k) => k.continent === c.id);
+  const cs = continentSeed.get(c.id);
+  const pos = arrange(
+    ks.map((k) => String(k.id)),
+    (key) => countryRadius.get(+key)!,
+    countryLinks,
+    (key) => {
+      const s = countrySeed.get(+key);
+      return s && cs ? [s[0] - cs[0], s[1] - cs[1]] : undefined;
+    },
+    COUNTRY_GAP,
+    30,
+  );
+  const m = centroid([...pos.values()]);
+  let R = 0;
+  for (const [key, p] of pos) {
+    const off: P = [p[0] - m[0], p[1] - m[1]];
+    countryOffset.set(+key, off);
+    R = Math.max(R, Math.hypot(...off) + countryRadius.get(+key)!);
+  }
+  continentRadius.set(c.id, R);
+}
+
+// --- 3. continents -----------------------------------------------------------------------
+const contPos = arrange(
+  continents.map((c) => String(c.id)),
+  (key) => continentRadius.get(+key)!,
+  linksBetween((n) => String(n.continent)),
+  (key) => continentSeed.get(+key),
+  SEA,
+  300,
+);
+
+// --- compose -----------------------------------------------------------------------------
+const next: Record<string, P> = {};
+for (const n of data.nodes) {
+  const cp = contPos.get(String(n.continent))!, ko = countryOffset.get(n.country!)!, lo = local.get(n.id)!;
+  n.x = cp[0] + ko[0] + lo[0];
+  n.y = cp[1] + ko[1] + lo[1];
+  next[n.id] = [Math.round(n.x * 100) / 100, Math.round(n.y * 100) / 100];
+}
 
 // Stable key order keeps the seed file diff small
 const sorted = Object.fromEntries(Object.entries(next).sort(([a], [b]) => a.localeCompare(b)));
 await writeJson(SEED_FILE, sorted, true);
 await writeJson(join(BUILD, 'graph.json'), data);
-console.log(`layout: ${data.nodes.length} nodes placed (${Object.keys(seed).length ? 'seeded' : 'fresh'})`);
+console.log(`layout: ${data.nodes.length} nodes in ${countries.length} countries on ${continents.length} continents (${seeded ? 'seeded' : 'fresh'})`);

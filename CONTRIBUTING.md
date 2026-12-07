@@ -13,13 +13,14 @@ A fix upstream reaches the map with the next scheduled build (Mondays and Thursd
 
 ## Overrides
 
-The YAML files in [`data/overrides/`](data/overrides) hold the human curation. `npm run graph` reads them while it builds the graph.
+The YAML files in [`data/overrides/`](data/overrides) hold the human curation. `npm run graph` reads them while it builds the graph, and `npm run cluster` reads `names.yaml`.
 
 | File | What it does |
 |---|---|
 | [`specs.yaml`](data/overrides/specs.yaml) | Adds specs and documents that browser-specs doesn't track |
 | [`links.yaml`](data/overrides/links.yaml) | Adds connections between specs or groups that the crawled data doesn't show |
 | [`exclude.yaml`](data/overrides/exclude.yaml) | Leaves a spec series off the map |
+| [`names.yaml`](data/overrides/names.yaml) | Renames a country or continent |
 
 ### Ids
 
@@ -78,6 +79,19 @@ A list of browser-specs series shortnames to drop from the map, e.g. for specs t
 ```
 
 Only browser-specs series can be excluded. To remove a curated spec, delete it from `specs.yaml`.
+
+### `names.yaml`: renaming countries and continents
+
+Names are generated from the titles of the specs and groups in a country (see [how the map is built](docs/how-the-map-is-built.md#names)). When a generated name is misleading, set a better one, keyed by the country's anchor: its most connected spec, shown in its panel as "centred on".
+
+```yaml
+countries:
+  fetch: Fetch & Security
+continents:
+  html: Web Platform
+```
+
+The anchor can change when the data changes. The build then warns that a name no longer matches anything, and the generated name comes back until you update the key.
 
 ### Checking your change
 

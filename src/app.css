@@ -95,6 +95,7 @@ button.go {
 .legend-body { padding: 0 12px 10px; }
 .legend h2 { margin: 0.8em 0 0.3em; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; }
 .legend p { margin: 0.3em 0; line-height: 1.4; color: var(--ink-soft); }
+.legend .caps { text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.85em; }
 .legend .ramp { display: flex; height: 12px; border: 1px solid var(--paper-edge); margin-top: 4px; }
 .legend .ramp span { flex: 1; }
 .legend .ramp-labels { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--ink-soft); }

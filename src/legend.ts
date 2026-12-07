@@ -40,9 +40,12 @@ export function renderLegend(index: MapIndex) {
         <li>${dot('#3f78a3', '#14283a', 4)} Web feature, Baseline newly available</li>
         <li>${dot('#f3ead2', '#8a5a26', 3.5, 1.8)} Web feature, limited availability</li>
       </ul>
+      <h2>Names</h2>
+      <p>A continent is a cluster of specs and groups that reference each other; a <span class="caps">country</span> is a tighter
+         cluster inside it. Both are named for the words their titles share, or else for the specs everything there links to.</p>
       <h2>Lines</h2>
       <ul>
-        <li>${line(C.inkSoft, '3 2', 1, 1.2)} Border between countries</li>
+        <li>${line(C.ink, '3 1.5', 0.75, 1.4)} Border between countries</li>
         <li>${line(C.route, '', 0.75, 2.5)} Flight route: strongly linked countries on one continent</li>
         <li>${line(C.route, '2 3', 0.6, 2)} Ferry route: strongly linked countries across the sea</li>
       </ul>

@@ -28,42 +28,51 @@ If two edges connect the same nodes, the higher weight wins.
 
 `scripts/graph/cluster.ts`
 
-- [Louvain community detection](https://en.wikipedia.org/wiki/Louvain_method) runs on the whole weighted graph (resolution 1.0, fixed seed 42). Each community becomes a **continent**.
-- Communities with fewer than 3 nodes are marked as **islands**.
-- Louvain runs a second time inside each continent to split it into **countries**. Continents with fewer than `MIN_COUNTRY_SPLIT` (8) nodes stay a single country.
-- Continents are numbered by size, so 0 is the biggest. Each continent and country gets:
-  - an **anchor**: its most connected spec, used for naming;
-  - a **subtitle**: its two most common groups.
+- Before clustering, each edge weight is divided by √(degree of one end × degree of the other). Hub specs that nearly everything references (HTML, DOM, Web IDL, Infra) would otherwise pull unrelated specs into the same country; with this, specs that mostly reference *each other* end up together (the WebXR modules, the payment specs, the timing specs).
+- [Louvain community detection](https://en.wikipedia.org/wiki/Louvain_method) runs on that graph (resolution 1.0). Each community becomes a **continent**. Louvain's result depends on the order it visits nodes in, so it runs with 12 fixed seeds and keeps the split with the best modularity.
+- Communities with fewer than 3 nodes are **islands**. Nodes with no links at all (mostly new community groups) are gathered into one **archipelago**, "Unlinked groups", rather than scattered as specks.
+- Louvain runs a second time inside each continent (resolution 1.2) to split it into **countries**. Continents with fewer than `MIN_COUNTRY_SPLIT` (8) nodes stay a single country. Countries with fewer than `MIN_COUNTRY` (4) nodes join the neighbour they link to most; otherwise star-shaped clusters like WebGL and its 57 extensions fall apart into specks.
+- Continents are numbered by size, so 0 is the biggest. Each continent and country gets an **anchor**, its most connected spec (the capital, a dark dot on the map), and a **subtitle**, its two most common groups.
 
-Because the seed is fixed, the same graph always gives the same clusters.
+The same graph always gives the same clusters.
+
+### Names
+
+`scripts/graph/names.ts`
+
+A country is the area where a set of specs comes together, and it is named for what they share:
+
+1. **Theme:** the words and two-word phrases common in the titles of its specs and groups, and rare elsewhere (tf-idf, with "Module", "Level 3", "API", "Working Group" and similar filler removed). For a country, a word must also be rare among the other countries of its continent, so not every CSS country is called "CSS". A word must appear in at least a quarter of the members (an eighth for continents). A phrase wins over its words when it is nearly as common ("Second Screen", not "Screen"), and a second theme is added when it is nearly as strong and covers other members ("SPARQL & RDF").
+2. **Hubs:** when no word is shared widely enough, the name comes from the one or two members everything else links to most ("HTML & Web IDL", "TC39").
+3. **No duplicates:** when two countries end up with the same name, the bigger keeps it and the other takes its hub's name.
+
+A continent with only one country, and every island, goes by that country's name. The panel says which rule named a country. Names can be replaced by hand in `data/overrides/names.yaml`.
 
 ## 3. Positions
 
 `scripts/graph/layout.ts`
 
-[ForceAtlas2](https://graphology.github.io/standard-library/layout-forceatlas2.html) places the nodes. Edge weights are scaled before the layout runs, so continents stay compact and drift apart from each other:
+A single force layout over everything leaves countries interleaved: a spec pulled towards a neighbouring country ends up as a foreign town inside it. So the layout works in three nested steps:
 
-| Edge | Factor |
-|---|---|
-| Inside a country | × 4 |
-| Inside a continent | × 1.5 |
-| Between continents | × 0.15 |
+1. **Places inside each country:** [ForceAtlas2](https://graphology.github.io/standard-library/layout-forceatlas2.html) on the country's own links, then fitted into a disc with one place per `SPACING`² of area. Each place keeps its direction from the centre, and distances are spread evenly, so the most connected spec sits in the middle. The disc is then stretched into an ellipse (up to about 1.8 : 1) and turned, both chosen from a hash of the anchor, so continents don't look like heaps of bubbles. The archipelago's places are spaced 3.2 times wider so each group is its own islet.
+2. **Countries inside each continent:** ForceAtlas2 on the links between countries, so the countries that reference each other most are neighbours; then the countries are packed edge to edge as circles.
+3. **Continents:** the same, with `SEA` (45 units) of open water between them.
 
-**Starting positions**
+**Keeping the map stable:** every run writes the final positions to `data/layout-seed.json`. The next build reads them back:
 
-- **First build (no seed file):** each continent gets its own slice of angle on a ring around the centre, at a radius of 300, 420 or 540, with some jitter. ForceAtlas2 then runs for 1200 iterations.
-- **Later builds:** nodes start where `data/layout-seed.json` last put them. A node that isn't in the seed yet starts near the centre of its continent's existing nodes. ForceAtlas2 runs for 300 iterations.
+- A country whose places were all in the seed keeps them exactly where they were.
+- A country with new places is laid out again, starting from the old positions.
+- Countries and continents start at their old positions; new ones start next to what they link to most. Overlaps are then pushed apart, without pulling everything together again.
 
-Every run writes the final positions back to `data/layout-seed.json`. That is how the geography stays stable from one scheduled build to the next. CI keeps its own copy between runs, and the committed file is the fallback.
+So an unchanged graph gives exactly the same map. A new spec reshapes only its own country, and only nudges its neighbours. CI keeps its own copy of the seed between runs, and the committed file is the fallback.
 
 ## 4. Land
 
 `scripts/geo/terrain.ts` → `public/map/*.geojson`
 
-1. **Seas:** each continent is pushed 70% further from the centre of the map (`EXPLODE`), which opens up seas between continents.
-2. **Coasts:** a point counts as land if it lies within a radius of its nearest node. The radius grows with the node's size (activity for specs, participants for groups) and is wobbled with simplex noise for natural coastlines.
-3. **Shapes:** the space is cut into Voronoi cells over a jittered grid. Land cells are merged into polygons by continent and country (`scripts/geo/polygons.ts`).
-4. **Details:** activity becomes hills (see below). Elevation is split into six bands by share of the land: the lowest 40% stays green lowland, and the highest 2.5% is dark brown peak, like the tints on an old school atlas. Specs become cities, groups become guild halls and features become villages.
+1. **Coasts:** a point counts as land if it lies within a radius of its nearest node. The radius grows with the node's size (activity for specs, participants for groups) and is wobbled with simplex noise for natural coastlines.
+2. **Shapes:** the space is cut into Voronoi cells over a jittered grid. Land cells are merged into polygons by continent and country (`scripts/geo/polygons.ts`).
+3. **Details:** activity becomes hills (see below). Elevation is split into six bands by share of the land: the lowest 40% stays green lowland, and the highest 2.5% is dark brown peak, like the tints on an old school atlas. Specs become cities, groups become guild halls and features become villages.
 
 ### Activity
 
@@ -100,9 +109,10 @@ Most changes are a YAML edit and a rebuild.
 | Pull two things onto the same continent or country | Add a link in `data/overrides/links.yaml` with weight 3–5 | Louvain clusters on edge weights, so a strong link can move a spec to another continent |
 | Add a spec the crawl doesn't know | Add it to `data/overrides/specs.yaml`, plus a link or two | Without links it only sits next to its group |
 | Remove a spec | Add it to `data/overrides/exclude.yaml` | Dropped before clustering |
-| Get bigger or smaller continents in general | Change the first `communities(all, 1.0)` resolution in `cluster.ts` | Higher gives more, smaller continents; lower gives fewer, bigger ones |
-| Split continents into more or fewer countries | Change the second `communities(..., 1.0)` call or `MIN_COUNTRY_SPLIT` in `cluster.ts` | |
-| Get wider seas or tighter continents | Change `EXPLODE` in `terrain.ts` or the edge factors in `layout.ts` | |
+| Rename a country or continent | Add its anchor and a name to `data/overrides/names.yaml` | The anchor is shown in the panel as "centred on" |
+| Get bigger or smaller continents in general | Change the `communities(linked, 1.0)` resolution in `cluster.ts` | Higher gives more, smaller continents; lower gives fewer, bigger ones |
+| Split continents into more or fewer countries | Change `COUNTRY_RESOLUTION`, `MIN_COUNTRY` or `MIN_COUNTRY_SPLIT` in `cluster.ts` | |
+| Get wider seas or roomier countries | Change `SEA`, `SPACING` or `COUNTRY_GAP` in `layout.ts` | Then lay the map out from scratch (below) |
 | Get more or fewer routes | Change the minimum weight (`w < 6`) or the per-country limit (`>= 4`) in the routes section of `terrain.ts` | |
 | Get bigger islands or rougher coasts | Change `radius()` or the noise wobble in `terrain.ts` | |
 
@@ -115,7 +125,7 @@ npm run dev
 
 ### The layout seed
 
-`data/layout-seed.json` keeps nodes where they were last time. After a clustering change, existing nodes start from their old positions. They may only shift a little even though they now belong to a different continent.
+`data/layout-seed.json` keeps places, countries and continents where they were last time. After a clustering change, existing places start from their old positions, so the map may look patched together rather than freshly arranged.
 
 To see a clean result, lay the map out from scratch, as on the first build:
 

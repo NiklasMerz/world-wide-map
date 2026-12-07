@@ -18,7 +18,7 @@ const byId = new Map(nodes.map((n) => [n.id, n]));
 const noise = createNoise2D(rng(1234));
 
 // --- drift continents apart so seas open up between them ---------------------------
-const EXPLODE = 0.7;
+const EXPLODE = 0;
 {
   const gx = nodes.reduce((s, n) => s + n.x!, 0) / nodes.length, gy = nodes.reduce((s, n) => s + n.y!, 0) / nodes.length;
   for (const c of data.continents!) {
@@ -174,10 +174,25 @@ function centroid(members: GraphNode[]): Pt {
   const w = members.reduce((s, m) => s + wt(m), 0);
   return [members.reduce((s, m) => s + m.x! * wt(m), 0) / w, members.reduce((s, m) => s + m.y! * wt(m), 0) / w];
 }
+// countries are laid out as discs around their capital, so the plain centroid sits inside them
+const plainCentroid = (ms: GraphNode[]): Pt => [ms.reduce((s, m) => s + m.x!, 0) / ms.length, ms.reduce((s, m) => s + m.y!, 0) / ms.length];
 const labelFeatures = [
   ...data.continents!.map((c) => {
     const members = nodes.filter((n) => n.continent === c.id);
-    return { type: 'Feature', properties: { kind: c.island ? 'island' : 'continent', subtitle: c.subtitle, size: members.length }, geometry: { type: 'Point', coordinates: toLngLat(centroid(members)) } };
+    const nCountries = data.countries!.filter((k) => k.continent === c.id).length;
+    return {
+      type: 'Feature',
+      properties: { kind: c.island ? 'island' : c.archipelago ? 'archipelago' : 'continent', name: c.name, countries: nCountries, size: members.length },
+      geometry: { type: 'Point', coordinates: toLngLat(centroid(members)) },
+    };
+  }),
+  ...data.countries!.map((k) => {
+    const members = nodes.filter((n) => n.country === k.id);
+    return {
+      type: 'Feature',
+      properties: { kind: 'country', id: k.id, name: k.name, size: members.length, alone: data.countries!.filter((o) => o.continent === k.continent).length === 1 },
+      geometry: { type: 'Point', coordinates: toLngLat(plainCentroid(members)) },
+    };
   }),
 ];
 

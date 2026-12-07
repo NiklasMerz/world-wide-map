@@ -18,7 +18,8 @@ const map = new MlMap({
   container: 'map',
   style: mapStyle(BASE),
   bounds: meta.bounds,
-  fitBoundsOptions: { padding: 40 },
+  // keep the open legend (wide screens) from covering the west of the map
+  fitBoundsOptions: { padding: matchMedia('(min-width: 800px)').matches ? { top: 40, bottom: 40, right: 40, left: 360 } : 40 },
   maxBounds: [
     [meta.bounds[0][0] - 10, meta.bounds[0][1] - 10],
     [meta.bounds[1][0] + 10, meta.bounds[1][1] + 10],

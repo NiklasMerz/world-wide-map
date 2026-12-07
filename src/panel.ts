@@ -5,6 +5,12 @@ import { REPO } from './config.ts';
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const link = (href: string | undefined, text: string) => (href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>` : '');
 const groupTypeLabel = { wg: 'Working group', ig: 'Interest group', cg: 'Community group', other: 'Group' } as const;
+const nameNote = {
+  theme: 'Named for the words its titles have in common.',
+  hub: 'Named for the specs everything in it links to most.',
+  override: 'Name chosen by hand in <code>data/overrides/names.yaml</code>.',
+} as const;
+
 const baselineLabel = { high: 'Baseline: widely available', low: 'Baseline: newly available', false: 'Limited availability' } as const;
 
 export class Panel {
@@ -120,13 +126,15 @@ export class Panel {
   showCountry(id: number) {
     const c = this.index.countries[id];
     if (!c) return;
+    const cont = this.index.continents[c.continent];
     const members = Object.entries(this.index.nodes).filter(([, n]) => n.country === id);
     const specs = members.filter(([, n]) => n.type === 'spec').sort((a, b) => a[1].label.localeCompare(b[1].label));
     const groups = members.filter(([, n]) => n.type === 'group').sort((a, b) => a[1].label.localeCompare(b[1].label));
     this.show(`
-      <p class="kind">Country</p>
-      <h2 id="panel-title" tabindex="-1">${esc(c.subtitle || this.index.nodes[c.anchor]?.label)}</h2>
+      <p class="kind">Country${cont && cont.name !== c.name ? ` on ${esc(cont.name)}` : ''}</p>
+      <h2 id="panel-title" tabindex="-1">${esc(c.name)}</h2>
       <p class="meta">${specs.length} specs · ${groups.length} groups · centred on ${this.nodeLink(c.anchor)}</p>
+      <p class="meta">${nameNote[c.nameSource]}</p>
       ${groups.length ? `<h3>Groups (${groups.length})</h3><ul>${groups.map(([gid]) => `<li>${this.nodeLink(gid)}</li>`).join('')}</ul>` : ''}
       ${specs.length ? `<h3>Specs (${specs.length})</h3><ul class="cols">${specs.map(([sid]) => `<li>${this.nodeLink(sid)}</li>`).join('')}</ul>` : ''}`);
   }
@@ -141,7 +149,7 @@ export class Panel {
       const members = (byCountry.get(cid) ?? []).sort((a, b) => a[1].label.localeCompare(b[1].label));
       const groups = members.filter(([, n]) => n.type === 'group');
       const specs = members.filter(([, n]) => n.type === 'spec');
-      const title = c.subtitle || this.index.nodes[c.anchor]?.label || 'Unnamed region';
+      const title = c.name;
       return `<details class="country"><summary>${esc(title)} <span class="count">${specs.length} specs, ${groups.length} groups</span></summary>
         ${groups.length ? `<div class="part"><h4>Groups</h4><ul>${groups.map(([id]) => `<li data-text="${esc(this.index.nodes[id].label.toLowerCase())}">${this.nodeLink(id)}</li>`).join('')}</ul></div>` : ''}
         ${specs.length ? `<div class="part"><h4>Specs</h4><ul>${specs.map(([id]) => `<li data-text="${esc(this.index.nodes[id].label.toLowerCase())}">${this.nodeLink(id)}</li>`).join('')}</ul></div>` : ''}
@@ -153,10 +161,10 @@ export class Panel {
     this.show(
       `<p class="kind">Browse</p>
       <h2 id="panel-title" tabindex="-1">Everything on the map</h2>
-      <p class="meta">The map as a list: each continent is a cluster of closely connected specs and groups, split into countries. Continents are labelled by their most common groups.</p>
+      <p class="meta">The map as a list: each continent is a cluster of closely connected specs and groups, split into countries. Names come from the words their titles share, or from the specs everything in them links to.</p>
       <label class="filter">Filter <input id="browse-filter" type="search" autocomplete="off" placeholder="e.g. manifest" /></label>
       <p id="browse-status" class="meta" role="status"></p>
-      ${continents.map((c, i) => `<section class="continent"><h3>Continent ${i + 1}: ${esc(c.subtitle)}</h3>${countriesOf(c.id)}</section>`).join('')}
+      ${continents.map((c) => `<section class="continent"><h3>${esc(c.name)}</h3>${countriesOf(c.id)}</section>`).join('')}
       ${islands.length ? `<section class="continent"><h3>Islands</h3>${islands.map((c) => countriesOf(c.id)).join('')}</section>` : ''}`,
       '#browse-filter',
     );

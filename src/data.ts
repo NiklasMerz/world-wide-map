@@ -43,11 +43,29 @@ export interface FeatureInfo {
   description: string;
   at: [number, number];
 }
+export type NameSource = 'theme' | 'hub' | 'override';
+export interface Continent {
+  id: number;
+  island: boolean;
+  archipelago?: boolean;
+  anchor: string;
+  name: string;
+  nameSource: NameSource;
+  subtitle: string;
+}
+export interface Country {
+  id: number;
+  continent: number;
+  anchor: string;
+  name: string;
+  nameSource: NameSource;
+  subtitle: string;
+}
 export interface MapIndex {
   generated: string;
   activity?: ActivityMeta;
-  continents: { id: number; island: boolean; anchor: string; subtitle: string }[];
-  countries: { id: number; continent: number; anchor: string; subtitle: string }[];
+  continents: Continent[];
+  countries: Country[];
   nodes: Record<string, NodeInfo>;
   features: Record<string, FeatureInfo>;
 }

@@ -30,3 +30,14 @@ export async function loadOverrides(): Promise<Overrides> {
     exclude: exclude ?? [],
   };
 }
+
+export interface NameOverrides {
+  /** most connected spec of a country → its name */
+  countries: Record<string, string>;
+  continents: Record<string, string>;
+}
+
+export async function loadNameOverrides(): Promise<NameOverrides> {
+  const y = (await load('names.yaml')) ?? {};
+  return { countries: y.countries ?? {}, continents: y.continents ?? {} };
+}
