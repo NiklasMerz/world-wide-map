@@ -59,10 +59,10 @@ export function snapshotFromIndex(index: MapIndex): Snapshot {
 }
 
 export interface SpecItem { id: string; label: string; url?: string; trStatus?: string; continent: string; country: string }
-export interface ChangeItem { id: string; label: string; what: 'maturity' | 'standing'; from?: string; to?: string }
+export interface ChangeItem { id: string; label: string; url?: string; what: 'maturity' | 'standing'; from?: string; to?: string }
 export interface GroupItem { id: string; label: string; type: string; url?: string }
 export interface FeatureItem { id: string; name: string; baseline: 'high' | 'low' | false; from?: 'high' | 'low' | false }
-export interface ActivityItem { id: string; label: string; commits: number; issues: number; delta?: number }
+export interface ActivityItem { id: string; label: string; url?: string; commits: number; issues: number; delta?: number }
 
 export interface Digest {
   from: string;
@@ -88,11 +88,15 @@ export function diffSnapshots(prev: Snapshot, cur: Snapshot): Digest {
   const specsRemoved = Object.entries(prev.specs).filter(([id]) => !cur.specs[id]).map(([id, s]) => specItem(id, s)).sort(byLabel);
 
   const changes: ChangeItem[] = [];
+  // a map built before maturity was recorded has none at all; comparing with it would list every spec
+  const hasMaturity = (snap: Snapshot) => Object.values(snap.specs).some((s) => s.trStatus);
+  const compareMaturity = hasMaturity(prev) && hasMaturity(cur);
   for (const [id, s] of Object.entries(cur.specs)) {
     const p = prev.specs[id];
     if (!p) continue;
-    if (p.trStatus !== s.trStatus) changes.push({ id, label: s.label, what: 'maturity', from: p.trStatus, to: s.trStatus });
-    if (p.standing && s.standing && p.standing !== s.standing) changes.push({ id, label: s.label, what: 'standing', from: p.standing, to: s.standing });
+    // only report a status the spec has now: losing one is a data glitch more often than news
+    if (compareMaturity && s.trStatus && p.trStatus !== s.trStatus) changes.push({ id, label: s.label, url: s.url, what: 'maturity', from: p.trStatus, to: s.trStatus });
+    if (p.standing && s.standing && p.standing !== s.standing) changes.push({ id, label: s.label, url: s.url, what: 'standing', from: p.standing, to: s.standing });
   }
   changes.sort(byLabel);
 
@@ -111,12 +115,12 @@ export function diffSnapshots(prev: Snapshot, cur: Snapshot): Digest {
     .filter(([, s]) => total(s) > 0)
     .sort((a, b) => total(b[1]) - total(a[1]) || a[0].localeCompare(b[0]))
     .slice(0, 10)
-    .map(([id, s]) => ({ id, label: s.label, commits: s.commits ?? 0, issues: s.issues ?? 0 }));
+    .map(([id, s]) => ({ id, label: s.label, url: s.url, commits: s.commits ?? 0, issues: s.issues ?? 0 }));
   // risers only make sense when both snapshots counted over the same window
   const risers = prev.windowDays === cur.windowDays
     ? active
         .filter(([id]) => prev.specs[id]?.commits !== undefined)
-        .map(([id, s]) => ({ id, label: s.label, commits: s.commits ?? 0, issues: s.issues ?? 0, delta: total(s) - total(prev.specs[id]) }))
+        .map(([id, s]) => ({ id, label: s.label, url: s.url, commits: s.commits ?? 0, issues: s.issues ?? 0, delta: total(s) - total(prev.specs[id]) }))
         .filter((r) => r.delta > 0)
         .sort((a, b) => b.delta - a.delta || a.id.localeCompare(b.id))
         .slice(0, 5)
@@ -173,8 +177,9 @@ export function renderDigest(d: Digest, o: RenderOptions): { title: string; body
 }
 
 function renderBody(d: Digest, o: RenderOptions, cap: number): string {
-  const mapLink = (id: string, label: string) => `[${md(label)}](${o.site}#${encodeURIComponent(id)})`;
-  const featureLink = (id: string, name: string) => `[${md(name)}](${o.site}#feature:${encodeURIComponent(id)})`;
+  // items link to the spec, group or feature itself; the map is linked once, at the top
+  const link = (label: string, url?: string) => (url ? `[${md(label)}](${url})` : md(label));
+  const featureLink = (id: string, name: string) => link(name, `https://web-platform-dx.github.io/web-features-explorer/features/${encodeURIComponent(id)}/`);
   const list = <T>(items: T[], line: (t: T) => string) =>
     [...items.slice(0, cap).map((t) => `- ${line(t)}`), ...(items.length > cap ? [`- …and ${items.length - cap} more`] : [])].join('\n');
   const out: string[] = [];
@@ -201,7 +206,7 @@ function renderBody(d: Digest, o: RenderOptions, cap: number): string {
     }
     for (const [k, items] of [...where].sort((a, b) => a[0].localeCompare(b[0]))) {
       out.push(`**${md(k)}**`);
-      out.push(list(items, (s) => `${mapLink(s.id, s.label)}${s.trStatus ? ` · ${md(s.trStatus)}` : ''}${s.url ? ` · [spec](${s.url})` : ''}`));
+      out.push(list(items, (s) => `${link(s.label, s.url)}${s.trStatus ? ` · ${md(s.trStatus)}` : ''}`));
     }
     if (d.specsAdded.length > cap) out.push(`…and ${d.specsAdded.length - cap} more`);
   }
@@ -213,14 +218,14 @@ function renderBody(d: Digest, o: RenderOptions, cap: number): string {
     out.push(`## Status changes (${d.changes.length})`);
     out.push(list(d.changes, (c) => {
       const what = c.what === 'standing' ? ' (standing)' : '';
-      if (c.what === 'maturity' && !c.from) return `${mapLink(c.id, c.label)}: first published as ${md(c.to!)}`;
-      return `${mapLink(c.id, c.label)}${what}: ${md(c.from ?? '–')} → ${md(c.to ?? '–')}`;
+      if (c.what === 'maturity' && !c.from) return `${link(c.label, c.url)}: first published as ${md(c.to!)}`;
+      return `${link(c.label, c.url)}${what}: ${md(c.from ?? '–')} → ${md(c.to ?? '–')}`;
     }));
   }
   if (d.groupsAdded.length || d.groupsClosed.length) {
     out.push('## Groups');
     const line = (g: GroupItem) => `${g.url ? `[${md(g.label)}](${g.url})` : md(g.label)} · ${groupTypeText[g.type] ?? g.type}`;
-    if (d.groupsAdded.length) out.push(`### Started (${d.groupsAdded.length})`, list(d.groupsAdded, (g) => `${line(g)} · ${mapLink(g.id, 'on the map')}`));
+    if (d.groupsAdded.length) out.push(`### Started (${d.groupsAdded.length})`, list(d.groupsAdded, line));
     if (d.groupsClosed.length) out.push(`### Closed (${d.groupsClosed.length})`, list(d.groupsClosed, line));
   }
   if (d.featuresAdded.length || d.baselineChanges.length) {
@@ -232,8 +237,8 @@ function renderBody(d: Digest, o: RenderOptions, cap: number): string {
   if (d.busiest.length) {
     const days = d.windowDays ?? 90;
     out.push(`## Busiest specs (last ${days} days)`);
-    out.push('| Spec | Commits | Issues and PRs |\n|---|--:|--:|\n' + d.busiest.map((a) => `| ${mapLink(a.id, a.label)} | ${a.commits} | ${a.issues} |`).join('\n'));
-    if (d.risers.length) out.push(`Biggest increases since the last digest: ${d.risers.map((r) => `${mapLink(r.id, r.label)} (+${r.delta})`).join(', ')}.`);
+    out.push('| Spec | Commits | Issues and PRs |\n|---|--:|--:|\n' + d.busiest.map((a) => `| ${link(a.label, a.url)} | ${a.commits} | ${a.issues} |`).join('\n'));
+    if (d.risers.length) out.push(`Biggest increases since the last digest: ${d.risers.map((r) => `${link(r.label, r.url)} (+${r.delta})`).join(', ')}.`);
     out.push(`<sub>Commits and updated issues and pull requests in each spec's GitHub repo over the last ${days} days. For specs that share a repo, only their own folder and label count.</sub>`);
   }
 

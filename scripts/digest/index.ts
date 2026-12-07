@@ -45,8 +45,9 @@ async function write() {
     return;
   }
   const prev: Snapshot = await readJson(snapshotPath);
-  if (prev.generated === cur.generated) {
-    console.log('digest: the map has not been rebuilt since the last snapshot; nothing to do');
+  // the live map can lag behind (a deploy still running): never compare backwards in time
+  if (cur.generated <= prev.generated) {
+    console.log(`digest: the map (built ${cur.generated}) is not newer than the snapshot (${prev.generated}); nothing to do`);
     return;
   }
   const digest = diffSnapshots(prev, cur);

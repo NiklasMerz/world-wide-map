@@ -63,6 +63,17 @@ GitHub    groups   countries  (seeded)   routes → GeoJSON
 
 `scripts/prototype/gvmap.sh` renders the same graph with Graphviz GMap for comparison.
 
+## Follow along
+
+On the 1st of each month, a digest of what changed on the map is posted to [Discussions](https://github.com/NiklasMerz/world-wide-map/discussions/categories/map-updates). It lists new and removed specs, status changes (e.g. Working Draft → Candidate Recommendation), W3C groups that started or closed, new web features and Baseline changes, and the busiest specs. Every digest is also kept in [`digests/`](digests).
+
+To get each digest as a GitHub notification:
+
+1. Open the [repository](https://github.com/NiklasMerz/world-wide-map) and click **Watch** at the top right.
+2. Choose **Custom**, tick **Discussions** and click **Apply**.
+
+You'll then be notified of every new discussion in the repo, which is mostly the digests. Notifications arrive on github.com and by email, depending on your [notification settings](https://github.com/settings/notifications). To follow the comments on a single digest, click **Subscribe** in the sidebar of that discussion. Commenting on it subscribes you as well.
+
 ## Inspiration
 
 * webcompat.dev - A website that show web compat tools and resources in clusters with their connections between each other

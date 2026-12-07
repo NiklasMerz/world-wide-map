@@ -66,5 +66,19 @@ test('long lists are capped and the body stays within GitHub limits', () => {
 test('labels are escaped so they cannot break the markdown', () => {
   const d = diffSnapshots(snap(), snap({ generated: '2026-12-01T05:00:00Z', features: { ...snap().features, a: { name: '<a>', baseline: 'high', spec: 'html' } } }));
   const { body } = renderDigest(d, { site: 'https://w3map.dev/' });
-  assert.match(body, /\[&lt;a&gt;\]\(https:\/\/w3map\.dev\/#feature:a\)/);
+  assert.match(body, /\[&lt;a&gt;\]\(https:\/\/web-platform-dx\.github\.io\/web-features-explorer\/features\/a\/\)/);
+});
+
+test('items link to the spec itself, not the map', () => {
+  const d = diffSnapshots(snap(), snap({ generated: '2026-12-01T05:00:00Z', specs: { ...snap().specs, x: spec('New One') } }));
+  const { body } = renderDigest(d, { site: 'https://w3map.dev/' });
+  assert.match(body, /\[New One\]\(https:\/\/example\.org\/New One\)/);
+  assert.doesNotMatch(body, /w3map\.dev\/#/);
+});
+
+test('maturity is not compared with a map that never recorded it', () => {
+  const prev = snap({ specs: { grid: spec('CSS Grid', { standing: 'good' }) } });
+  const cur = snap({ generated: '2026-12-01T05:00:00Z', specs: { grid: spec('CSS Grid', { standing: 'good', trStatus: 'Working Draft' }) } });
+  assert.deepEqual(diffSnapshots(prev, cur).changes, []);
+  assert.deepEqual(diffSnapshots(cur, { ...prev, generated: '2027-01-01T05:00:00Z' }).changes, []);
 });
