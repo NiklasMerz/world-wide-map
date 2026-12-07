@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import UndirectedGraph from 'graphology';
 import louvain from 'graphology-communities-louvain';
 import { BUILD, readJson, rng, writeJson } from '../lib/util.ts';
-import { loadNameOverrides } from '../lib/overrides.ts';
+import { loadFixedContinents, loadNameOverrides } from '../lib/overrides.ts';
 import { nameClusters, type ClusterName, type ClusterToName } from './names.ts';
 import type { Continent, Country, Graph, GraphNode } from '../lib/types.ts';
 
@@ -106,19 +106,58 @@ function bySize<T extends GraphNode[]>(parts: T[]): T[] {
   return parts.sort((a, b) => b.length - a.length || firstId(a).localeCompare(firstId(b)));
 }
 
+// --- continents laid out by hand (data/overrides/continents.yaml) ---
+// Their members, and every spec all of whose groups are among them, stay out of the clustering.
+interface Fixed { name: string; countries: { name: string; members: GraphNode[] }[] }
+const fixed: Fixed[] = [];
+const taken = new Set<string>();
+for (const fc of await loadFixedContinents()) {
+  const countries = fc.countries.map((k) => ({
+    name: k.name,
+    members: k.members.flatMap((id) => {
+      const n = byId.get(id);
+      if (!n) console.warn(`  continents.yaml: "${id}" is not on the map`);
+      return n && !taken.has(id) ? (taken.add(id), [n]) : [];
+    }),
+  }));
+  for (const k of countries) {
+    const groups = new Set(k.members.filter((m) => m.type === 'group').map((m) => m.label));
+    for (const n of data.nodes)
+      if (n.type === 'spec' && !taken.has(n.id) && n.groups?.length && n.groups.every((g) => groups.has(g))) {
+        k.members.push(n);
+        taken.add(n.id);
+      }
+  }
+  // a spec shared by two of the continent's countries (the Process Document: Advisory Board and
+  // Process CG) goes with the first that has all its groups; one spanning both stays unplaced, so:
+  const allGroups = new Set(countries.flatMap((k) => k.members.filter((m) => m.type === 'group').map((m) => m.label)));
+  for (const n of data.nodes)
+    if (n.type === 'spec' && !taken.has(n.id) && n.groups?.length && n.groups.every((g) => allGroups.has(g))) {
+      const home = countries.find((k) => k.members.some((m) => m.type === 'group' && n.groups!.includes(m.label)))!;
+      home.members.push(n);
+      taken.add(n.id);
+    }
+  fixed.push({ name: fc.name, countries: countries.filter((k) => k.members.length) });
+}
+
 // --- continents ---
 // nodes without a single link (mostly new community groups) would each be a speck of an island;
 // they go together into one archipelago instead
-const lone = data.nodes.filter((n) => !degree.get(n.id));
-const linked = new Set(data.nodes.filter((n) => degree.get(n.id)).map((n) => n.id));
+const free = data.nodes.filter((n) => !taken.has(n.id));
+const lone = free.filter((n) => !degree.get(n.id));
+const linked = new Set(free.filter((n) => degree.get(n.id)).map((n) => n.id));
 const found = communities(linked, 1.0);
-const mainland = found.filter((m) => m.length >= 3);
+const fixedParts = fixed.filter((f) => f.countries.length).map((f) => ({ f, members: f.countries.flatMap((k) => k.members) }));
+const mainland = bySize([...found.filter((m) => m.length >= 3), ...fixedParts.map((p) => p.members)]);
 const islands = found.filter((m) => m.length < 3);
 const ordered = [...mainland, ...(lone.length ? [lone] : []), ...islands];
 const archipelago = lone.length ? mainland.length : -1;
+const fixedAt = new Map(fixedParts.map((p) => [ordered.indexOf(p.members), p.f]));
 
 // --- countries inside each continent ---
 const countryParts = ordered.map((members, ci) => {
+  const f = fixedAt.get(ci);
+  if (f) return f.countries.map((k) => k.members);
   if (ci === archipelago || members.length < MIN_COUNTRY_SPLIT) return [members];
   return mergeSmall(communities(new Set(members.map((m) => m.id)), COUNTRY_RESOLUTION));
 });
@@ -132,6 +171,12 @@ const flat: (ClusterToName & { ci: number; anchor: string })[] = countryParts.fl
   parts.map((members) => ({ members, hubs: hubsOf(members, true), anchor: hubsOf(members)[0].node.id, scope: ci, ci })),
 );
 const countryNames = nameClusters(flat, { minCover: 0.25 });
+for (const [ci, f] of fixedAt) {
+  continentNames[ci] = { name: f.name, source: 'override' };
+  flat.forEach((c, i) => {
+    if (c.ci === ci) countryNames[i] = { name: f.countries[countryParts[ci].indexOf(c.members)].name, source: 'override' };
+  });
+}
 if (archipelago >= 0) {
   continentNames[archipelago] = { name: 'Unlinked groups', source: 'theme' };
   countryNames[flat.findIndex((c) => c.ci === archipelago)] = { name: 'Unlinked groups', source: 'theme' };
@@ -153,7 +198,7 @@ const continents: Continent[] = ordered.map((members, ci) => {
   const anchor = continentHubs[ci][0].node.id;
   for (const m of members) m.continent = ci;
   // a continent with one country (every island) goes by that country's name
-  const only = countryParts[ci].length === 1 && ci !== archipelago ? countries.find((k) => k.continent === ci)! : undefined;
+  const only = countryParts[ci].length === 1 && ci !== archipelago && !fixedAt.has(ci) ? countries.find((k) => k.continent === ci)! : undefined;
   const fallback = only ? { name: only.name, source: only.nameSource } : continentNames[ci];
   const { name, source } = override('continents', anchor, fallback);
   return { id: ci, island: members.length < 3, archipelago: ci === archipelago || undefined, anchor, name, nameSource: source, subtitle: subtitleOf(members) };

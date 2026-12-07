@@ -56,6 +56,29 @@ for (const s of ov.specs) {
   urlToSeries.set(normUrl(s.url), s.id);
 }
 
+const normName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+// --- documents of the bodies that run W3C (TAG findings, Advisory Board reports) ----------
+// Few are in browser-specs. Those that are get the body as a group; the others become places,
+// except retired ones. Added before references are resolved, so specs citing them link to them.
+let bodyDocs = 0;
+for (const g of w3c)
+  for (const d of g.documents ?? []) {
+    const existing = urlToSeries.get(normUrl(d.url)) ?? (nodes.has(d.shortname) ? d.shortname : undefined);
+    if (existing) {
+      const n = nodes.get(existing)!;
+      if (!(n.groups ?? []).some((x) => normName(x) === normName(g.name))) (n.groups ??= []).push(g.name);
+      continue;
+    }
+    if (d.status === 'Retired') continue;
+    nodes.set(d.shortname, {
+      id: d.shortname, type: 'spec', label: d.title, url: d.url, org: 'W3C', groups: [g.name],
+      status: d.status, description: d.description, bodyDocument: true, features: [], activity: 0,
+    });
+    urlToSeries.set(normUrl(d.url), d.shortname);
+    bodyDocs++;
+  }
+
 /** Resolve a URL to a series, falling back to the longest known URL prefix (e.g. HTML multipage). */
 const knownUrls = [...urlToSeries.keys()].sort((a, b) => b.length - a.length);
 function resolve(u: string | undefined): string | undefined {
@@ -93,7 +116,6 @@ for (const [shortname, r] of Object.entries(refs)) {
 
 // --- groups --------------------------------------------------------------------
 // Every open W3C group becomes a node; groups only named by specs (WHATWG, TC39, …) are added too.
-const normName = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const w3cByName = new Map(w3c.map((g) => [normName(g.name), g]));
 function groupNode(name: string, org?: string): string {
   const api = w3cByName.get(normName(name));
@@ -105,9 +127,10 @@ function groupNode(name: string, org?: string): string {
       label: api?.name ?? name,
       org: api ? 'W3C' : org,
       url: api?.homepage,
-      groupType: api?.type ?? 'other',
+      // API type "other" is TAG, AB, AC, Board; "other" without the API is WHATWG, TC39, IETF, …
+      groupType: api ? (api.type === 'other' ? 'body' : api.type) : 'other',
       description: api?.description,
-      participants: api?.participants.length,
+      participants: api?.participants.length || undefined, // the AC's list isn't public
       activity: 0,
     });
   return gid;
@@ -184,7 +207,7 @@ for (const n of nodes.values()) {
     ? Math.log1p((gh?.commits ?? 0) + (gh?.issues ?? 0))
     : Math.log1p(degree.get(n.id) ?? 0) + Math.log1p(n.features?.length ?? 0);
   // curated specs often have little data; keep their dots visible without faking hills
-  n.size = n.curated ? Math.max(n.activity, 1.5) : n.activity;
+  n.size = n.curated || n.bodyDocument ? Math.max(n.activity, 1.5) : n.activity;
 }
 
 const graph: Graph = {
@@ -198,7 +221,7 @@ const graph: Graph = {
 await writeJson(join(BUILD, 'graph.json'), graph);
 const specCount = graph.nodes.filter((n) => n.type === 'spec').length;
 console.log(
-  `graph: ${specCount} spec series (${ov.specs.length} curated), ${graph.nodes.length - specCount} groups, ` +
+  `graph: ${specCount} spec series (${ov.specs.length} curated, ${bodyDocs} from W3C bodies), ${graph.nodes.length - specCount} groups, ` +
     `${graph.edges.length} edges (${peopleEdges} shared-participant links), ` +
     `${features.length} features (${unresolved} refs outside the spec set)`,
 );

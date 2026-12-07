@@ -1,3966 +1,4442 @@
 {
+  "@country:act-rules-format": [
+    992764808,
+    5
+  ],
+  "@country:ANGLE_instanced_arrays": [
+    2047969515,
+    58
+  ],
+  "@country:at-driver": [
+    2071180833,
+    4
+  ],
+  "@country:audiobooks": [
+    423600404,
+    9
+  ],
+  "@country:av1-spec": [
+    3773766695,
+    9
+  ],
+  "@country:client-hints-infrastructure": [
+    3599380822,
+    6
+  ],
+  "@country:core-aam": [
+    3158678557,
+    5
+  ],
+  "@country:CSS": [
+    2206213108,
+    10
+  ],
+  "@country:css-cascade": [
+    3471824555,
+    11
+  ],
+  "@country:css-display": [
+    1874068261,
+    15
+  ],
+  "@country:css-images": [
+    1441693395,
+    20
+  ],
+  "@country:css-sizing": [
+    4216305654,
+    22
+  ],
+  "@country:css-syntax": [
+    884596485,
+    23
+  ],
+  "@country:design-principles": [
+    3825351558,
+    17
+  ],
+  "@country:did": [
+    710415989,
+    9
+  ],
+  "@country:DOM-Style": [
+    436858232,
+    2
+  ],
+  "@country:ecmascript": [
+    3341749555,
+    14
+  ],
+  "@country:encoding": [
+    1834906517,
+    9
+  ],
+  "@country:encrypted-media": [
+    2418122060,
+    9
+  ],
+  "@country:ESSL": [
+    2877697460,
+    2
+  ],
+  "@country:fetch": [
+    2509611019,
+    34
+  ],
+  "@country:furthering-human-rights": [
+    4271461582,
+    4
+  ],
+  "@country:GIF": [
+    817906790,
+    4
+  ],
+  "@country:glTF": [
+    4164694980,
+    2
+  ],
+  "@country:gpc": [
+    316734102,
+    8
+  ],
+  "@country:group:Advancing Accessibility Resources Community Group": [
+    1247953552,
+    9
+  ],
+  "@country:group:Advisory Committee": [
+    3699689924,
+    1
+  ],
+  "@country:group:Agentic Integrity Verification Specification Community Group": [
+    1420754371,
+    11
+  ],
+  "@country:group:AI KR (Artificial Intelligence Knowledge Representation) Community Group": [
+    3718612443,
+    6
+  ],
+  "@country:group:AI-Driven Web Standards Specification Community Group": [
+    236262932,
+    6
+  ],
+  "@country:group:AI-Editable HTML Workbook Community Group": [
+    1402601418,
+    25
+  ],
+  "@country:group:Board of Directors": [
+    3886695782,
+    1
+  ],
+  "@country:group:Federated Identity Working Group": [
+    1198643566,
+    6
+  ],
+  "@country:group:Generative UI Community Group": [
+    1843055268,
+    4
+  ],
+  "@country:group:Healthcare Schema Vocabulary Community Group": [
+    3460853642,
+    11
+  ],
+  "@country:group:Knowledge Graph Construction Community Group": [
+    1700072021,
+    7
+  ],
+  "@country:group:RDF JavaScript Libraries Community Group": [
+    4242389337,
+    12
+  ],
+  "@country:group:Schema.org for datasets Community Group": [
+    1040624343,
+    9
+  ],
+  "@country:group:Solid Community Group": [
+    4069795405,
+    9
+  ],
+  "@country:group:Threats and Harms Community Group": [
+    385063179,
+    13
+  ],
+  "@country:group:Universal DID-Native Addressing (UDNA) Community Group": [
+    4119764336,
+    2
+  ],
+  "@country:group:W3C Open Source Program Community Group": [
+    468236459,
+    6
+  ],
+  "@country:group:Web & AI Interest Group": [
+    1209871805,
+    4
+  ],
+  "@country:group:Web Components Community Group": [
+    3649403623,
+    9
+  ],
+  "@country:group:Web-based Digital Twins for Smart Cities Interest Group": [
+    1795633203,
+    7
+  ],
+  "@country:group:XProc Next Community Group": [
+    3866087893,
+    5
+  ],
+  "@country:hr-time": [
+    2113033923,
+    19
+  ],
+  "@country:html": [
+    3182946680,
+    30
+  ],
+  "@country:html-aria": [
+    619318499,
+    10
+  ],
+  "@country:html-ruby-extensions": [
+    762304497,
+    4
+  ],
+  "@country:idempotency-key-header": [
+    884894899,
+    2
+  ],
+  "@country:image-capture": [
+    1434682538,
+    4
+  ],
+  "@country:image-resource": [
+    1815116667,
+    11
+  ],
+  "@country:iso10918-5": [
+    457606680,
+    4
+  ],
+  "@country:json-ld": [
+    1169499090,
+    5
+  ],
+  "@country:manifest-incubations": [
+    2334342259,
+    11
+  ],
+  "@country:mathml": [
+    3782395010,
+    4
+  ],
+  "@country:media-source": [
+    3954533436,
+    6
+  ],
+  "@country:mediacapture-streams": [
+    3158518131,
+    12
+  ],
+  "@country:mimesniff": [
+    2919014419,
+    11
+  ],
+  "@country:miniapp-addressing": [
+    2962428414,
+    6
+  ],
+  "@country:openscreen-application": [
+    206954006,
+    13
+  ],
+  "@country:owl-time": [
+    876911602,
+    10
+  ],
+  "@country:payment-request": [
+    3032446360,
+    6
+  ],
+  "@country:png": [
+    2303067692,
+    9
+  ],
+  "@country:prerendering-revamped": [
+    474927317,
+    12
+  ],
+  "@country:raw-camera-access": [
+    1247668924,
+    4
+  ],
+  "@country:rdf-concepts": [
+    2824198631,
+    23
+  ],
+  "@country:reporting": [
+    2953292288,
+    22
+  ],
+  "@country:rfc3229": [
+    1462488124,
+    4
+  ],
+  "@country:rfc4120": [
+    2761754685,
+    2
+  ],
+  "@country:rfc6266": [
+    4141423764,
+    17
+  ],
+  "@country:rfc7230": [
+    1042955049,
+    7
+  ],
+  "@country:rfc7469": [
+    1017987561,
+    5
+  ],
+  "@country:rfc7932": [
+    1692370927,
+    11
+  ],
+  "@country:sparql-query": [
+    227774291,
+    10
+  ],
+  "@country:storage": [
+    118511225,
+    16
+  ],
+  "@country:tc39-async-explicit-resource-management": [
+    503677715,
+    21
+  ],
+  "@country:test-methodology": [
+    3109715197,
+    2
+  ],
+  "@country:testutils": [
+    3884087535,
+    2
+  ],
+  "@country:trace-context-amqp": [
+    2970966524,
+    5
+  ],
+  "@country:ttml-imsc": [
+    2272618744,
+    6
+  ],
+  "@country:uievents": [
+    3196959154,
+    11
+  ],
+  "@country:vc-barcodes": [
+    1595318520,
+    4
+  ],
+  "@country:vc-data-integrity": [
+    2170261476,
+    7
+  ],
+  "@country:vc-data-model": [
+    1556933834,
+    9
+  ],
+  "@country:vcalm": [
+    3535877516,
+    5
+  ],
+  "@country:vocab-dcat": [
+    301494675,
+    5
+  ],
+  "@country:w3c-patent-policy": [
+    2998769094,
+    5
+  ],
+  "@country:wasm-js-api": [
+    2451940533,
+    7
+  ],
+  "@country:web-animations": [
+    4258130364,
+    13
+  ],
+  "@country:webauthn": [
+    2284201559,
+    9
+  ],
+  "@country:webcodecs": [
+    3488655023,
+    17
+  ],
+  "@country:webcrypto": [
+    84717811,
+    6
+  ],
+  "@country:webextensions": [
+    4016256795,
+    5
+  ],
+  "@country:webgpu": [
+    3134142126,
+    5
+  ],
+  "@country:webidl": [
+    1655738049,
+    29
+  ],
+  "@country:webrtc": [
+    3124017981,
+    15
+  ],
+  "@country:webview-usage-and-challenges": [
+    2004311907,
+    4
+  ],
+  "@country:webxr": [
+    1561149314,
+    15
+  ],
+  "@country:wot-thing-description": [
+    900430273,
+    12
+  ],
+  "@country:xhr": [
+    640256959,
+    5
+  ],
   "aac-registry": [
-    -20.65,
-    54.25
+    -243.15,
+    129.01
   ],
   "accelerometer": [
-    -50.78,
-    -121.1
+    -73.42,
+    -3.4
   ],
   "accname": [
-    30.01,
-    39.7
+    -275.05,
+    77.97
   ],
   "act-rules-format": [
-    2.47,
-    31.53
+    -260.78,
+    134.7
   ],
   "afgs1-spec": [
-    104.67,
-    -365.48
+    163.58,
+    -95.5
   ],
   "ambient-light": [
-    -34.44,
-    -90.57
+    -113.43,
+    22.04
   ],
   "anchors": [
-    -163.91,
-    -304.84
+    -17.66,
+    208.94
   ],
   "ANGLE_instanced_arrays": [
-    -73.36,
-    155.48
+    -187.17,
+    245.83
   ],
   "animation-triggers": [
-    1.73,
-    -415
+    -24.54,
+    -355.4
   ],
   "anonymous-iframe": [
-    -65.75,
-    -212.69
+    -107.22,
+    -66.09
   ],
   "aom": [
-    -50.54,
-    -182.89
+    -44.84,
+    -77.16
   ],
   "appmanifest": [
-    -209.34,
-    -138.99
+    0.79,
+    -97.4
   ],
   "at-driver": [
-    -159.25,
-    81.98
+    -124.33,
+    -271.17
   ],
   "attribution": [
-    -217.42,
-    14.66
-  ],
-  "audio-context-playout-stats": [
-    83.75,
-    -157.91
-  ],
-  "audio-output": [
-    65.34,
-    -169.68
-  ],
-  "audio-session": [
-    73.72,
-    -162.21
-  ],
-  "audiobooks": [
-    -17.41,
-    36.69
-  ],
-  "autofill-event": [
-    -252.09,
-    -471.41
-  ],
-  "autoplay-detection": [
-    52.46,
-    -161.01
-  ],
-  "av1-avif": [
-    141.66,
-    -362.13
-  ],
-  "av1-hdr10plus": [
-    126.7,
-    -372.51
-  ],
-  "av1-isobmff": [
-    133.55,
-    -367.36
-  ],
-  "av1-mpeg2-ts": [
-    116.65,
-    -357.84
-  ],
-  "av1-rtp-spec": [
-    120.83,
-    -354.13
-  ],
-  "av1-spec": [
-    118.19,
-    -362.65
-  ],
-  "background-fetch": [
-    -39.21,
-    -237.83
-  ],
-  "background-sync": [
-    -30.99,
-    -233.27
-  ],
-  "badging": [
-    -39.6,
-    -216.6
-  ],
-  "baggage": [
-    -216.65,
-    188.83
-  ],
-  "battery-status": [
-    -66.15,
-    -102.39
-  ],
-  "beacon": [
-    -134.9,
-    20.85
-  ],
-  "bluetooth": [
-    -16.14,
-    -234.63
-  ],
-  "bluetooth-scanning": [
-    -34.09,
-    -241.89
-  ],
-  "body-tracking": [
-    -174.65,
-    -306.68
-  ],
-  "capability-delegation": [
-    -77.29,
-    -138.82
-  ],
-  "capture-handle-identity": [
-    10.5,
-    -217.37
-  ],
-  "captured-mouse-events": [
-    26.81,
-    -186.53
-  ],
-  "cbor-ld": [
-    -361.1,
-    117.11
-  ],
-  "change-password-url": [
-    -187.06,
-    -39.81
-  ],
-  "cid": [
-    -344.44,
-    83.25
-  ],
-  "clear-site-data": [
-    -213.5,
-    8.72
-  ],
-  "client-hints-infrastructure": [
-    -104.95,
-    -168.48
-  ],
-  "clipboard-apis": [
-    15.62,
-    -142.1
-  ],
-  "compat": [
-    -58.44,
-    -500.28
-  ],
-  "compositing": [
-    -114.64,
-    -440.43
-  ],
-  "compression": [
-    -337.22,
-    -185.01
-  ],
-  "compute-pressure": [
-    -57.34,
-    -94.68
-  ],
-  "connection-allowlists": [
-    -154.46,
-    -18.48
-  ],
-  "console": [
-    21.49,
-    -108.63
-  ],
-  "contact-picker": [
-    -78.16,
-    -216.28
-  ],
-  "container-timing": [
-    -190.34,
-    -302.12
-  ],
-  "content-index": [
-    -137.12,
-    25.71
-  ],
-  "cookiestore": [
-    -177.32,
-    50.68
-  ],
-  "core-aam": [
-    -8.61,
-    17.7
-  ],
-  "cpu-performance": [
-    -56,
-    -167.91
-  ],
-  "crash-reporting": [
-    -141.59,
-    66.04
-  ],
-  "credential-management": [
-    -222.33,
-    -21.18
-  ],
-  "cross-origin-storage": [
-    -63.59,
-    -148.93
-  ],
-  "CSP": [
-    -161.54,
-    -26.62
-  ],
-  "csp-embedded-enforcement": [
-    -155.02,
-    -28.3
-  ],
-  "csp-next": [
-    -135.84,
-    47.28
-  ],
-  "css": [
-    1.42,
-    -449.09
-  ],
-  "CSS": [
-    -36.71,
-    -475.54
-  ],
-  "css-aam": [
-    2.31,
-    13.45
-  ],
-  "css-align": [
-    -55.49,
-    -451.16
-  ],
-  "css-anchor-position": [
-    -95.5,
-    -382.63
-  ],
-  "css-animation-worklet": [
-    3.79,
-    -437.89
-  ],
-  "css-animations": [
-    -13.39,
-    -441.29
-  ],
-  "css-backgrounds": [
-    -113.98,
-    -422.02
-  ],
-  "css-borders": [
-    -65.54,
-    -420.81
-  ],
-  "css-box": [
-    -54.4,
-    -428.75
-  ],
-  "css-break": [
-    -75.41,
-    -426.08
-  ],
-  "css-cascade": [
-    -31.3,
-    -391.96
-  ],
-  "css-color": [
-    -21.64,
-    -381.49
-  ],
-  "css-color-adjust": [
-    -28.53,
-    -379.24
-  ],
-  "css-color-hdr": [
-    -10.73,
-    -378.51
-  ],
-  "css-conditional": [
-    -76.31,
-    -490
-  ],
-  "css-conditional-values": [
-    -86.83,
-    -511.57
-  ],
-  "css-contain": [
-    -88.34,
-    -368.06
-  ],
-  "css-content": [
-    -28.13,
-    -473
-  ],
-  "css-counter-styles": [
-    -45.18,
-    -483.89
-  ],
-  "css-display": [
-    -75.44,
-    -390.16
-  ],
-  "css-easing": [
-    -8.4,
-    -455.9
-  ],
-  "css-env": [
-    -77.81,
-    -512.69
-  ],
-  "css-exclusions": [
-    -14.97,
-    -484.92
-  ],
-  "css-extensions": [
-    -86.85,
-    -504.03
-  ],
-  "css-flexbox": [
-    -50.09,
-    -444.45
-  ],
-  "css-font-loading": [
-    -67.25,
-    -490.3
-  ],
-  "css-fonts": [
-    -81.13,
-    -503.33
-  ],
-  "css-forms": [
-    -43.98,
-    -405.77
-  ],
-  "css-gaps": [
-    -74.58,
-    -447.97
-  ],
-  "css-gcpm": [
-    -18.01,
-    -468.49
-  ],
-  "css-grid": [
-    -73.86,
-    -436.2
-  ],
-  "css-highlight-api": [
-    -75.11,
-    -364.94
-  ],
-  "css-image-animation": [
-    -99.39,
-    -439.75
-  ],
-  "css-images": [
-    -125.9,
-    -407.53
-  ],
-  "css-inline": [
-    -52.88,
-    -436.95
-  ],
-  "css-layout-api": [
-    -79.66,
-    -439.97
-  ],
-  "css-line-grid": [
-    -44.24,
-    -453.6
-  ],
-  "css-link-params": [
-    -37.92,
-    -381.87
-  ],
-  "css-lists": [
-    -26.36,
-    -483.2
-  ],
-  "css-logical": [
-    -48.6,
-    -423.18
-  ],
-  "css-masking": [
-    -120.21,
-    -427.5
-  ],
-  "css-mixins": [
-    -96.27,
-    -480.09
-  ],
-  "css-multicol": [
-    -82.58,
-    -431.38
-  ],
-  "css-namespaces": [
-    -61.96,
-    -483.54
-  ],
-  "css-nav": [
-    -65.46,
-    -378.46
-  ],
-  "css-navigation": [
-    -59.4,
-    -490.69
-  ],
-  "css-nesting": [
-    -85.55,
-    -471.33
-  ],
-  "css-overflow": [
-    -82.51,
-    -381.6
-  ],
-  "css-overscroll": [
-    -67.63,
-    -371.49
-  ],
-  "css-page": [
-    -25.76,
-    -464.44
-  ],
-  "css-page-floats": [
-    -90.28,
-    -423.75
-  ],
-  "css-paint-api": [
-    -103.59,
-    -493.11
-  ],
-  "css-parser-api": [
-    -96.38,
-    -473.01
-  ],
-  "css-position": [
-    -15.78,
-    -476.51
-  ],
-  "css-properties-values-api": [
-    -101.94,
-    -487.12
-  ],
-  "css-pseudo": [
-    -34.72,
-    -403.26
-  ],
-  "css-regions": [
-    -36.92,
-    -464.04
-  ],
-  "css-rhythm": [
-    -37.95,
-    -448.26
-  ],
-  "css-round-display": [
-    -111.37,
-    -402.99
-  ],
-  "css-ruby": [
-    -38.79,
-    -428.34
-  ],
-  "css-scroll-anchoring": [
-    -63.44,
-    -393.23
-  ],
-  "css-scroll-snap": [
-    -58.47,
-    -385.03
-  ],
-  "css-scrollbars": [
-    -20,
-    -368.76
-  ],
-  "css-shadow": [
-    -5.7,
-    -417.14
-  ],
-  "css-shapes": [
-    -114.99,
-    -410.86
-  ],
-  "css-size-adjust": [
-    -60.69,
-    -513.62
-  ],
-  "css-sizing": [
-    -64.15,
-    -430.59
-  ],
-  "css-spatial": [
-    -91.27,
-    -394.26
-  ],
-  "css-speech": [
-    -36.53,
-    -486.43
-  ],
-  "css-style-attr": [
-    9.53,
-    -442.1
-  ],
-  "css-syntax": [
-    -85.38,
-    -492.31
-  ],
-  "css-tables": [
-    -58.28,
-    -416.31
-  ],
-  "css-text": [
-    -40.49,
-    -434.68
-  ],
-  "css-text-decor": [
-    -25.4,
-    -398.21
-  ],
-  "css-transforms": [
-    -124.84,
-    -417.54
-  ],
-  "css-transitions": [
-    -14.7,
-    -454.82
-  ],
-  "css-typed-om": [
-    -103.6,
-    -427.14
-  ],
-  "css-ui": [
-    -42.16,
-    -395.35
-  ],
-  "css-values": [
-    -69.76,
-    -498.89
-  ],
-  "css-variables": [
-    -96.66,
-    -500.34
-  ],
-  "css-view-transitions": [
-    -134.94,
-    -413.91
-  ],
-  "css-viewport": [
-    -126.54,
-    -398.14
-  ],
-  "css-will-change": [
-    8.61,
-    -432.85
-  ],
-  "css-writing-modes": [
-    -62.4,
-    -441.62
-  ],
-  "cssom": [
-    -83.9,
-    -481.67
-  ],
-  "cssom-view": [
-    -77.63,
-    -372.17
-  ],
-  "dapt": [
-    -293.44,
-    -354.37
-  ],
-  "datacue": [
-    -55.89,
-    -172.95
-  ],
-  "dbsc": [
-    -194.7,
-    50.78
-  ],
-  "deprecation-reporting": [
-    -148.49,
-    44.99
-  ],
-  "design-principles": [
-    141.48,
-    -2.12
-  ],
-  "device-attributes": [
-    -2.86,
-    -161.55
-  ],
-  "device-memory": [
-    -119.97,
-    -168.1
-  ],
-  "device-posture": [
-    -71.2,
-    -122.22
-  ],
-  "did": [
-    -360.28,
-    84.09
-  ],
-  "did-resolution": [
-    -368.74,
-    93.26
-  ],
-  "digital-credentials": [
-    -215.29,
-    -14.28
-  ],
-  "digital-goods": [
-    167.24,
-    -1.67
-  ],
-  "direct-sockets": [
-    -31.29,
-    -183.17
-  ],
-  "document-isolation-policy": [
-    -132.61,
-    58.07
-  ],
-  "document-picture-in-picture": [
-    -86,
-    -159.77
-  ],
-  "document-policy": [
-    -150.31,
-    64.02
-  ],
-  "dom": [
-    -13.67,
-    -154.04
-  ],
-  "DOM-Parsing": [
-    -238.61,
-    -12.05
-  ],
-  "DOM-Style": [
-    217.02,
-    -330.75
-  ],
-  "dpub-aam": [
-    13.88,
-    30.89
-  ],
-  "dpub-aria": [
-    20.44,
-    25.8
-  ],
-  "dx-prof": [
-    -384.49,
-    -106.15
-  ],
-  "dx-prof-conneg": [
-    -394.38,
-    -108.1
-  ],
-  "ecma-402": [
-    -19.07,
-    -95.87
-  ],
-  "ecma-426": [
-    25.99,
-    171.7
-  ],
-  "ecmascript": [
-    5.29,
-    -112.66
-  ],
-  "edit-context": [
-    41.86,
-    -158.47
-  ],
-  "element-capture": [
-    35.05,
-    -185.33
-  ],
-  "element-timing": [
-    -215.38,
-    -307.77
-  ],
-  "email-verification": [
-    -195.54,
-    3.53
-  ],
-  "eme-hdcp-version-registry": [
-    123.64,
-    -308.19
-  ],
-  "eme-initdata-cenc": [
-    108.78,
-    -320.23
-  ],
-  "eme-initdata-keyids": [
-    111.84,
-    -310
-  ],
-  "eme-initdata-registry": [
-    117.79,
-    -331.94
-  ],
-  "eme-initdata-webm": [
-    133.77,
-    -330.36
-  ],
-  "eme-stream-mp4": [
-    108.74,
-    -331.43
-  ],
-  "eme-stream-registry": [
-    125.67,
-    -322.25
-  ],
-  "eme-stream-webm": [
-    126.14,
-    -332.25
-  ],
-  "encoding": [
-    -178.8,
-    39.59
-  ],
-  "encrypted-media": [
-    118.94,
-    -318.13
-  ],
-  "entries-api": [
-    -87.67,
-    -203.52
-  ],
-  "epub": [
-    -293.77,
-    -200.98
-  ],
-  "epub-a11y": [
-    -31.92,
-    47.13
-  ],
-  "epub-rs": [
-    -342.46,
-    -199.95
-  ],
-  "ESSL": [
-    -444.63,
-    -358.41
-  ],
-  "ethical-web-principles": [
-    150.62,
-    -0.18
-  ],
-  "event-timing": [
-    -210.43,
-    -315.51
-  ],
-  "execCommand": [
-    17.14,
-    -155.95
-  ],
-  "explicit-javascript-compile-hints-file-based": [
-    -1.28,
-    -121.89
-  ],
-  "EXT_blend_minmax": [
-    -125.14,
-    165.11
-  ],
-  "EXT_clip_control": [
-    -100.3,
-    154.59
-  ],
-  "EXT_color_buffer_float": [
-    -62.21,
-    202.64
-  ],
-  "EXT_color_buffer_half_float": [
-    -113.5,
-    185.61
-  ],
-  "EXT_conservative_depth": [
-    -111.43,
-    170.69
-  ],
-  "EXT_depth_clamp": [
-    -76.99,
-    209.92
-  ],
-  "EXT_disjoint_timer_query": [
-    -58.57,
-    159.11
-  ],
-  "EXT_disjoint_timer_query_webgl2": [
-    -101.8,
-    158.2
-  ],
-  "EXT_float_blend": [
-    -66.59,
-    190.29
-  ],
-  "EXT_frag_depth": [
-    -95.51,
-    209.26
-  ],
-  "EXT_polygon_offset_clamp": [
-    -53.85,
-    187.85
-  ],
-  "EXT_render_snorm": [
-    -94.43,
-    142.83
-  ],
-  "EXT_shader_texture_lod": [
-    -75.43,
-    171.84
-  ],
-  "EXT_sRGB": [
-    -102.04,
-    189.59
-  ],
-  "EXT_texture_compression_bptc": [
-    -66.21,
-    184.38
-  ],
-  "EXT_texture_compression_rgtc": [
-    -89.4,
-    130.79
-  ],
-  "EXT_texture_filter_anisotropic": [
-    -55.08,
-    180.83
-  ],
-  "EXT_texture_mirror_clamp_to_edge": [
-    -102.75,
-    180.73
-  ],
-  "EXT_texture_norm16": [
-    -114.21,
-    141.09
-  ],
-  "eyedropper-api": [
-    -11.9,
-    -169.23
-  ],
-  "fedcm": [
-    -195.97,
-    12.79
-  ],
-  "fenced-frame": [
-    -160.95,
-    -39.79
-  ],
-  "fetch": [
-    -168.47,
-    42.79
-  ],
-  "fetch-metadata": [
-    -183.08,
-    8.29
-  ],
-  "fido-client-to-authenticator-protocol": [
-    -212.02,
-    -25.11
-  ],
-  "file-system-access": [
-    -91.34,
-    -192.18
-  ],
-  "FileAPI": [
-    -76.71,
-    -205.19
-  ],
-  "fill-stroke": [
-    -19.77,
-    -389.78
-  ],
-  "filter-effects": [
-    -127.34,
-    -427.4
-  ],
-  "fingerprinting-guidance": [
-    -108.41,
-    -179.27
-  ],
-  "first-party-sets": [
-    -211.61,
-    18.36
-  ],
-  "font-metrics-api": [
-    -94.44,
-    -431.66
-  ],
-  "fs": [
-    -84.5,
-    -184.88
-  ],
-  "fullscreen": [
-    -88.41,
-    -144.03
-  ],
-  "gamepad": [
-    -133.99,
-    -291.56
-  ],
-  "generic-sensor": [
-    -35.11,
-    -100.48
-  ],
-  "geolocation": [
-    -23.57,
-    -224.37
-  ],
-  "geolocation-element": [
-    -71.72,
-    -382.97
-  ],
-  "geometry": [
-    -141.52,
-    -281.94
-  ],
-  "get-installed-related-apps": [
-    -49.29,
-    -158.63
-  ],
-  "GIF": [
-    -293.71,
-    -213.65
-  ],
-  "glTF": [
-    272.27,
-    -319.2
-  ],
-  "gpc": [
-    133.46,
-    -16.04
-  ],
-  "graphics-aam": [
-    0.71,
-    56.17
-  ],
-  "graphics-aria": [
-    0.02,
-    49.4
-  ],
-  "group:Accessibility at the Edge Community Group": [
-    -16.67,
-    71.37
-  ],
-  "group:Accessibility Discoverability Vocabulary for Schema.org Community Group": [
-    -39.34,
-    27.23
-  ],
-  "group:Accessibility Guidelines Working Group": [
-    -2.51,
-    34.02
-  ],
-  "group:Accessibility Internationalization Community Group": [
-    11.13,
-    77.96
-  ],
-  "group:Accessibility Roles and Responsibilities Mapping (ARRM) Community Group": [
-    14.36,
-    84.75
-  ],
-  "group:Accessible Platform Architectures Working Group": [
-    -22.45,
-    62.11
-  ],
-  "group:Accessible Rich Internet Applications Working Group": [
-    6.25,
-    40.41
-  ],
-  "group:Accessible Synchronized Multimedia for Publishing Community Group": [
-    -31.11,
-    27.03
-  ],
-  "group:ACT Rules Community Group": [
-    0.63,
-    85.63
-  ],
-  "group:Adaptation and Personalization Community Group": [
-    -9.44,
-    65.84
-  ],
-  "group:Advancing Accessibility Resources Community Group": [
-    22,
-    74.72
-  ],
-  "group:Advancing Democracy with Ontologies, Reasoning, and Artificial Intelligence (ADORAI)": [
-    -25.46,
-    72.27
-  ],
-  "group:Advisory Board": [
-    -327.5,
-    -324.98
-  ],
-  "group:Agent Conformance and Benchmarking Community Group": [
-    -497.72,
-    -228.13
-  ],
-  "group:Agent Declaration and Assurance Community Group": [
-    -506.02,
-    -233.83
-  ],
-  "group:Agent Identity Registry Protocol Community Group": [
-    -520.16,
-    -222.12
-  ],
-  "group:Agent Trust Protocol (ATP) Community Group": [
-    -509.31,
-    -223.23
-  ],
-  "group:Agent-Ready Video Community Group": [
-    -205.58,
-    -174.27
-  ],
-  "group:Agent-to-Web Framework (A2WF) Community Group": [
-    -529.03,
-    -230.26
-  ],
-  "group:Agentic Arbitration Protocol Community Group": [
-    -511.09,
-    -240.95
-  ],
-  "group:Agentic Integrity Verification Specification Community Group": [
-    -516.88,
-    -231.54
-  ],
-  "group:AI Agent Memory Interoperability Community Group": [
-    -501.03,
-    -217.21
-  ],
-  "group:AI Agent Protocol Community Group": [
-    -519.41,
-    -242.14
-  ],
-  "group:AI Computed Provenance Community Group": [
-    -495.16,
-    -236.17
-  ],
-  "group:AI Content Disclosure Community Group": [
-    -495.68,
-    -221.04
-  ],
-  "group:AI Judgement Event Community Group": [
-    -527.45,
-    -239.54
-  ],
-  "group:AI KR (Artificial Intelligence Knowledge Representation) Community Group": [
-    -501.11,
-    -192.36
-  ],
-  "group:AI Visibility Lifecycle Framework Community Group": [
-    -222.31,
-    -149.99
-  ],
-  "group:AI-Driven Web Standards Specification Community Group": [
-    -484.55,
-    -199.08
-  ],
-  "group:AI-Editable HTML Workbook Community Group": [
-    202.63,
-    -200.53
-  ],
-  "group:Anti-Fraud Community Group": [
-    105.79,
-    -13.52
-  ],
-  "group:Applications and Real-Time Area": [
-    -316.9,
-    -204.01
-  ],
-  "group:Applications Area": [
-    -305.88,
-    208.54
-  ],
-  "group:ARIA and Assistive Technologies Community Group": [
-    -461.28,
-    -286.28
-  ],
-  "group:ART Area General Applications Working Group Working Group": [
-    -459.89,
-    -63.53
-  ],
-  "group:Audio Community Group": [
-    68.46,
-    -180.96
-  ],
-  "group:Audio Description Community Group": [
-    -328.9,
-    -385.35
-  ],
-  "group:Audio Working Group": [
-    78.63,
-    -169.39
-  ],
-  "group:Authoring Tool Accessibility Guidelines Community Group": [
-    7.72,
-    91
-  ],
-  "group:Autofill Community Group": [
-    167.29,
-    -16.97
-  ],
-  "group:Automotive Ontology Community Group": [
-    -446.03,
-    -291.25
-  ],
-  "group:Autonomous Agents on the Web Community Group": [
-    -512.37,
-    -249.91
-  ],
-  "group:Best Practices for Multilingual Linked Open Data Community Group": [
-    -444.46,
-    -229.06
-  ],
-  "group:Bibframe2Schema.org Community Group": [
-    -411.97,
-    -258.92
-  ],
-  "group:BiDirectional or Server-Initiated HTTP Working Group": [
-    -165.44,
-    80.4
-  ],
-  "group:Biomass Open Origin Specification for Tracking (BOOST) Community Group": [
-    286.46,
-    -140.16
-  ],
-  "group:Bioschemas for lifesciences Community Group": [
-    -453.41,
-    -262.59
-  ],
-  "group:Browser Data Portability Community Group": [
-    198.2,
-    -241.85
-  ],
-  "group:Browser Testing and Tools Working Group": [
-    -161.79,
-    73.64
-  ],
-  "group:Building Blocks for HTTP APIs Working Group": [
-    -505.76,
-    -357.68
-  ],
-  "group:Building Device Naming Standards Community Group": [
-    -357.45,
-    -43.4
-  ],
-  "group:Cascading Style Sheets (CSS) Working Group": [
-    -4,
-    -441.5
-  ],
-  "group:Chemistry for the Web and Publishing Community Group": [
-    -32.12,
-    18.64
-  ],
-  "group:Chinese DID & VC Community Group": [
-    -231.77,
-    -143.74
-  ],
-  "group:Chinese Web Interest Group": [
-    -240.77,
-    -143.94
-  ],
-  "group:Circular Economy and Digital Product Passports Community Group": [
-    141.41,
-    -30.24
-  ],
-  "group:Civic Technology Community Group": [
-    152.08,
-    -38.49
-  ],
-  "group:Codec Working Group": [
-    112.44,
-    -369.95
-  ],
-  "group:Cognitive Accessibility Community Group": [
-    7.36,
-    69.59
-  ],
-  "group:Cognitive AI Community Group": [
-    -495.62,
-    -198.92
-  ],
-  "group:Color on the Web Community Group": [
-    -319.09,
-    -385.9
-  ],
-  "group:Community Group Program Community Group": [
-    -324.51,
-    -351.88
-  ],
-  "group:Compatibility Workstream": [
-    -49.03,
-    -502.26
-  ],
-  "group:CompuServe Incorporated": [
-    -296.71,
-    -221.88
-  ],
-  "group:Concise Binary Object Representation Maintenance and Extensions Working Group": [
-    -257.16,
-    -459.3
-  ],
-  "group:Console Workstream": [
-    28.2,
-    -102.48
-  ],
-  "group:Content and Originator Authenticity Community Group": [
-    -193.05,
-    -167.33
-  ],
-  "group:Credentials Community Group": [
-    -383.47,
-    89.13
-  ],
-  "group:Credible Web Community Group": [
-    147.76,
-    -45.66
-  ],
-  "group:CSS4 Community Group": [
-    -348.15,
-    -386.47
-  ],
-  "group:Cybernetic Avatar Community Group": [
-    224.61,
-    -176.6
-  ],
-  "group:Data Documentation Community Group": [
-    -394.76,
-    -87.64
-  ],
-  "group:Data Façades Community Group": [
-    -458.7,
-    -239.19
-  ],
-  "group:Data Interoperating Architecture Community Group": [
-    141.13,
-    16.83
-  ],
-  "group:Data Privacy Vocabularies and Controls Community Group": [
-    -497.51,
-    -275.37
-  ],
-  "group:Data Shapes Working Group": [
-    -393.1,
-    -30.81
-  ],
-  "group:Dataset Exchange Working Group": [
-    -393.84,
-    -97.23
-  ],
-  "group:Dataspaces Community Group": [
-    -485.28,
-    -280.04
-  ],
-  "group:DDS: Decentralized Deliberation Stack Community Group": [
-    -501.26,
-    -257.46
-  ],
-  "group:Decentralized Identifier Working Group": [
-    -371.68,
-    85.75
-  ],
-  "group:Design System Documentation Community Group": [
-    -348.4,
-    -378.73
-  ],
-  "group:Design Tokens Community Group": [
-    -362.85,
-    -387.37
-  ],
-  "group:Devices and Sensors Working Group": [
-    -57.98,
-    -107.57
-  ],
-  "group:DID Methods Working Group": [
-    -375.85,
-    79.25
-  ],
-  "group:Distributed Tracing Working Group": [
-    -229.87,
-    196.38
-  ],
-  "group:Documentation Community Group": [
-    -346.82,
-    -353.43
-  ],
-  "group:DOM Working Group": [
-    206.12,
-    -330.73
-  ],
-  "group:DOM Workstream": [
-    -6.94,
-    -143.02
-  ],
-  "group:Educational and Occupational Credentials in schema.org Community Group": [
-    -404.88,
-    -242.31
-  ],
-  "group:Embedded Web Engines & Native Web Runtimes Community Group": [
-    -190.8,
-    -151.4
-  ],
-  "group:Encoding Workstream": [
-    -189.16,
-    38.6
-  ],
-  "group:Entity Reconciliation Community Group": [
-    -432.05,
-    -257.4
-  ],
-  "group:Equity Community Group": [
-    122.74,
-    -58.58
-  ],
-  "group:Ethical Presence Anchoring Community Group": [
-    249.7,
-    -182.03
-  ],
-  "group:EthTrust Community Group": [
-    311.17,
-    -202.6
-  ],
-  "group:EXPath Community Group": [
-    -322.72,
-    -468.9
-  ],
-  "group:Exploration Interest Group": [
-    173.8,
-    -16.91
-  ],
-  "group:FAIR Data Point Community Group": [
-    278.43,
-    -219.39
-  ],
-  "group:Federated Identity Community Group": [
-    134.67,
-    11.73
-  ],
-  "group:Federated Identity Working Group": [
-    128.44,
-    24.11
-  ],
-  "group:Fetch Workstream": [
-    -167.89,
-    52.4
-  ],
-  "group:FIDO2 Technical Working Group": [
-    -203.14,
-    -26.52
-  ],
-  "group:Financial Industry Business Ontology Community Group": [
-    -444.21,
-    -283.06
-  ],
-  "group:Fullscreen API Workstream": [
-    -91.88,
-    -134.99
-  ],
-  "group:Games Community Group": [
-    -328.69,
-    -378.11
-  ],
-  "group:General Area": [
-    56.73,
-    -366.52
-  ],
-  "group:Generative UI Community Group": [
-    -229.6,
-    -154.58
-  ],
-  "group:glTF Working Group": [
-    272.48,
-    -330.1
-  ],
-  "group:GPU for the Web Community Group": [
-    -190.27,
-    -326.8
-  ],
-  "group:GPU for the Web Working Group": [
-    -181.94,
-    -322.37
-  ],
-  "group:Healthcare Schema Vocabulary Community Group": [
-    -448.33,
-    -273.47
-  ],
-  "group:High Assurance Profile for W3C VCDM 2.0 Community Group": [
-    -384.69,
-    97.73
-  ],
-  "group:High-Performance Baseline for Web Apps Community Group": [
-    -179.71,
-    -154.41
-  ],
-  "group:Holon Graph Community Group": [
-    -491.14,
-    -260.24
-  ],
-  "group:HTML Working Group": [
-    -372,
-    -338.95
-  ],
-  "group:HTML Workstream": [
-    -183.01,
-    90.87
-  ],
-  "group:HTTP State Management Mechanism Working Group": [
-    -205.59,
-    43.06
-  ],
-  "group:HTTP Working Group": [
-    -245.6,
-    37.92
-  ],
-  "group:Hypertext Transfer Protocol Authentication Working Group": [
-    -355.38,
-    138.31
-  ],
-  "group:Immersive Captions Community Group": [
-    -315.59,
-    -376.9
-  ],
-  "group:Immersive Web Community Group": [
-    -209.49,
-    -254.15
-  ],
-  "group:Immersive Web Working Group": [
-    -153.12,
-    -304.77
-  ],
-  "group:Improving Web Advertising Community Group": [
-    114.1,
-    -2.94
-  ],
-  "group:India Digital Accessibility Advocacy Network (IDAAN) Community Group": [
-    274.62,
-    -190.28
-  ],
-  "group:Individual Submissions": [
-    -314.72,
-    128.47
-  ],
-  "group:Infinite Canvas Community Group": [
-    282.44,
-    -255.33
-  ],
-  "group:Information Architecture Community Group": [
-    -457.55,
-    -214.09
-  ],
-  "group:Information Centric Networking Community Group": [
-    214.85,
-    -277.01
-  ],
-  "group:Infra Workstream": [
-    -76.27,
-    -165.75
-  ],
-  "group:Internationalization Interest Group": [
-    -357.11,
-    -339.34
-  ],
-  "group:Internationalization Working Group": [
-    -364.87,
-    -346.83
-  ],
-  "group:Introduction Layer Community Group": [
-    198.27,
-    -124.44
-  ],
-  "group:Invisible Markup Community Group": [
-    -336.11,
-    -475.73
-  ],
-  "group:ISO/IEC JTC 1/SC 29": [
-    -319.47,
-    -229.43
-  ],
-  "group:JIM Structured Graphics Community Group": [
-    190.38,
-    -152.55
-  ],
-  "group:JSON for Linked Data Community Group": [
-    -455.45,
-    -250.02
-  ],
-  "group:JSON-LD Working Group": [
-    -379.17,
-    130.16
-  ],
-  "group:Kerberos Working Group": [
-    145.84,
-    120.29
-  ],
-  "group:Knowledge Graph Construction Community Group": [
-    -454.32,
-    -225.84
-  ],
-  "group:Linked Building Data Community Group": [
-    -364.4,
-    -35.87
-  ],
-  "group:Linked Web Storage Working Group": [
-    -476.26,
-    -280.32
-  ],
-  "group:Loading & Control API for Web Games Community Group": [
-    -325.17,
-    -372
-  ],
-  "group:Maps For HTML Community Group": [
-    -340.21,
-    -384.86
-  ],
-  "group:Math Working Group": [
-    -96.1,
-    -448.84
-  ],
-  "group:Media and Entertainment Interest Group": [
-    -201.48,
-    -157.66
-  ],
-  "group:Media Content Metadata Japanese Community Group": [
-    -210.74,
-    -153.28
-  ],
-  "group:Media Working Group": [
-    74.27,
-    -338.74
-  ],
-  "group:Meta-Layer Infrastructure Community Group": [
-    225.21,
+    -107.45,
     -111.14
   ],
-  "group:Metaverse Interoperability Community Group": [
-    -307.61,
-    -373.63
-  ],
-  "group:MIME Sniffing Workstream": [
-    -167.32,
-    -4.19
-  ],
-  "group:MiniApps Ecosystem Community Group": [
-    -205.65,
-    -125.49
-  ],
-  "group:Mobile Web Test Suites Working Group": [
-    -231.07,
-    -390.3
-  ],
-  "group:Multidimensional Quality Metrics (MQM) Community Group": [
-    160.69,
-    -143.24
-  ],
-  "group:Music Notation Community Group": [
-    -328.61,
-    -394.25
-  ],
-  "group:MySignals Community Group": [
-    145.97,
-    -217.51
-  ],
-  "group:NeuroSchema Community Group": [
-    219.92,
-    -151.42
-  ],
-  "group:NLWeb Community Group": [
-    -524.93,
-    -249.13
-  ],
-  "group:No Build Community Group": [
-    -379.76,
-    -369.44
-  ],
-  "group:Nordic Accessibility Community Group": [
-    -4.46,
-    76.56
-  ],
-  "group:Nordic Chapter Smart City / Web of Things Community Group": [
-    -221.45,
-    -167.15
-  ],
-  "group:nostr Community Group": [
-    -464.05,
-    -254.75
-  ],
-  "group:Notation 3 (N3) Community Group": [
-    -464.06,
-    -221.26
-  ],
-  "group:Notifications API Workstream": [
-    -24.03,
-    -207.5
-  ],
-  "group:ODRL Community Group": [
-    -493.51,
-    -285.06
-  ],
-  "group:Online Safety Community Group": [
-    108.79,
-    -57.49
-  ],
-  "group:Ontologies and Knowledge Graphs in Industry Community Group": [
-    -479.66,
-    -272.19
-  ],
-  "group:Ontology for Agents, Systems, and Integration of Services Community Group": [
-    -478.88,
-    -193.34
-  ],
-  "group:Ontology-Lexica Community Group": [
-    -442.58,
-    -244.15
-  ],
-  "group:Open UI Community Group": [
-    -358.44,
-    -381.24
-  ],
-  "group:Open Web Gaming and Creator Communities Community Group": [
-    221.59,
-    -230.47
-  ],
-  "group:OpenActive Community Group": [
-    -446.7,
-    -218.35
-  ],
-  "group:OpenGL ES Working Group": [
-    -438.79,
-    -367.61
-  ],
-  "group:OpenTrack Community Group": [
-    298.57,
-    -166.69
-  ],
-  "group:Passkey Document Signing Community Group": [
-    -430.57,
-    -267.33
-  ],
-  "group:Patents and Standards Interest Group": [
-    -308.19,
-    -323.89
-  ],
-  "group:Payment Support for the EU Digital Identity Wallet Community Group": [
-    -387.71,
-    83.29
-  ],
-  "group:Peripheral APIs Workstream": [
-    -18.62,
-    -243.74
-  ],
-  "group:Permanent Identifier Community Group": [
-    -375.92,
-    120.05
-  ],
-  "group:Pointer Events Working Group": [
-    -159.87,
-    -243.49
-  ],
-  "group:Portable Network Graphics (PNG) Working Group": [
-    -305.45,
-    -385.42
-  ],
-  "group:Portable Web Content Format (PortableWeb) Community Group": [
-    178.59,
-    -228.36
-  ],
-  "group:Positive Work Environment Community Group": [
-    136.65,
-    -48.11
-  ],
-  "group:Privacy Community Group": [
-    116.16,
-    -13.54
-  ],
-  "group:Privacy Working Group": [
-    102.38,
-    -4.08
-  ],
-  "group:Private Advertising Technology Community Group": [
-    121.85,
-    -2.83
-  ],
-  "group:Private Advertising Technology Working Group": [
-    111.38,
-    6.09
-  ],
-  "group:Procedural Memory Knowledge Representation Community Group": [
-    -499.43,
-    -204.06
-  ],
-  "group:Publishing Community Group": [
-    -41.8,
-    34.85
-  ],
-  "group:Publishing Maintenance Working Group": [
-    -30.62,
-    36.54
-  ],
-  "group:QUIC Working Group": [
-    -329.2,
-    -212.87
-  ],
-  "group:Quirks Mode Workstream": [
-    -81.28,
-    -413.89
-  ],
-  "group:RDF & SPARQL Working Group": [
-    -420.14,
-    -66.03
-  ],
-  "group:RDF Dataset Canonicalization and Hash Working Group": [
-    -372.9,
-    127.68
-  ],
-  "group:RDF JavaScript Libraries Community Group": [
-    -473.45,
-    -241.16
-  ],
-  "group:RDF Rust Common Crates Community Group": [
-    -504.47,
-    -264.89
-  ],
-  "group:RDF Stream Processing Community Group": [
-    -478.54,
-    -222.64
-  ],
-  "group:RDF Test Suite Curation Community Group": [
-    -473.03,
-    -230.92
-  ],
-  "group:RDF Working Group": [
-    -450.12,
-    -90.38
-  ],
-  "group:RDF-DEV Community Group": [
-    -450.79,
-    -238.08
-  ],
-  "group:RecordWeb Community Group": [
-    161.22,
-    -175.15
-  ],
-  "group:Rights Automation for Market Data Community Group": [
-    -485.24,
-    -290.68
-  ],
-  "group:RUM Community Group": [
-    29.37,
-    -105.63
-  ],
-  "group:Schema Architypes Community Group": [
-    -408.62,
-    -252.54
-  ],
-  "group:Schema Bib Extend Community Group": [
-    -419.11,
-    -258.57
-  ],
-  "group:Schema Course extension Community Group": [
-    -415.39,
-    -243.85
-  ],
-  "group:Schema Extensions for IoT Community Group": [
-    -378.53,
-    -33.23
-  ],
-  "group:Schema.org Community Group": [
-    -439.97,
-    -270.95
-  ],
-  "group:Schema.org for datasets Community Group": [
-    -422.54,
-    -250.25
-  ],
-  "group:Screen Capture Community Group": [
-    34.8,
-    -175.98
-  ],
-  "group:Second Screen Community Group": [
-    -237.71,
-    -487.07
-  ],
-  "group:Second Screen Working Group": [
-    -229.98,
-    -486.52
-  ],
-  "group:Security Interest Group": [
-    124.56,
-    -34.03
-  ],
-  "group:Security Web Application Guidelines Community Group": [
-    -348.63,
-    -346.98
-  ],
-  "group:Semantic 3D Content Accessibility Community Group": [
-    -221.82,
-    -252.72
-  ],
-  "group:Semantic Agent Communication Community Group": [
-    -489.42,
-    -189.1
-  ],
-  "group:Semantic HTML-vocabulary Community Group": [
-    -459.08,
-    -278.64
-  ],
-  "group:Semantic Web in Health Care and Life Sciences Community Group": [
-    -458.77,
-    -270.35
-  ],
-  "group:Sensory Stimulation Vocabulary Community Group": [
-    173.23,
-    -194.09
-  ],
-  "group:Shape Expressions Community Group": [
-    -430.45,
-    -242.36
-  ],
-  "group:Social Web Incubator Community Group": [
-    143.87,
-    -55.39
-  ],
-  "group:Social Web Working Group": [
-    132.54,
-    -55.29
-  ],
-  "group:Solid Community Group": [
-    -494.24,
-    -270.91
-  ],
-  "group:SPARQL-dev Community Group": [
-    -464.96,
-    -230.08
-  ],
-  "group:Spatial Data on the Web Interest Group": [
-    -382.14,
-    -52.07
-  ],
-  "group:Spatio-temporal Data on the Web Working Group": [
-    -382.4,
-    -76.96
-  ],
-  "group:Spec Editors Community Group": [
-    -332.95,
-    -346.44
-  ],
-  "group:Sport Schema Community Group": [
-    -435.18,
-    -278.28
-  ],
-  "group:Storage and Transport Formats Working Group": [
-    131.09,
-    -355.03
-  ],
-  "group:Storage Workstream": [
-    -84.28,
-    -193.12
-  ],
-  "group:Streams Workstream": [
-    -344.59,
-    -179.57
-  ],
-  "group:Sustainability Community Group": [
-    139.51,
-    -37.02
-  ],
-  "group:Sustainable Web Interest Group": [
-    130.93,
-    -42.22
-  ],
-  "group:SVG Accessibility Task Force": [
-    -5.69,
-    1.83
-  ],
-  "group:SVG Working Group": [
-    -141.93,
-    -404.69
-  ],
-  "group:Sync on the Web Community Group": [
-    77.67,
-    -179.36
-  ],
-  "group:Talent Marketplace Signaling Community Group": [
-    -419.66,
-    -235.09
-  ],
-  "group:TC39": [
-    63.64,
-    205.35
-  ],
-  "group:Technical Architecture Group": [
-    151.52,
-    -10.67
-  ],
-  "group:Test Utils Workstream": [
-    86.27,
-    97.4
-  ],
-  "group:Text and Data Mining Reservation Protocol Community Group": [
-    -42.92,
-    42.92
-  ],
-  "group:The Tourism Structured Web Data Community Group": [
-    -436.43,
-    -287.35
-  ],
-  "group:Threat Modeling Community Group": [
-    119.44,
-    -40.89
-  ],
-  "group:Threats and Harms Community Group": [
-    121.18,
-    -51.37
-  ],
-  "group:Timed Text Working Group": [
-    -306.06,
-    -350.91
-  ],
-  "group:Tracking Protection Working Group": [
-    -188.67,
-    173.75
-  ],
-  "group:TREE hypermedia Community Group": [
-    -478.34,
-    -215.94
-  ],
-  "group:Typed Context Protocol Community Group": [
-    -481.47,
-    -262.72
-  ],
-  "group:Unhosted Web Community Group": [
-    -467,
-    -243.81
-  ],
-  "group:Unified Care Model Community Group": [
-    256.64,
-    -114.08
-  ],
-  "group:Universal DID-Native Addressing (UDNA) Community Group": [
-    -419.2,
-    -428.71
-  ],
-  "group:Universal Health Data Schemas for Privacy-Preserving AI Community Group": [
-    -416.78,
-    -418.08
-  ],
-  "group:URL Workstream": [
-    -162.04,
-    18.68
-  ],
-  "group:User Journey Graph (UJG) Community Group": [
-    245.67,
-    -252.82
-  ],
-  "group:UTXO Web Wallet Interoperability Community Group": [
-    247.28,
-    -216.87
-  ],
-  "group:Verifiable Credentials Working Group": [
-    -321.17,
-    106.59
-  ],
-  "group:Verifiable Supply Chain Community Group": [
-    -531.96,
-    -220.56
-  ],
-  "group:Voice Interaction Community Group": [
-    -473.91,
-    -203.78
-  ],
-  "group:W3C Open Source Program Community Group": [
-    -335.31,
-    -355.11
-  ],
-  "group:W3C Process Community Group": [
-    -320.5,
-    -343.33
-  ],
-  "group:WAI Interest Group": [
-    254.19,
-    -146.4
-  ],
-  "group:Web & AI Interest Group": [
-    180.34,
-    -15.09
-  ],
-  "group:Web Application Security Working Group": [
-    -172.83,
-    -31.21
-  ],
-  "group:Web Applications Working Group": [
-    -160.8,
-    -259.32
-  ],
-  "group:Web Authentication Working Group": [
-    135.23,
-    27.16
-  ],
-  "group:Web Bluetooth Community Group": [
-    11.84,
-    -159.86
-  ],
-  "group:Web Components Community Group": [
-    -373.35,
-    -376.68
-  ],
-  "group:Web Content Browser for AI Agents Community Group": [
-    -506.37,
-    -212.35
-  ],
-  "group:Web Editing Community Group": [
-    34.61,
-    -167.63
-  ],
-  "group:Web Editing Working Group": [
-    28.96,
-    -159.53
-  ],
-  "group:Web Events Working Group": [
-    -192.36,
-    -245.07
-  ],
-  "group:Web Fonts Working Group": [
-    -331.6,
-    -181.08
-  ],
-  "group:Web Forensics Community Group": [
-    108.5,
-    -44.3
-  ],
-  "group:Web Frameworks Community Group": [
-    -371.03,
-    -366.97
-  ],
-  "group:Web History Community Group": [
-    -466.71,
-    -213.92
-  ],
-  "group:Web Identity & Credentials Adoption Community Group": [
-    127.05,
-    11.13
-  ],
-  "group:Web IDL Workstream": [
-    39.8,
-    -139.85
-  ],
-  "group:Web Machine Learning Community Group": [
-    7.7,
-    -97.41
-  ],
-  "group:Web Machine Learning Working Group": [
-    23.79,
-    -113.22
-  ],
-  "group:Web Media API Community Group": [
-    -237.97,
-    -479.12
-  ],
-  "group:Web Media Text Tracks Community Group": [
-    -314.74,
-    -355.7
-  ],
-  "group:Web NFC Community Group": [
-    9.39,
-    -155.3
-  ],
-  "group:Web of Things Community Group": [
-    -371.32,
-    -27.57
-  ],
-  "group:Web of Things Japanese Community Group": [
-    -203.08,
-    -166.24
-  ],
-  "group:Web of Things Working Group": [
-    -337.07,
-    -56.21
-  ],
-  "group:Web Payment Security Interest Group": [
-    132.09,
-    38.55
-  ],
-  "group:Web Payments Working Group": [
-    161.92,
-    6.73
-  ],
-  "group:Web Performance Working Group": [
-    -217.92,
-    -297.93
-  ],
-  "group:Web Platform Incubator Community Group": [
-    -44.15,
-    -175.51
-  ],
-  "group:Web Platform Working Group": [
-    -232.12,
-    -13.55
-  ],
-  "group:Web Real-Time Communications Working Group": [
-    33.76,
-    -201.57
-  ],
-  "group:Web Security Working Group": [
-    -239.25,
-    -451.2
-  ],
-  "group:Web Thing Protocol Community Group": [
-    -372.01,
-    -41.62
-  ],
-  "group:Web-based Digital Twins for Smart Cities Interest Group": [
-    -214.08,
-    -163.01
-  ],
-  "group:WebAssembly Community Group": [
-    45.65,
-    181.15
-  ],
-  "group:WebAssembly Working Group": [
-    38.03,
-    174.54
-  ],
-  "group:WebDX Community Group": [
-    -358.15,
-    -373.14
-  ],
-  "group:WebExtensions Community Group": [
-    169.2,
-    -29.64
-  ],
-  "group:WebExtensions Working Group": [
-    163.43,
-    -23.52
-  ],
-  "group:WebGL Working Group": [
-    -89.05,
-    175.67
-  ],
-  "group:WebTransport Working Group": [
-    -182.51,
-    66.22
-  ],
-  "group:WebView Community Group": [
-    -182.88,
-    -145.14
-  ],
-  "group:XForms Users Community Group": [
-    -332.2,
-    -458.45
-  ],
-  "group:XMLHttpRequest Workstream": [
-    -229.63,
-    3.38
-  ],
-  "group:XProc Next Community Group": [
-    -333.47,
-    -466.86
-  ],
-  "group:XQuery and XSLT Extensions Community Group": [
-    -325.38,
-    -478.26
-  ],
-  "gyroscope": [
-    -30.12,
-    -108.13
-  ],
-  "handwriting-recognition": [
-    8.53,
-    -121.88
-  ],
-  "hid": [
-    -0.73,
-    -230.22
-  ],
-  "hr-time": [
-    -210.18,
-    -291.3
-  ],
-  "html": [
-    -28.54,
-    -164.94
-  ],
-  "html-aam": [
-    23.7,
-    52.55
-  ],
-  "html-aria": [
-    18.76,
-    38.01
-  ],
-  "html-media-capture": [
-    16.89,
-    -232.79
-  ],
-  "html-ruby-extensions": [
-    -360.37,
-    -352.29
-  ],
-  "i18n-glossary": [
-    -432.82,
-    -97.46
-  ],
-  "idempotency-key-header": [
-    -499.57,
-    -366.65
-  ],
-  "idle-detection": [
-    -10.85,
-    -214.88
-  ],
-  "iframe-media-pausing": [
-    57.05,
-    -168.32
-  ],
-  "IFT": [
-    -325.66,
-    -188.97
-  ],
-  "image-capture": [
-    43.43,
-    -115.84
-  ],
-  "image-resource": [
-    -140.57,
-    17.68
-  ],
-  "imsc-hrm": [
-    -302.36,
-    -338.28
-  ],
-  "IndexedDB": [
-    -63.55,
-    -193.75
-  ],
-  "infra": [
-    -77.8,
-    -150.98
-  ],
-  "ink-enhancement": [
-    -30.65,
-    -153.51
-  ],
-  "input-device-capabilities": [
-    -190.71,
-    -252.62
-  ],
-  "input-events": [
-    20.68,
-    -149.19
-  ],
-  "install-element": [
-    -166.89,
-    -52.07
-  ],
-  "intersection-observer": [
-    -91.26,
-    -375.24
-  ],
-  "intervention-reporting": [
-    -152.41,
-    52.69
-  ],
-  "is-input-pending": [
-    -177.79,
-    -243.2
-  ],
-  "iso10918-5": [
-    -317.99,
-    -238.83
-  ],
-  "iso14496-22": [
-    -322,
-    -218.02
-  ],
-  "iso18181-2": [
-    -309.68,
-    -233.08
-  ],
-  "isolated-contexts": [
-    -20.66,
-    -186.04
-  ],
-  "isolated-web-apps": [
-    -139.35,
-    0.31
-  ],
-  "js-self-profiling": [
-    -46.23,
-    -163.43
-  ],
-  "json-ld": [
-    -390.25,
-    134.52
-  ],
-  "json-ld-api": [
-    -386.51,
-    120.35
-  ],
-  "json-ld-framing": [
-    -393.56,
-    122.93
-  ],
-  "keyboard-lock": [
-    -176.95,
-    -273.39
-  ],
-  "keyboard-map": [
-    -181.92,
-    -267.08
-  ],
-  "KHR_parallel_shader_compile": [
-    -72.97,
-    205.14
-  ],
-  "largest-contentful-paint": [
-    -195.8,
-    -311.36
-  ],
-  "layered-cookies": [
-    -262.97,
-    42.83
-  ],
-  "layout-instability": [
-    -187.78,
-    -290.72
-  ],
-  "local-font-access": [
-    -84.05,
-    -212.9
-  ],
-  "local-network-access": [
-    -177.17,
-    -61.99
-  ],
-  "login-status": [
-    -204.52,
-    7.33
-  ],
-  "long-animation-frames": [
-    -204.86,
-    -281.04
-  ],
-  "longtasks": [
-    -203.77,
-    -269.94
-  ],
-  "magnetometer": [
-    -55.02,
-    -114.84
-  ],
-  "managed-configuration": [
-    -2.56,
-    -166.81
-  ],
-  "manifest-app-info": [
-    -153.63,
-    -256.72
-  ],
-  "manifest-incubations": [
-    -140.13,
-    10.07
-  ],
-  "mathml": [
-    -95.88,
-    -458.81
-  ],
-  "mathml-aam": [
-    -9.1,
-    6.9
-  ],
-  "mathml-core": [
-    -105.7,
-    -451.69
-  ],
-  "media-capabilities": [
-    -232.52,
-    -502.75
-  ],
-  "media-feeds": [
-    -181.48,
-    -19.15
-  ],
-  "media-playback-quality": [
-    -224.54,
-    -284.16
-  ],
-  "media-source": [
-    87.63,
-    -304.07
-  ],
-  "mediacapture-automation": [
-    18.63,
-    -209.04
-  ],
-  "mediacapture-extensions": [
-    33.31,
-    -119.14
-  ],
-  "mediacapture-fromelement": [
-    35.96,
-    -215.04
-  ],
-  "mediacapture-handle-actions": [
-    9.24,
-    -212.45
-  ],
-  "mediacapture-region": [
-    28.23,
-    -195.4
-  ],
-  "mediacapture-streams": [
-    26.4,
-    -212.21
-  ],
-  "mediacapture-surface-control": [
-    9.96,
-    -224.28
-  ],
-  "mediacapture-transform": [
-    39.5,
-    -190.31
-  ],
-  "mediacapture-viewport": [
-    17.9,
-    -190.49
-  ],
-  "mediaqueries": [
-    -69.81,
-    -507.55
-  ],
-  "mediasession": [
-    -165.83,
-    6.08
-  ],
-  "mediastream-recording": [
-    26.89,
-    -228.59
-  ],
-  "mimesniff": [
-    -156.02,
-    3.28
-  ],
-  "miniapp-addressing": [
-    -195.64,
-    -126.42
-  ],
-  "miniapp-lifecycle": [
-    -195.35,
-    -135.17
-  ],
-  "miniapp-manifest": [
-    -214.43,
-    -130.96
-  ],
-  "miniapp-packaging": [
-    -215.73,
-    -124.08
-  ],
-  "miniapp-white-paper": [
-    -211.87,
-    -115.8
-  ],
-  "mixed-content": [
-    -173.18,
-    -50.58
-  ],
-  "model-element": [
-    -83.13,
-    -397.77
-  ],
-  "motion": [
-    -105.39,
-    -417.03
-  ],
-  "mse-byte-stream-format-isobmff": [
-    87.82,
-    -316
-  ],
-  "mse-byte-stream-format-mp2t": [
-    91.68,
-    -288.74
-  ],
-  "mse-byte-stream-format-mpeg-audio": [
-    96.03,
-    -307.37
-  ],
-  "mse-byte-stream-format-registry": [
-    96.33,
-    -296.96
-  ],
-  "mse-byte-stream-format-webm": [
-    81.6,
-    -295.69
-  ],
-  "mst-content-hint": [
-    36.55,
-    -209.17
-  ],
-  "nav-tracking-mitigations": [
-    -207.33,
-    59.16
-  ],
-  "navigation-timing": [
-    -210.48,
-    -277.02
-  ],
-  "netinfo": [
-    -13.03,
-    -164.26
-  ],
-  "network-error-logging": [
-    -176.08,
-    -42.92
-  ],
-  "network-reporting": [
-    -193.57,
-    92.4
-  ],
-  "no-vary-search": [
-    -221.59,
-    57.45
-  ],
-  "notifications": [
-    -28.51,
-    -212.91
-  ],
-  "NV_shader_noperspective_interpolation": [
-    -111.72,
-    195.67
-  ],
-  "observable": [
-    -29.6,
-    -175.54
-  ],
-  "OES_draw_buffers_indexed": [
-    -80.45,
-    168.22
-  ],
-  "OES_element_index_uint": [
-    -110.44,
-    177.06
-  ],
-  "OES_fbo_render_mipmap": [
-    -53.61,
-    194.98
-  ],
-  "OES_sample_variables": [
-    -84.74,
-    144.73
-  ],
-  "OES_shader_multisample_interpolation": [
-    -83.29,
-    215.44
-  ],
-  "OES_standard_derivatives": [
-    -93.82,
-    160.32
-  ],
-  "OES_texture_float": [
-    -102.65,
-    161.44
-  ],
-  "OES_texture_float_linear": [
-    -90.13,
-    164.75
-  ],
-  "OES_texture_half_float": [
-    -88.46,
-    198.21
-  ],
-  "OES_texture_half_float_linear": [
-    -73.04,
-    155.17
-  ],
-  "OES_vertex_array_object": [
-    -122.97,
-    180.55
-  ],
-  "openscreen-application": [
-    -225.3,
-    -495.4
-  ],
-  "openscreen-network": [
-    -238.36,
-    -463.85
-  ],
-  "orientation-event": [
-    -44.93,
-    -109.91
-  ],
-  "orientation-sensor": [
-    -37.65,
-    -117.13
-  ],
-  "OVR_multiview2": [
-    -115.39,
-    129.53
-  ],
-  "owl-time": [
-    -376.67,
-    -69.72
-  ],
-  "page-lifecycle": [
-    -18.53,
-    -168.7
-  ],
-  "paint-timing": [
-    -202.69,
-    -312.59
-  ],
-  "passkey-endpoints": [
-    -210.53,
-    -41.13
-  ],
-  "payment-method-id": [
-    158.22,
-    13.69
-  ],
-  "payment-method-manifest": [
-    164.04,
-    21.53
-  ],
-  "payment-request": [
-    171.8,
-    7.28
-  ],
-  "paymentlink": [
-    182.67,
-    4.67
-  ],
-  "pdf-aam": [
-    -19.38,
-    10.3
-  ],
-  "performance-measure-memory": [
-    -38.54,
-    -157.11
-  ],
-  "performance-timeline": [
-    -197.8,
-    -287.28
-  ],
-  "periodic-background-sync": [
-    -47.21,
-    -237.27
-  ],
-  "permissions": [
-    -35.61,
-    -226.6
-  ],
-  "permissions-policy": [
-    -48.4,
-    -101.02
-  ],
-  "permissions-registry": [
-    -76.3,
-    -222.05
-  ],
-  "permissions-request": [
-    -95.32,
-    -177.88
-  ],
-  "permissions-revoke": [
-    -50.89,
-    -226.58
-  ],
-  "picture-in-picture": [
-    -82.46,
-    -138.57
-  ],
-  "png": [
-    -305.98,
-    -392.02
-  ],
-  "pointer-animations": [
-    -7.4,
-    -429.04
-  ],
-  "pointerevents": [
-    -170.78,
-    -244.65
-  ],
-  "pointerlock": [
-    -165.17,
-    -252.12
-  ],
-  "portals": [
-    -164.39,
-    -15.17
-  ],
-  "prefer-current-tab": [
-    5.93,
-    -204.31
-  ],
-  "prefetch": [
-    -217.67,
-    51.27
-  ],
-  "prerendering-revamped": [
-    -13.42,
-    -224.99
-  ],
-  "presentation-api": [
-    -221.53,
-    -483.72
-  ],
-  "privacy-principles": [
-    141.74,
-    -12.79
-  ],
-  "private-click-measurement": [
-    123.47,
-    -17.84
-  ],
-  "promises-guide": [
-    -394.96,
-    108.87
-  ],
-  "prompt-api": [
-    -6.83,
-    -95.57
-  ],
-  "proofreader-api": [
-    5.21,
-    -104.26
-  ],
-  "proximity": [
-    -47.2,
-    -91.44
-  ],
-  "pub-manifest": [
-    -18.55,
-    29.8
-  ],
-  "push-api": [
-    -19.34,
-    -214.32
-  ],
-  "qb4st": [
-    -391.21,
-    -81.6
-  ],
-  "quirks": [
-    -75.84,
-    -418.36
-  ],
-  "raw-camera-access": [
-    -205.42,
-    -244.7
-  ],
-  "rdf-canon": [
-    -334.4,
-    83.57
-  ],
-  "rdf-concepts": [
-    -423.85,
-    -94.1
-  ],
-  "rdf-n-quads": [
-    -441.64,
-    -89.38
-  ],
-  "rdf-n-triples": [
-    -444.99,
-    -78.62
-  ],
-  "rdf-schema": [
-    -396.17,
-    -74.08
-  ],
-  "rdf-semantics": [
-    -415.06,
-    -88.93
-  ],
-  "rdf-trig": [
-    -414.98,
-    -96.52
-  ],
-  "rdf-turtle": [
-    -433.26,
-    -84.79
-  ],
-  "rdf-xml": [
-    -443.6,
-    -72.37
-  ],
-  "real-world-meshing": [
-    -203.07,
-    -255.25
-  ],
-  "referrer-policy": [
-    -170.19,
-    -22.43
-  ],
-  "remote-playback": [
-    -214.87,
-    -490.28
-  ],
-  "reporting": [
-    -143.58,
-    53.78
-  ],
-  "requestidlecallback": [
-    -227.06,
-    -292.33
-  ],
-  "resize-observer": [
-    -99.18,
-    -367.43
-  ],
-  "resource-timing": [
-    -197.95,
-    -275.38
-  ],
-  "responsive-image-client-hints": [
-    -101.13,
-    -179.94
-  ],
-  "rfc2397": [
-    -320.6,
-    119.26
-  ],
-  "rfc3229": [
-    -305.73,
-    198.5
-  ],
-  "rfc4120": [
-    142.08,
-    110.05
-  ],
-  "rfc5861": [
-    -316.16,
-    213.3
-  ],
-  "rfc6265": [
-    -204.93,
-    50.77
-  ],
-  "rfc6265bis": [
-    -209.77,
-    29.21
-  ],
-  "rfc6266": [
-    -249.59,
-    20.79
-  ],
-  "rfc6386": [
-    60.33,
-    -368.78
-  ],
-  "rfc6454": [
-    -231.13,
-    -446.14
-  ],
-  "rfc6455": [
-    -170.95,
-    85.39
-  ],
-  "rfc6797": [
-    -194.93,
-    87.2
-  ],
-  "rfc7034": [
-    -246.58,
-    -447.95
-  ],
-  "rfc7230": [
-    -204.58,
-    185.43
-  ],
-  "rfc7231": [
-    -185.3,
-    -27.46
-  ],
-  "rfc7232": [
-    -266.58,
-    17.91
-  ],
-  "rfc7233": [
-    -235.34,
-    33.93
-  ],
-  "rfc7234": [
-    -206.45,
-    -2.64
-  ],
-  "rfc7235": [
-    -274.56,
-    31.21
-  ],
-  "rfc7239": [
-    -461.18,
-    -66.69
-  ],
-  "rfc7240": [
-    -305.3,
-    216.7
-  ],
-  "rfc7469": [
-    -231.49,
-    -457.13
-  ],
-  "rfc7578": [
-    -457.13,
-    -59.7
-  ],
-  "rfc7616": [
-    -362.78,
-    146.5
-  ],
-  "rfc7617": [
-    -349,
-    131.67
-  ],
-  "rfc7725": [
-    -258.66,
-    37.53
-  ],
-  "rfc7838": [
-    -235.12,
-    49.93
-  ],
-  "rfc7903": [
-    -318.49,
-    132.59
-  ],
-  "rfc7932": [
-    -326.46,
-    -197.75
-  ],
-  "rfc8246": [
-    -251.67,
-    29.51
-  ],
-  "rfc8288": [
-    -366.42,
-    -68.47
-  ],
-  "rfc8297": [
-    -229.32,
-    39.21
-  ],
-  "rfc8470": [
-    -248.56,
-    55.27
-  ],
-  "rfc8610": [
-    -245.99,
-    -460.75
-  ],
-  "rfc8878": [
-    -313.54,
-    -200.33
-  ],
-  "rfc8942": [
-    -112.9,
-    -163.32
-  ],
-  "rfc9110": [
-    -182.51,
-    16.38
-  ],
-  "rfc9111": [
-    -200.29,
-    63.85
-  ],
-  "rfc9112": [
-    -356.81,
-    -66.93
-  ],
-  "rfc9113": [
-    -242.25,
-    19.34
-  ],
-  "rfc9114": [
-    -325.78,
-    -208.46
-  ],
-  "rfc9163": [
-    -253.1,
-    45.76
-  ],
-  "rfc9218": [
-    -230.79,
-    26.68
-  ],
-  "rfc9421": [
-    -262.94,
-    51.14
-  ],
-  "rfc9530": [
-    -242.49,
-    28.72
-  ],
-  "rfc9649": [
-    -301.2,
-    -202.22
-  ],
-  "rfc9659": [
-    -243.46,
-    48.41
-  ],
-  "rfc9842": [
-    -147.12,
-    30.02
-  ],
-  "saa-non-cookie-storage": [
-    -65.35,
-    -207.23
-  ],
-  "savedata": [
-    -22.15,
-    -173.28
-  ],
-  "scheduling-apis": [
-    -43.67,
-    -153.53
-  ],
-  "screen-capture": [
-    17.12,
-    -200.59
-  ],
-  "screen-orientation": [
-    -64.94,
-    -126.07
-  ],
-  "screen-wake-lock": [
-    -59.15,
-    -99.76
-  ],
-  "scroll-animations": [
-    -14.41,
-    -426.8
-  ],
-  "scroll-to-text-fragment": [
-    -159.78,
-    63.64
-  ],
-  "secure-contexts": [
-    -182.63,
-    -49.4
-  ],
-  "secure-payment-confirmation": [
-    -225.46,
-    -29.24
-  ],
-  "selection-api": [
-    34.12,
-    -153.17
-  ],
-  "selectors": [
-    -72.81,
-    -481.43
-  ],
-  "selectors-nonelement": [
-    -61.43,
-    -476.95
-  ],
-  "serial": [
-    -8.47,
-    -236.77
-  ],
-  "server-timing": [
-    -201.94,
-    175.48
-  ],
-  "service-workers": [
-    -57.62,
-    -202.21
-  ],
-  "shacl-core": [
-    -418.41,
-    -33.19
-  ],
-  "shacl-cs": [
-    -384.21,
-    -28.3
-  ],
-  "shacl-inference-rules": [
-    -414.36,
-    -23.4
-  ],
-  "shacl-node-expr": [
-    -401.23,
-    -22.5
-  ],
-  "shacl-profiling": [
-    -414.26,
-    -44.86
-  ],
-  "shacl-sparql": [
-    -404,
-    -29.92
-  ],
-  "shacl-ui": [
-    -393.2,
-    -38.89
-  ],
-  "shape-detection-api": [
-    52.64,
-    -122.63
-  ],
-  "signature-based-sri": [
-    -182.89,
-    -2.17
-  ],
-  "sms-one-time-codes": [
-    -27.14,
-    -145.08
-  ],
-  "soft-navigations": [
-    -209.12,
-    -303.48
-  ],
-  "sparql-concepts": [
-    -432.17,
-    -73.73
-  ],
-  "sparql-entailment": [
-    -406.4,
-    -91.49
-  ],
-  "sparql-federated-query": [
-    -408.71,
-    -73.47
-  ],
-  "sparql-graph-store-protocol": [
-    -444.5,
-    -65.32
-  ],
-  "sparql-protocol": [
-    -416.53,
-    -75.89
-  ],
-  "sparql-query": [
-    -406.76,
-    -38.57
-  ],
-  "sparql-results-csv-tsv": [
-    -439.04,
-    -59.8
-  ],
-  "sparql-results-json": [
-    -430.02,
-    -67.41
-  ],
-  "sparql-results-xml": [
-    -429.98,
-    -59.58
-  ],
-  "sparql-rl": [
-    -400.49,
-    -45.13
-  ],
-  "sparql-service-description": [
-    -407.11,
-    -82.86
-  ],
-  "sparql-update": [
-    -424.1,
-    -80.25
-  ],
-  "speech-api": [
-    59.44,
-    -179.21
-  ],
-  "sri": [
-    -193.21,
-    -6.36
-  ],
-  "storage": [
-    -72.96,
-    -197.42
-  ],
-  "storage-access": [
-    -202.5,
-    20.65
-  ],
-  "storage-access-headers": [
-    -189.25,
-    21.58
-  ],
-  "storage-buckets": [
-    -70.73,
-    -183.07
-  ],
-  "streams": [
-    -13.12,
-    -111.69
-  ],
-  "SVG": [
-    -109.77,
-    -432.11
-  ],
-  "svg-aam": [
-    9.23,
-    55.64
-  ],
-  "svg-animations": [
-    -138.7,
-    -420.27
-  ],
-  "svg-integration": [
-    -140.28,
-    -398.47
-  ],
-  "svg-paths": [
-    -139.36,
-    -395.23
-  ],
-  "svg-strokes": [
-    -147.5,
-    -401.85
-  ],
-  "tc39-async-explicit-resource-management": [
-    76.91,
-    225.79
-  ],
-  "tc39-await-dictionary": [
-    90.85,
-    201.57
-  ],
-  "tc39-bigint-math": [
-    73.59,
-    201.6
-  ],
-  "tc39-canonical-tz": [
-    66.42,
-    190.98
-  ],
-  "tc39-decorators": [
-    47.13,
-    200.11
-  ],
-  "tc39-defer-import-eval": [
-    69.1,
-    219.27
-  ],
-  "tc39-dynamic-code-brand-checks": [
-    71.91,
-    196.6
-  ],
-  "tc39-error-stack-accessor": [
-    54.58,
-    196.66
-  ],
-  "tc39-import-text": [
-    75.31,
-    213.5
-  ],
-  "tc39-intl-duration-format": [
-    64.26,
-    221.25
-  ],
-  "tc39-intl-era-monthcode": [
-    56.79,
-    224.67
-  ],
-  "tc39-intl-keep-trailing-zeros": [
-    60.54,
-    187.32
-  ],
-  "tc39-intl-locale-info": [
-    72.86,
-    180.81
-  ],
-  "tc39-iterator-chunking": [
-    77.46,
-    206.65
-  ],
-  "tc39-iterator-includes": [
-    54.73,
-    189.3
-  ],
-  "tc39-nonextensible-applies-to-private": [
-    54.96,
-    216.84
-  ],
-  "tc39-regexp-buffer-boundaries": [
-    88.98,
-    217.21
-  ],
-  "tc39-shadowrealm": [
-    49.1,
-    213.6
-  ],
-  "tc39-source-phase-imports": [
-    47.26,
-    164.75
-  ],
-  "tc39-temporal": [
-    85.6,
-    187.29
-  ],
-  "tc39-thenable-curtailment": [
-    49,
-    206.86
-  ],
-  "test-methodology": [
-    -224.57,
-    -381.55
-  ],
-  "testutils": [
-    88.8,
-    86.8
-  ],
-  "text-detection-api": [
-    57.06,
-    -115.79
-  ],
-  "timing-entrytypes-registry": [
-    -202.34,
-    -297.66
-  ],
-  "touch-events": [
-    -184.92,
-    -245.26
-  ],
-  "trace-context": [
-    -212.84,
-    178.59
-  ],
-  "trace-context-amqp": [
-    -239.52,
-    193.91
-  ],
-  "trace-context-binary": [
-    -242.08,
-    204.16
-  ],
-  "trace-context-mqtt": [
-    -225.82,
-    203.35
-  ],
-  "trace-context-protocols-registry": [
-    -209.47,
-    169.78
-  ],
-  "tracestate-ids-registry": [
-    -225.52,
-    188.76
-  ],
-  "tracking-dnt": [
-    -194.38,
-    181.06
-  ],
-  "translation-api": [
-    -21.44,
-    -104.86
-  ],
-  "trust-token-api": [
-    -244.95,
-    0.95
-  ],
-  "trusted-types": [
-    -4.96,
-    -175.16
-  ],
-  "ttml": [
-    -301.9,
-    -357.89
-  ],
-  "ttml-imsc": [
-    -294.59,
-    -345.16
-  ],
-  "ua-client-hints": [
-    -106.08,
-    -157.76
-  ],
-  "uievents": [
-    -177.16,
-    -255.86
-  ],
-  "uievents-code": [
-    -168.47,
-    -270.85
-  ],
-  "uievents-key": [
-    -168.81,
-    -260.2
-  ],
-  "unencoded-digest": [
-    -232.2,
-    44.43
-  ],
-  "upgrade-insecure-requests": [
-    -178.74,
-    -33.67
-  ],
-  "url": [
-    -151.19,
-    13.96
-  ],
-  "urlpattern": [
-    -150.36,
-    23.05
-  ],
-  "usb": [
-    -25.07,
-    -237.67
-  ],
-  "user-preference-media-features-headers": [
-    -41.75,
-    -86.64
-  ],
-  "user-timing": [
-    -216.94,
-    -279.88
-  ],
-  "vc-barcodes": [
-    -362.31,
-    110.93
-  ],
-  "vc-bitstring-status-list": [
-    -349.71,
-    109.83
-  ],
-  "vc-confidence-method": [
-    -328.57,
-    123.78
-  ],
-  "vc-data-integrity": [
-    -348.98,
-    81.16
-  ],
-  "vc-data-model": [
-    -330.61,
-    115.05
-  ],
-  "vc-di-bbs": [
-    -346.86,
-    93.32
-  ],
-  "vc-di-ecdsa": [
-    -343.68,
-    71.73
-  ],
-  "vc-di-eddsa": [
-    -336.2,
-    97.15
-  ],
-  "vc-di-quantum-resistant": [
-    -333.69,
-    71
-  ],
-  "vc-forgery-defense": [
-    -346.04,
-    102.33
-  ],
-  "vc-jose-cose": [
-    -328.87,
-    104.02
-  ],
-  "vc-json-schema": [
-    -336.24,
-    106.54
-  ],
-  "vc-recognized-entities": [
-    -344.82,
-    144.89
-  ],
-  "vc-render-method": [
-    -312.97,
-    112.29
-  ],
-  "vcalm": [
-    -341.65,
+  "audio-context-playout-stats": [
+    -64.31,
+    -77.48
+  ],
+  "audio-output": [
+    -93.13,
+    -57.25
+  ],
+  "audio-session": [
+    -79.37,
+    -38.85
+  ],
+  "audiobooks": [
+    -272.01,
+    124.37
+  ],
+  "autofill-event": [
+    -166.25,
+    -311.23
+  ],
+  "autoplay-detection": [
+    -95.06,
+    -54
+  ],
+  "av1-avif": [
+    200.57,
+    -92.15
+  ],
+  "av1-hdr10plus": [
+    185.61,
+    -102.53
+  ],
+  "av1-isobmff": [
+    192.46,
+    -97.38
+  ],
+  "av1-mpeg2-ts": [
+    175.56,
+    -87.86
+  ],
+  "av1-rtp-spec": [
+    179.74,
+    -84.15
+  ],
+  "av1-spec": [
+    177.1,
+    -92.67
+  ],
+  "background-fetch": [
+    -2.69,
+    -17.37
+  ],
+  "background-sync": [
+    -4.18,
+    -1.72
+  ],
+  "badging": [
+    -31.76,
+    -12.1
+  ],
+  "baggage": [
+    -330.6,
+    -11.14
+  ],
+  "battery-status": [
+    -97.49,
+    -1.68
+  ],
+  "beacon": [
+    -95.5,
+    -131.21
+  ],
+  "bluetooth": [
+    -152.14,
+    14.53
+  ],
+  "bluetooth-scanning": [
+    -135.25,
+    20.73
+  ],
+  "body-tracking": [
+    -28.4,
+    207.1
+  ],
+  "capability-delegation": [
+    4.18,
+    -49.21
+  ],
+  "capability-urls": [
+    -368.43,
+    -360.89
+  ],
+  "capture-handle-identity": [
+    193.55,
+    -38.77
+  ],
+  "captured-mouse-events": [
+    197.11,
+    -51.32
+  ],
+  "cbor-ld": [
+    -470.47,
+    -51.65
+  ],
+  "change-password-url": [
+    -123.15,
+    -140.93
+  ],
+  "cid": [
+    -436.92,
+    -50.76
+  ],
+  "clear-site-data": [
+    -126.73,
+    -107.6
+  ],
+  "client-hints-infrastructure": [
+    -157.29,
+    -12.41
+  ],
+  "clipboard-apis": [
+    -76.95,
+    -170.27
+  ],
+  "compat": [
+    58.43,
+    -453.28
+  ],
+  "compositing": [
+    -87.12,
+    -482.05
+  ],
+  "compression": [
+    -210.09,
+    -383.07
+  ],
+  "compute-pressure": [
+    -103.79,
+    -0.7
+  ],
+  "connection-allowlists": [
+    -39.58,
+    -116.71
+  ],
+  "console": [
+    -28.57,
+    44.99
+  ],
+  "contact-picker": [
+    -105.9,
+    -7.16
+  ],
+  "container-timing": [
+    -4.4,
+    144.61
+  ],
+  "content-index": [
+    -13.09,
+    -17.83
+  ],
+  "cookiestore": [
+    23.74,
+    -44.12
+  ],
+  "cooluris": [
+    -381.56,
+    -333.75
+  ],
+  "core-aam": [
+    -259.25,
+    72.99
+  ],
+  "cpu-performance": [
+    -76.15,
+    -76.98
+  ],
+  "crash-reporting": [
+    -62.67,
+    -110.51
+  ],
+  "credential-management": [
+    -161.8,
+    -67.53
+  ],
+  "cross-origin-storage": [
+    -147.76,
+    -36.54
+  ],
+  "CSP": [
+    -44.54,
+    -125.48
+  ],
+  "csp-embedded-enforcement": [
+    -34.1,
+    -108.56
+  ],
+  "csp-next": [
+    -53.91,
+    -121.16
+  ],
+  "css": [
+    -24.81,
+    -389.48
+  ],
+  "CSS": [
+    -81.18,
+    -404.19
+  ],
+  "css-aam": [
+    -248.33,
+    68.75
+  ],
+  "css-align": [
+    -21.67,
+    -457.55
+  ],
+  "css-anchor-position": [
+    -64.15,
+    -498.97
+  ],
+  "css-animation-worklet": [
+    -22.46,
+    -378.28
+  ],
+  "css-animations": [
+    -39.64,
+    -381.7
+  ],
+  "css-backgrounds": [
+    -86.46,
+    -463.64
+  ],
+  "css-borders": [
+    -31.68,
+    -427.2
+  ],
+  "css-box": [
+    -20.55,
+    -435.15
+  ],
+  "css-break": [
+    -41.57,
+    -432.46
+  ],
+  "css-cascade": [
+    1.21,
+    -495.88
+  ],
+  "css-color": [
+    10.87,
+    -485.41
+  ],
+  "css-color-adjust": [
+    3.98,
+    -483.16
+  ],
+  "css-color-hdr": [
+    21.78,
+    -482.42
+  ],
+  "css-conditional": [
+    40.57,
+    -442.98
+  ],
+  "css-conditional-values": [
+    30.01,
+    -464.53
+  ],
+  "css-contain": [
+    -57,
+    -484.4
+  ],
+  "css-content": [
+    -72.6,
+    -401.65
+  ],
+  "css-counter-styles": [
+    -89.66,
+    -412.54
+  ],
+  "css-display": [
+    -44.1,
+    -506.5
+  ],
+  "css-easing": [
+    -34.64,
+    -396.3
+  ],
+  "css-env": [
+    39.03,
+    -465.66
+  ],
+  "css-exclusions": [
+    -59.45,
+    -413.57
+  ],
+  "css-extensions": [
+    30,
+    -457
+  ],
+  "css-flexbox": [
+    -16.26,
+    -450.84
+  ],
+  "css-font-loading": [
+    49.63,
+    -443.29
+  ],
+  "css-fonts": [
+    35.72,
+    -456.3
+  ],
+  "css-forms": [
+    -11.48,
+    -509.69
+  ],
+  "css-gaps": [
+    -40.78,
+    -454.34
+  ],
+  "css-gcpm": [
+    -62.48,
+    -397.14
+  ],
+  "css-grid": [
+    -40.04,
+    -442.57
+  ],
+  "css-highlight-api": [
+    -43.76,
+    -481.28
+  ],
+  "css-image-animation": [
+    -71.87,
+    -481.37
+  ],
+  "css-images": [
+    -98.38,
+    -449.15
+  ],
+  "css-inline": [
+    -19.05,
+    -443.35
+  ],
+  "css-layout-api": [
+    -45.84,
+    -446.33
+  ],
+  "css-line-grid": [
+    -10.44,
+    -460
+  ],
+  "css-link-params": [
+    -5.41,
+    -485.78
+  ],
+  "css-lists": [
+    -70.84,
+    -411.85
+  ],
+  "css-logical": [
+    -14.73,
+    -429.59
+  ],
+  "css-masking": [
+    -92.69,
+    -469.12
+  ],
+  "css-mixins": [
+    20.62,
+    -433.04
+  ],
+  "css-multicol": [
+    -48.75,
+    -437.76
+  ],
+  "css-namespaces": [
+    54.93,
+    -436.54
+  ],
+  "css-nav": [
+    -34.12,
+    -494.8
+  ],
+  "css-navigation": [
+    57.48,
+    -443.69
+  ],
+  "css-nesting": [
+    31.36,
+    -424.3
+  ],
+  "css-overflow": [
+    -51.16,
+    -497.94
+  ],
+  "css-overscroll": [
+    -36.28,
+    -487.83
+  ],
+  "css-page": [
+    -70.24,
+    -393.09
+  ],
+  "css-page-floats": [
+    -56.43,
+    -430.11
+  ],
+  "css-paint-api": [
+    13.27,
+    -446.06
+  ],
+  "css-parser-api": [
+    20.53,
+    -425.96
+  ],
+  "css-position": [
+    -60.25,
+    -405.16
+  ],
+  "css-properties-values-api": [
+    14.94,
+    -440.06
+  ],
+  "css-pseudo": [
+    -2.22,
+    -507.18
+  ],
+  "css-regions": [
+    -81.39,
+    -392.69
+  ],
+  "css-rhythm": [
+    -4.15,
+    -454.66
+  ],
+  "css-round-display": [
+    -83.85,
+    -444.61
+  ],
+  "css-ruby": [
+    -4.93,
+    -434.76
+  ],
+  "css-scroll-anchoring": [
+    -32.09,
+    -509.57
+  ],
+  "css-scroll-snap": [
+    -27.12,
+    -501.37
+  ],
+  "css-scrollbars": [
+    12.51,
+    -472.68
+  ],
+  "css-shadow": [
+    -31.97,
+    -357.56
+  ],
+  "css-shapes": [
+    -87.47,
+    -452.48
+  ],
+  "css-size-adjust": [
+    56.15,
+    -466.61
+  ],
+  "css-sizing": [
+    -30.31,
+    -436.97
+  ],
+  "css-spatial": [
+    -59.92,
+    -510.6
+  ],
+  "css-speech": [
+    -81,
+    -415.08
+  ],
+  "css-style-attr": [
+    -16.7,
+    -382.47
+  ],
+  "css-syntax": [
+    31.49,
+    -445.28
+  ],
+  "css-tables": [
+    -24.4,
+    -422.71
+  ],
+  "css-text": [
+    -6.65,
+    -441.1
+  ],
+  "css-text-decor": [
+    7.11,
+    -502.13
+  ],
+  "css-transforms": [
+    -97.32,
+    -459.16
+  ],
+  "css-transitions": [
+    -40.94,
+    -395.24
+  ],
+  "css-typed-om": [
+    -76.08,
+    -468.76
+  ],
+  "css-ui": [
+    -9.65,
+    -499.27
+  ],
+  "css-values": [
+    47.1,
+    -451.87
+  ],
+  "css-variables": [
+    20.19,
+    -453.3
+  ],
+  "css-view-transitions": [
+    -107.42,
+    -455.53
+  ],
+  "css-viewport": [
+    -99.02,
+    -439.76
+  ],
+  "css-will-change": [
+    -17.64,
+    -373.23
+  ],
+  "css-writing-modes": [
+    -28.59,
+    -448
+  ],
+  "cssom": [
+    33,
+    -434.64
+  ],
+  "cssom-view": [
+    -46.28,
+    -488.51
+  ],
+  "dapt": [
+    -140.19,
+    -260.74
+  ],
+  "datacue": [
+    -77.17,
+    -72.04
+  ],
+  "dbsc": [
+    -129.42,
+    -114.41
+  ],
+  "deprecation-reporting": [
+    -56.05,
+    -100.71
+  ],
+  "design-principles": [
+    -398.76,
+    -361.31
+  ],
+  "device-attributes": [
+    -31.9,
+    -54.28
+  ],
+  "device-memory": [
+    -172.31,
+    -12.03
+  ],
+  "device-posture": [
+    -91.1,
+    -15.75
+  ],
+  "did": [
+    -406.12,
+    -120.75
+  ],
+  "did-resolution": [
+    -399.84,
+    -115.73
+  ],
+  "digital-credentials": [
+    -169.43,
+    -74.1
+  ],
+  "digital-goods": [
+    -433.67,
+    115.39
+  ],
+  "direct-sockets": [
+    -64.14,
+    -139.68
+  ],
+  "document-isolation-policy": [
+    -42.71,
+    -101.56
+  ],
+  "document-picture-in-picture": [
+    -146.08,
+    33.71
+  ],
+  "document-policy": [
+    -63.87,
+    -118.1
+  ],
+  "dom": [
+    -45.71,
+    -40.67
+  ],
+  "DOM-Parsing": [
+    -176.72,
+    -51.65
+  ],
+  "DOM-Style": [
+    -379.33,
+    -452.34
+  ],
+  "dpub-aam": [
+    -279.92,
+    65.96
+  ],
+  "dpub-aria": [
+    -288.98,
+    65.3
+  ],
+  "dx-prof": [
+    -325.06,
+    -226.11
+  ],
+  "dx-prof-conneg": [
+    -334.95,
+    -228.06
+  ],
+  "ecma-402": [
+    -60.13,
+    41.75
+  ],
+  "ecma-426": [
+    -350.28,
+    204.23
+  ],
+  "ecmascript": [
+    -29.79,
+    34.74
+  ],
+  "edit-context": [
+    -56.75,
+    -162.45
+  ],
+  "element-capture": [
+    199.2,
+    -39.92
+  ],
+  "element-timing": [
+    -28.18,
+    142.89
+  ],
+  "email-verification": [
+    -90.43,
+    -91.14
+  ],
+  "eme-hdcp-version-registry": [
+    139.37,
+    115.97
+  ],
+  "eme-initdata-cenc": [
+    124.51,
+    103.94
+  ],
+  "eme-initdata-keyids": [
+    127.57,
+    114.17
+  ],
+  "eme-initdata-registry": [
+    133.52,
+    92.23
+  ],
+  "eme-initdata-webm": [
+    149.49,
+    93.8
+  ],
+  "eme-stream-mp4": [
+    124.47,
+    92.73
+  ],
+  "eme-stream-registry": [
+    141.39,
+    101.92
+  ],
+  "eme-stream-webm": [
+    141.87,
+    91.91
+  ],
+  "encoding": [
+    24.46,
+    -53.52
+  ],
+  "encrypted-media": [
+    134.67,
+    106.04
+  ],
+  "entries-api": [
+    -149.85,
+    -41.65
+  ],
+  "epub": [
+    -214.89,
+    -421.52
+  ],
+  "epub-a11y": [
+    -286.49,
     134.82
   ],
-  "vibration": [
-    -72.8,
-    -112.43
-  ],
-  "video-rvfc": [
-    -239.02,
-    -500.91
-  ],
-  "virtual-keyboard": [
-    44.61,
-    -151.24
-  ],
-  "vocab-dcat": [
-    -384.32,
-    -96.05
-  ],
-  "vocab-owl-time-agg": [
-    -380.5,
-    -57.81
-  ],
-  "vocab-owl-time-rel": [
-    -371.28,
-    -59.86
-  ],
-  "vocab-ssn": [
-    -386.74,
-    -66.68
-  ],
-  "vocab-ssn-ext": [
-    -390.82,
-    -57.56
-  ],
-  "w3c-patent-policy": [
-    -314.37,
-    -330.02
-  ],
-  "w3c-process": [
-    -318.65,
-    -321.28
-  ],
-  "wai-aria": [
-    14.4,
-    45.9
-  ],
-  "wasm-core": [
-    32.03,
-    178.03
-  ],
-  "wasm-js-api": [
-    38.84,
-    161.18
-  ],
-  "wasm-web-api": [
-    32.28,
-    162.74
-  ],
-  "wcag": [
-    -7.24,
-    37.52
-  ],
-  "web-animations": [
-    2.51,
-    -429.34
-  ],
-  "web-app-launch": [
-    -97.89,
-    -182.92
-  ],
-  "web-based-payment-handler": [
-    173.13,
-    16.88
-  ],
-  "web-locks": [
-    -54.67,
-    -211.5
-  ],
-  "web-nfc": [
-    3.52,
-    -152.23
-  ],
-  "web-otp": [
-    -36.39,
-    -147.23
-  ],
-  "web-share": [
-    -70.33,
-    -220.98
-  ],
-  "web-share-target": [
-    -171.86,
-    33.35
-  ],
-  "web-smart-card": [
-    -14.28,
-    -179.73
-  ],
-  "webaudio": [
-    65.31,
-    -159.22
-  ],
-  "webauthn": [
-    -216.84,
-    -33.7
-  ],
-  "webcodecs": [
-    77.97,
-    -348.13
-  ],
-  "webcodecs-aac-codec-registration": [
-    61.69,
-    -345.21
-  ],
-  "webcodecs-alaw-codec-registration": [
-    85.85,
-    -335.96
-  ],
-  "webcodecs-av1-codec-registration": [
-    63.68,
-    -338.17
-  ],
-  "webcodecs-avc-codec-registration": [
-    67.39,
-    -347.64
-  ],
-  "webcodecs-codec-registry": [
-    83.75,
-    -326.8
-  ],
-  "webcodecs-flac-codec-registration": [
-    69.05,
-    -355.41
-  ],
-  "webcodecs-hevc-codec-registration": [
-    67.33,
-    -328.33
-  ],
-  "webcodecs-mp3-codec-registration": [
-    88.55,
-    -340.39
-  ],
-  "webcodecs-opus-codec-registration": [
-    94.13,
-    -325.08
-  ],
-  "webcodecs-pcm-codec-registration": [
-    96.99,
-    -332.17
-  ],
-  "webcodecs-ulaw-codec-registration": [
-    94.64,
-    -343.59
-  ],
-  "webcodecs-video-frame-metadata-registry": [
-    80.37,
-    -362.36
-  ],
-  "webcodecs-vorbis-codec-registration": [
-    75.84,
-    -322.04
-  ],
-  "webcodecs-vp8-codec-registration": [
-    62.92,
-    -354.11
-  ],
-  "webcodecs-vp9-codec-registration": [
-    91.08,
-    -351.83
-  ],
-  "webcrypto": [
-    -69.34,
-    -141.32
-  ],
-  "webcrypto-modern-algos": [
-    -68.39,
-    -154.4
-  ],
-  "webcrypto-secure-curves": [
-    -64.53,
-    -134.04
-  ],
-  "webdriver": [
-    -273.23,
-    23.31
-  ],
-  "webdriver-bidi": [
-    -173.51,
-    74.81
-  ],
-  "webextensions": [
-    169.65,
-    -44.09
-  ],
-  "webextensions-browser-global": [
-    176.51,
-    -36.91
-  ],
-  "WEBGL_blend_equation_advanced_coherent": [
-    -83.17,
-    190.82
-  ],
-  "WEBGL_blend_func_extended": [
-    -53.63,
-    174.27
-  ],
-  "WEBGL_clip_cull_distance": [
-    -79.21,
-    189.25
-  ],
-  "WEBGL_color_buffer_float": [
-    -54.23,
-    202.31
-  ],
-  "WEBGL_compressed_texture_astc": [
-    -87.08,
-    164.52
-  ],
-  "WEBGL_compressed_texture_etc": [
-    -104.13,
-    203.06
-  ],
-  "WEBGL_compressed_texture_etc1": [
-    -72.61,
-    191.18
-  ],
-  "WEBGL_compressed_texture_pvrtc": [
-    -62.33,
-    167.7
-  ],
-  "WEBGL_compressed_texture_s3tc": [
-    -121.55,
-    147.82
-  ],
-  "WEBGL_compressed_texture_s3tc_srgb": [
-    -113.42,
-    159.01
-  ],
-  "WEBGL_debug_renderer_info": [
-    -96.09,
-    193.37
-  ],
-  "WEBGL_debug_shaders": [
-    -102.79,
-    126.84
-  ],
-  "WEBGL_depth_texture": [
-    -110.48,
-    165.51
-  ],
-  "WEBGL_draw_buffers": [
-    -124.61,
-    158.65
-  ],
-  "WEBGL_draw_instanced_base_vertex_base_instance": [
-    -69.04,
-    177.66
-  ],
-  "WEBGL_lose_context": [
-    -123.73,
-    172.39
-  ],
-  "WEBGL_multi_draw": [
-    -88.42,
-    198.8
-  ],
-  "WEBGL_multi_draw_instanced_base_vertex_base_instance": [
-    -63.67,
-    209.9
-  ],
-  "WEBGL_polygon_mode": [
-    -104.41,
-    139.13
-  ],
-  "WEBGL_provoking_vertex": [
-    -72.72,
-    154.86
-  ],
-  "WEBGL_render_shared_exponent": [
-    -128.65,
-    149.97
-  ],
-  "WEBGL_shader_pixel_local_storage": [
-    -122.77,
-    139.57
-  ],
-  "WEBGL_stencil_texturing": [
-    -76.14,
-    138.73
-  ],
-  "webgl1": [
-    -179.97,
-    -338.81
-  ],
-  "webgl2": [
-    27.05,
-    -133.98
-  ],
-  "webgpu": [
-    -175.35,
-    -329.19
-  ],
-  "webidl": [
-    31.27,
-    -144.33
-  ],
-  "webmcp": [
-    15.21,
-    -104.41
-  ],
-  "webmidi": [
-    77.11,
-    -152.29
-  ],
-  "webnn": [
-    19.36,
-    -118.2
-  ],
-  "webpackage": [
-    -150.17,
-    -2.05
-  ],
-  "webrtc": [
-    47.31,
-    -195.34
-  ],
-  "webrtc-encoded-transform": [
-    35.38,
-    -221.82
-  ],
-  "webrtc-extensions": [
-    43.93,
-    -207.11
-  ],
-  "webrtc-ice": [
-    49.99,
-    -182.2
-  ],
-  "webrtc-identity": [
-    44.77,
-    -219.2
-  ],
-  "webrtc-priority": [
-    57.91,
-    -196.64
-  ],
-  "webrtc-stats": [
-    52.43,
-    -209.21
-  ],
-  "webrtc-svc": [
-    71.37,
-    -368.52
-  ],
-  "websockets": [
-    -182.22,
-    81.74
-  ],
-  "webtransport": [
-    -184.85,
-    71.81
-  ],
-  "webview-usage-and-challenges": [
-    -172.68,
-    -142.87
-  ],
-  "webvtt": [
-    -31.03,
-    -444.27
-  ],
-  "webxr": [
-    -157.15,
-    -295.21
-  ],
-  "webxr-ar-module": [
-    -171.24,
-    -298.9
-  ],
-  "webxr-depth-sensing": [
-    -168.72,
-    -287.92
-  ],
-  "webxr-dom-overlays": [
-    -145.94,
-    -308.47
-  ],
-  "webxr-gamepads-module": [
-    -142.52,
-    -301.24
-  ],
-  "webxr-hand-input": [
-    -161.37,
-    -309.16
-  ],
-  "webxr-hit-test": [
-    -154.29,
-    -313.73
-  ],
-  "webxr-lighting-estimation": [
-    -27.2,
-    -86.83
-  ],
-  "webxr-plane-detection": [
-    -146.4,
-    -294.83
-  ],
-  "webxr-webgpu-binding": [
-    -150.9,
-    -280.81
-  ],
-  "webxrlayers": [
-    -161.14,
+  "epub-rs": [
+    -215.33,
+    -398
+  ],
+  "ESSL": [
+    100.6,
+    -352.39
+  ],
+  "ethical-web-principles": [
+    -390.07,
+    -374.75
+  ],
+  "event-timing": [
+    -21.28,
+    140.21
+  ],
+  "execCommand": [
+    -68.68,
+    -154.31
+  ],
+  "explainer-explainer": [
+    -369.07,
+    -369.27
+  ],
+  "explicit-javascript-compile-hints-file-based": [
+    -17.04,
+    27.68
+  ],
+  "EXT_blend_minmax": [
+    -238.94,
+    255.46
+  ],
+  "EXT_clip_control": [
+    -214.1,
+    244.95
+  ],
+  "EXT_color_buffer_float": [
+    -176.01,
+    292.99
+  ],
+  "EXT_color_buffer_half_float": [
+    -227.31,
+    275.96
+  ],
+  "EXT_conservative_depth": [
+    -225.23,
+    261.04
+  ],
+  "EXT_depth_clamp": [
+    -190.79,
+    300.27
+  ],
+  "EXT_disjoint_timer_query": [
+    -172.38,
+    249.47
+  ],
+  "EXT_disjoint_timer_query_webgl2": [
+    -215.61,
+    248.56
+  ],
+  "EXT_float_blend": [
+    -180.39,
+    280.64
+  ],
+  "EXT_frag_depth": [
+    -209.31,
+    299.61
+  ],
+  "EXT_polygon_offset_clamp": [
+    -167.66,
+    278.2
+  ],
+  "EXT_render_snorm": [
+    -208.23,
+    233.19
+  ],
+  "EXT_shader_texture_lod": [
+    -189.23,
+    262.19
+  ],
+  "EXT_sRGB": [
+    -215.85,
+    279.94
+  ],
+  "EXT_texture_compression_bptc": [
+    -180.01,
+    274.73
+  ],
+  "EXT_texture_compression_rgtc": [
+    -203.21,
+    221.15
+  ],
+  "EXT_texture_filter_anisotropic": [
+    -168.89,
+    271.19
+  ],
+  "EXT_texture_mirror_clamp_to_edge": [
+    -216.56,
+    271.09
+  ],
+  "EXT_texture_norm16": [
+    -228.01,
+    231.45
+  ],
+  "eyedropper-api": [
+    -44.88,
+    -60
+  ],
+  "fedcm": [
+    -95.97,
+    -102.07
+  ],
+  "fenced-frame": [
+    -30.06,
+    -114.84
+  ],
+  "fetch": [
+    -117.98,
+    -117.7
+  ],
+  "fetch-metadata": [
+    -114.9,
+    -108.44
+  ],
+  "fido-client-to-authenticator-protocol": [
+    -159.56,
+    -77.43
+  ],
+  "file-system-access": [
+    -131.93,
+    -31.41
+  ],
+  "FileAPI": [
+    -139.06,
+    -48.76
+  ],
+  "fill-stroke": [
+    12.74,
+    -493.7
+  ],
+  "filter-effects": [
+    -99.82,
+    -469.02
+  ],
+  "fingerprinting-guidance": [
+    -160.75,
+    -23.2
+  ],
+  "first-party-sets": [
+    -127.55,
+    -99.84
+  ],
+  "font-metrics-api": [
+    -66.92,
+    -473.28
+  ],
+  "fragid-best-practices": [
+    -368.67,
+    -354.99
+  ],
+  "fs": [
+    -137.39,
+    -37.02
+  ],
+  "fullscreen": [
+    -154.94,
+    33.47
+  ],
+  "furthering-human-rights": [
+    -347.96,
+    -375.48
+  ],
+  "gamepad": [
+    12.26,
+    222.22
+  ],
+  "generic-sensor": [
+    -73.53,
+    20.22
+  ],
+  "geolocation": [
+    -102.86,
+    25.57
+  ],
+  "geolocation-element": [
+    -40.37,
+    -499.31
+  ],
+  "geometry": [
+    4.73,
+    231.84
+  ],
+  "get-installed-related-apps": [
+    -4.93,
+    -107.93
+  ],
+  "GIF": [
+    -214.83,
+    -434.19
+  ],
+  "glTF": [
+    -354.7,
+    334.9
+  ],
+  "gpc": [
+    -395.17,
+    68.24
+  ],
+  "graphics-aam": [
+    -304.97,
+    91.13
+  ],
+  "graphics-aria": [
+    -301.52,
+    83.16
+  ],
+  "group:Accessibility at the Edge Community Group": [
+    -247.83,
+    87.24
+  ],
+  "group:Accessibility Discoverability Vocabulary for Schema.org Community Group": [
+    -293.95,
+    114.93
+  ],
+  "group:Accessibility Guidelines Working Group": [
+    -251.09,
+    136.91
+  ],
+  "group:Accessibility Internationalization Community Group": [
+    -256.02,
+    100.59
+  ],
+  "group:Accessibility Roles and Responsibilities Mapping (ARRM) Community Group": [
+    -248.8,
+    106.16
+  ],
+  "group:Accessible Platform Architectures Working Group": [
+    -241.77,
+    137.31
+  ],
+  "group:Accessible Rich Internet Applications Working Group": [
+    -296.26,
+    75.92
+  ],
+  "group:Accessible Synchronized Multimedia for Publishing Community Group": [
+    -285.71,
+    114.72
+  ],
+  "group:ACT Rules Community Group": [
+    -267.09,
+    104.08
+  ],
+  "group:Adaptation and Personalization Community Group": [
+    -239.75,
+    88.19
+  ],
+  "group:Advancing Accessibility Resources Community Group": [
+    -246.67,
+    97.35
+  ],
+  "group:Advancing Democracy with Ontologies, Reasoning, and Artificial Intelligence (ADORAI)": [
+    50.56,
+    -251.93
+  ],
+  "group:Advisory Board": [
+    -338.99,
+    -370.32
+  ],
+  "group:Advisory Committee": [
+    -359.61,
+    -325.71
+  ],
+  "group:Agent Conformance and Benchmarking Community Group": [
+    -496.36,
+    -185.12
+  ],
+  "group:Agent Declaration and Assurance Community Group": [
+    -495.37,
+    -199.18
+  ],
+  "group:Agent Identity Registry Protocol Community Group": [
+    -498.66,
+    -194.37
+  ],
+  "group:Agent Trust Protocol (ATP) Community Group": [
+    -506.71,
+    -189.52
+  ],
+  "group:Agent-Ready Video Community Group": [
+    54.63,
+    -232.07
+  ],
+  "group:Agent-to-Web Framework (A2WF) Community Group": [
+    -501.39,
+    -208.26
+  ],
+  "group:Agentic Arbitration Protocol Community Group": [
+    -510.59,
+    -210.12
+  ],
+  "group:Agentic Integrity Verification Specification Community Group": [
+    -511.69,
+    -199.37
+  ],
+  "group:AI Agent Memory Interoperability Community Group": [
+    -504.31,
+    -181.22
+  ],
+  "group:AI Agent Protocol Community Group": [
+    -485.23,
+    -240.35
+  ],
+  "group:AI Computed Provenance Community Group": [
+    -487.21,
+    -187.65
+  ],
+  "group:AI Content Disclosure Community Group": [
+    -513.77,
+    -222.98
+  ],
+  "group:AI Judgement Event Community Group": [
+    -518.18,
+    -208.86
+  ],
+  "group:AI KR (Artificial Intelligence Knowledge Representation) Community Group": [
+    -484.93,
+    -228.97
+  ],
+  "group:AI Visibility Lifecycle Framework Community Group": [
+    90.75,
+    -230.37
+  ],
+  "group:AI-Driven Web Standards Specification Community Group": [
+    -523.46,
+    -230.66
+  ],
+  "group:AI-Editable HTML Workbook Community Group": [
+    230.05,
+    -248.57
+  ],
+  "group:Anti-Fraud Community Group": [
+    -380.21,
+    66.14
+  ],
+  "group:Applications and Real-Time Area": [
+    -189.77,
+    -402.06
+  ],
+  "group:Applications Area": [
+    -50.67,
+    -250.2
+  ],
+  "group:ARIA and Assistive Technologies Community Group": [
+    -487.19,
+    -299.41
+  ],
+  "group:ART Area General Applications Working Group Working Group": [
+    -309.84,
+    -194.92
+  ],
+  "group:Audio Community Group": [
+    -143.16,
+    -301.84
+  ],
+  "group:Audio Description Community Group": [
+    -196.52,
+    -266.72
+  ],
+  "group:Audio Working Group": [
+    -142.47,
+    -293.42
+  ],
+  "group:Authoring Tool Accessibility Guidelines Community Group": [
+    -258.93,
+    111.34
+  ],
+  "group:Autofill Community Group": [
+    -446.12,
+    111.57
+  ],
+  "group:Automotive Ontology Community Group": [
+    -471.93,
+    -304.37
+  ],
+  "group:Autonomous Agents on the Web Community Group": [
+    -477.01,
+    -234.95
+  ],
+  "group:Best Practices for Multilingual Linked Open Data Community Group": [
+    -532.15,
+    -273.61
+  ],
+  "group:Bibframe2Schema.org Community Group": [
+    -450.97,
+    -261.57
+  ],
+  "group:BiDirectional or Server-Initiated HTTP Working Group": [
+    -133.33,
+    -277.64
+  ],
+  "group:Biomass Open Origin Specification for Tracking (BOOST) Community Group": [
+    313.89,
+    -188.21
+  ],
+  "group:Bioschemas for lifesciences Community Group": [
+    -479.32,
+    -275.71
+  ],
+  "group:Board of Directors": [
+    -358.1,
+    -379.89
+  ],
+  "group:Browser Data Portability Community Group": [
+    225.62,
+    -289.9
+  ],
+  "group:Browser Testing and Tools Working Group": [
+    -114.33,
+    -270.62
+  ],
+  "group:Building Blocks for HTTP APIs Working Group": [
+    -298.06,
+    321.27
+  ],
+  "group:Building Device Naming Standards Community Group": [
+    -285.37,
+    -155.47
+  ],
+  "group:Cascading Style Sheets (CSS) Working Group": [
+    -30.25,
+    -381.9
+  ],
+  "group:Chemistry for the Web and Publishing Community Group": [
+    -286.8,
+    106.35
+  ],
+  "group:Chinese DID & VC Community Group": [
+    81.29,
+    -224.11
+  ],
+  "group:Chinese Web Interest Group": [
+    72.29,
+    -224.31
+  ],
+  "group:Circular Economy and Digital Product Passports Community Group": [
+    -446.37,
+    54.78
+  ],
+  "group:Civic Technology Community Group": [
+    -400.85,
+    67.57
+  ],
+  "group:Codec Working Group": [
+    171.34,
+    -99.97
+  ],
+  "group:Cognitive Accessibility Community Group": [
+    -257.79,
+    89.58
+  ],
+  "group:Cognitive AI Community Group": [
+    -490.75,
+    -219.96
+  ],
+  "group:Color on the Web Community Group": [
+    -186.71,
+    -267.26
+  ],
+  "group:Community Group Program Community Group": [
+    42.57,
+    -255.72
+  ],
+  "group:Compatibility Workstream": [
+    67.83,
+    -455.27
+  ],
+  "group:CompuServe Incorporated": [
+    -217.83,
+    -442.42
+  ],
+  "group:Concise Binary Object Representation Maintenance and Extensions Working Group": [
+    -151.61,
+    -310.87
+  ],
+  "group:Console Workstream": [
+    -32.69,
+    51.1
+  ],
+  "group:Content and Originator Authenticity Community Group": [
+    67.16,
+    -225.13
+  ],
+  "group:Credentials Community Group": [
+    -420.53,
+    -111.71
+  ],
+  "group:Credible Web Community Group": [
+    -402.47,
+    60.23
+  ],
+  "group:CSS4 Community Group": [
+    82.55,
+    -284.81
+  ],
+  "group:Cybernetic Avatar Community Group": [
+    252.03,
+    -224.64
+  ],
+  "group:Data Documentation Community Group": [
+    -335.33,
+    -207.59
+  ],
+  "group:Data Façades Community Group": [
+    -510.59,
+    -261.21
+  ],
+  "group:Data Interoperating Architecture Community Group": [
+    -401.57,
+    98.95
+  ],
+  "group:Data Privacy Vocabularies and Controls Community Group": [
+    -516.76,
+    -300.19
+  ],
+  "group:Data Shapes Working Group": [
+    -248.27,
+    -156.07
+  ],
+  "group:Dataset Exchange Working Group": [
+    -334.41,
+    -217.19
+  ],
+  "group:Dataspaces Community Group": [
+    -516.74,
+    -290.54
+  ],
+  "group:DDS: Decentralized Deliberation Stack Community Group": [
+    -490.23,
+    -256.87
+  ],
+  "group:Decentralized Identifier Working Group": [
+    -409.72,
+    -111.65
+  ],
+  "group:Design System Documentation Community Group": [
+    81.2,
+    -299.21
+  ],
+  "group:Design Tokens Community Group": [
+    69.57,
+    -296.4
+  ],
+  "group:Devices and Sensors Working Group": [
+    -89.3,
+    -1.22
+  ],
+  "group:DID Methods Working Group": [
+    -412.39,
+    -100.9
+  ],
+  "group:Distributed Tracing Working Group": [
+    -286.26,
+    -44.39
+  ],
+  "group:Documentation Community Group": [
+    21.85,
+    -254.98
+  ],
+  "group:DOM Working Group": [
+    -390.23,
+    -452.31
+  ],
+  "group:DOM Workstream": [
+    -37.72,
+    -33.73
+  ],
+  "group:Educational and Occupational Credentials in schema.org Community Group": [
+    -443.88,
+    -244.96
+  ],
+  "group:Embedded Web Engines & Native Web Runtimes Community Group": [
+    57.19,
+    -253.13
+  ],
+  "group:Encoding Workstream": [
+    16.45,
+    -63
+  ],
+  "group:Entity Reconciliation Community Group": [
+    -471.04,
+    -260.05
+  ],
+  "group:Equity Community Group": [
+    -431,
+    47.41
+  ],
+  "group:Ethical Presence Anchoring Community Group": [
+    277.12,
+    -230.08
+  ],
+  "group:EthTrust Community Group": [
+    338.59,
+    -250.65
+  ],
+  "group:EXPath Community Group": [
+    -308.01,
+    -453.96
+  ],
+  "group:Exploration Interest Group": [
+    -467.36,
+    62.52
+  ],
+  "group:FAIR Data Point Community Group": [
+    305.85,
+    -267.44
+  ],
+  "group:Federated Identity Community Group": [
+    -408.02,
+    93.85
+  ],
+  "group:Federated Identity Working Group": [
+    -414.25,
+    106.25
+  ],
+  "group:Fetch Workstream": [
+    30.46,
+    -40.07
+  ],
+  "group:FIDO2 Technical Working Group": [
+    -154.85,
+    -80.13
+  ],
+  "group:Financial Industry Business Ontology Community Group": [
+    -470.14,
+    -296.18
+  ],
+  "group:Fullscreen API Workstream": [
+    -148.64,
+    42.15
+  ],
+  "group:Games Community Group": [
+    -196.31,
+    -259.47
+  ],
+  "group:General Area": [
+    164,
+    -73.78
+  ],
+  "group:Generative UI Community Group": [
+    83.46,
+    -234.96
+  ],
+  "group:glTF Working Group": [
+    -354.48,
+    324
+  ],
+  "group:GPU for the Web Community Group": [
+    -53.69,
+    237.15
+  ],
+  "group:GPU for the Web Working Group": [
+    -45.35,
+    241.57
+  ],
+  "group:Healthcare Schema Vocabulary Community Group": [
+    -474.25,
+    -286.59
+  ],
+  "group:High Assurance Profile for W3C VCDM 2.0 Community Group": [
+    -430.79,
+    -107.31
+  ],
+  "group:High-Performance Baseline for Web Apps Community Group": [
+    68.29,
+    -256.15
+  ],
+  "group:Holon Graph Community Group": [
+    -493.9,
+    -267.24
+  ],
+  "group:HTML Working Group": [
+    27.78,
+    -276.86
+  ],
+  "group:HTML Workstream": [
+    -17.8,
+    -117.86
+  ],
+  "group:HTTP State Management Mechanism Working Group": [
+    -109.18,
+    -87.62
+  ],
+  "group:HTTP Working Group": [
+    -150.78,
+    150.05
+  ],
+  "group:Hypertext Transfer Protocol Authentication Working Group": [
+    -485.19,
+    -87
+  ],
+  "group:Immersive Captions Community Group": [
+    -183.21,
+    -258.27
+  ],
+  "group:Immersive Web Community Group": [
+    19.21,
+    186
+  ],
+  "group:Immersive Web Working Group": [
+    -6.86,
+    209.01
+  ],
+  "group:Improving Web Advertising Community Group": [
+    -387.6,
+    84.68
+  ],
+  "group:India Digital Accessibility Advocacy Network (IDAAN) Community Group": [
+    302.04,
+    -238.32
+  ],
+  "group:Individual Submissions": [
+    -435.7,
+    -73.26
+  ],
+  "group:Infinite Canvas Community Group": [
+    309.86,
+    -303.38
+  ],
+  "group:Information Architecture Community Group": [
+    -529.27,
+    -264.98
+  ],
+  "group:Information Centric Networking Community Group": [
+    242.28,
+    -325.06
+  ],
+  "group:Infra Workstream": [
+    -9.61,
+    -63.47
+  ],
+  "group:Internationalization Interest Group": [
+    42.68,
+    -277.23
+  ],
+  "group:Internationalization Working Group": [
+    34.9,
+    -284.72
+  ],
+  "group:Introduction Layer Community Group": [
+    225.69,
+    -172.49
+  ],
+  "group:Invisible Markup Community Group": [
+    -321.4,
+    -460.79
+  ],
+  "group:ISO/IEC JTC 1/SC 29": [
+    -242.1,
+    -406.92
+  ],
+  "group:JIM Structured Graphics Community Group": [
+    217.8,
+    -200.6
+  ],
+  "group:JSON for Linked Data Community Group": [
+    -543.63,
+    -280
+  ],
+  "group:JSON-LD Working Group": [
+    -415.11,
+    -73.4
+  ],
+  "group:Kerberos Working Group": [
+    -170.52,
+    -492.28
+  ],
+  "group:Knowledge Graph Construction Community Group": [
+    -502.7,
+    -259.36
+  ],
+  "group:Linked Building Data Community Group": [
+    -290.21,
+    -149.82
+  ],
+  "group:Linked Web Storage Working Group": [
+    -507.52,
+    -286.72
+  ],
+  "group:Loading & Control API for Web Games Community Group": [
+    -192.79,
+    -253.37
+  ],
+  "group:Maps For HTML Community Group": [
+    92.75,
+    -288.97
+  ],
+  "group:Math Working Group": [
+    8.18,
+    -395.37
+  ],
+  "group:Media and Entertainment Interest Group": [
+    58.73,
+    -215.46
+  ],
+  "group:Media Content Metadata Japanese Community Group": [
+    49.47,
+    -211.08
+  ],
+  "group:Media Working Group": [
+    81.27,
+    111.91
+  ],
+  "group:Meta-Layer Infrastructure Community Group": [
+    252.63,
+    -159.19
+  ],
+  "group:Metaverse Interoperability Community Group": [
+    -175.23,
+    -255
+  ],
+  "group:MIME Sniffing Workstream": [
+    -90.37,
+    -171.27
+  ],
+  "group:MiniApps Ecosystem Community Group": [
+    99.49,
+    -257.47
+  ],
+  "group:Mobile Web Test Suites Working Group": [
+    206.26,
+    44.09
+  ],
+  "group:Multidimensional Quality Metrics (MQM) Community Group": [
+    188.11,
+    -191.29
+  ],
+  "group:Music Notation Community Group": [
+    -196.23,
+    -275.61
+  ],
+  "group:MySignals Community Group": [
+    173.39,
+    -265.56
+  ],
+  "group:NeuroSchema Community Group": [
+    247.35,
+    -199.47
+  ],
+  "group:NLWeb Community Group": [
+    -494.5,
+    -241.88
+  ],
+  "group:No Build Community Group": [
+    51.76,
+    -282.74
+  ],
+  "group:Nordic Accessibility Community Group": [
+    -267.46,
+    94.74
+  ],
+  "group:Nordic Chapter Smart City / Web of Things Community Group": [
+    38.76,
+    -224.95
+  ],
+  "group:nostr Community Group": [
+    -552.3,
+    -277.17
+  ],
+  "group:Notation 3 (N3) Community Group": [
+    -498.68,
+    -302.44
+  ],
+  "group:Notifications API Workstream": [
+    -15.68,
+    4.3
+  ],
+  "group:ODRL Community Group": [
+    -525.74,
+    -299.1
+  ],
+  "group:Online Safety Community Group": [
+    -415.15,
+    62.59
+  ],
+  "group:Ontologies and Knowledge Graphs in Industry Community Group": [
+    -503.7,
+    -270.77
+  ],
+  "group:Ontology for Agents, Systems, and Integration of Services Community Group": [
+    -529.05,
+    -241.94
+  ],
+  "group:Ontology-Lexica Community Group": [
+    -534.03,
+    -284.12
+  ],
+  "group:Open UI Community Group": [
+    76.37,
+    -290.23
+  ],
+  "group:Open Web Gaming and Creator Communities Community Group": [
+    249.01,
+    -278.52
+  ],
+  "group:OpenActive Community Group": [
+    -520.83,
+    -272.1
+  ],
+  "group:OpenGL ES Working Group": [
+    106.45,
+    -361.59
+  ],
+  "group:OpenTrack Community Group": [
+    325.99,
+    -214.74
+  ],
+  "group:Passkey Document Signing Community Group": [
+    -456.48,
+    -280.45
+  ],
+  "group:Patents and Standards Interest Group": [
+    -341.46,
+    -343.78
+  ],
+  "group:Payment Support for the EU Digital Identity Wallet Community Group": [
+    -421.59,
+    -119.83
+  ],
+  "group:Peripheral APIs Workstream": [
+    -142.55,
+    14.94
+  ],
+  "group:Permanent Identifier Community Group": [
+    -404.09,
+    -99.94
+  ],
+  "group:Pointer Events Working Group": [
+    -41.51,
+    214.93
+  ],
+  "group:Portable Network Graphics (PNG) Working Group": [
+    -173.07,
+    -266.78
+  ],
+  "group:Portable Web Content Format (PortableWeb) Community Group": [
+    206.01,
+    -276.41
+  ],
+  "group:Positive Work Environment Community Group": [
+    -352.53,
+    -338.52
+  ],
+  "group:Privacy Community Group": [
+    -380.7,
+    76.46
+  ],
+  "group:Privacy Working Group": [
+    -393.86,
+    75.21
+  ],
+  "group:Private Advertising Technology Community Group": [
+    -375.01,
+    78.27
+  ],
+  "group:Private Advertising Technology Working Group": [
+    -382.26,
+    90.64
+  ],
+  "group:Procedural Memory Knowledge Representation Community Group": [
+    -493.79,
+    -229.28
+  ],
+  "group:Publishing Community Group": [
+    -296.4,
+    122.56
+  ],
+  "group:Publishing Maintenance Working Group": [
+    -285.22,
+    124.23
+  ],
+  "group:QUIC Working Group": [
+    -202.07,
+    -410.92
+  ],
+  "group:Quirks Mode Workstream": [
+    -47.4,
+    -420.27
+  ],
+  "group:RDF & SPARQL Working Group": [
+    -270.06,
+    -197.46
+  ],
+  "group:RDF Dataset Canonicalization and Hash Working Group": [
+    -420.83,
+    -102.61
+  ],
+  "group:RDF JavaScript Libraries Community Group": [
+    -546.05,
+    -268.87
+  ],
+  "group:RDF Rust Common Crates Community Group": [
+    -511.98,
+    -308.18
+  ],
+  "group:RDF Stream Processing Community Group": [
+    -551.88,
+    -255.89
+  ],
+  "group:RDF Test Suite Curation Community Group": [
+    -556.14,
+    -266.31
+  ],
+  "group:RDF Working Group": [
+    -300.09,
+    -221.77
+  ],
+  "group:RDF-DEV Community Group": [
+    -503.23,
+    -309.77
+  ],
+  "group:RecordWeb Community Group": [
+    188.64,
+    -223.2
+  ],
+  "group:Rights Automation for Market Data Community Group": [
+    -529.13,
+    -292.44
+  ],
+  "group:RUM Community Group": [
+    -453.46,
+    67.68
+  ],
+  "group:Schema Architypes Community Group": [
+    -447.61,
+    -255.19
+  ],
+  "group:Schema Bib Extend Community Group": [
+    -458.11,
+    -261.22
+  ],
+  "group:Schema Course extension Community Group": [
+    -454.38,
+    -246.5
+  ],
+  "group:Schema Extensions for IoT Community Group": [
+    -297.62,
+    -144.43
+  ],
+  "group:Schema.org Community Group": [
+    -465.9,
+    -284.05
+  ],
+  "group:Schema.org for datasets Community Group": [
+    -461.53,
+    -252.9
+  ],
+  "group:Screen Capture Community Group": [
+    206.59,
+    -45.79
+  ],
+  "group:Second Screen Community Group": [
+    -152,
+    -276.69
+  ],
+  "group:Second Screen Working Group": [
+    -150.1,
+    -287.03
+  ],
+  "group:Security Interest Group": [
+    -414.51,
+    73.05
+  ],
+  "group:Security Web Application Guidelines Community Group": [
+    20.61,
+    -248.31
+  ],
+  "group:Semantic 3D Content Accessibility Community Group": [
+    6.87,
+    187.43
+  ],
+  "group:Semantic Agent Communication Community Group": [
+    -519.47,
+    -238.77
+  ],
+  "group:Semantic HTML-vocabulary Community Group": [
+    -484.99,
+    -291.76
+  ],
+  "group:Semantic Web in Health Care and Life Sciences Community Group": [
+    -484.69,
+    -283.46
+  ],
+  "group:Sensory Stimulation Vocabulary Community Group": [
+    200.65,
+    -242.14
+  ],
+  "group:Shape Expressions Community Group": [
+    -469.44,
+    -245.01
+  ],
+  "group:Social Web Incubator Community Group": [
+    -409.93,
+    51.33
+  ],
+  "group:Social Web Working Group": [
+    -421.65,
+    49.43
+  ],
+  "group:Solid Community Group": [
+    -506.39,
+    -295.57
+  ],
+  "group:SPARQL-dev Community Group": [
+    -508.46,
+    -251.16
+  ],
+  "group:Spatial Data on the Web Interest Group": [
+    -330.22,
+    -170.38
+  ],
+  "group:Spatio-temporal Data on the Web Working Group": [
+    -330.48,
+    -195.27
+  ],
+  "group:Spec Editors Community Group": [
+    39.18,
+    -246.63
+  ],
+  "group:Sport Schema Community Group": [
+    -461.1,
+    -291.38
+  ],
+  "group:Storage and Transport Formats Working Group": [
+    189.99,
+    -85.05
+  ],
+  "group:Storage Workstream": [
+    -122.63,
+    -35.62
+  ],
+  "group:Streams Workstream": [
+    -217.47,
+    -377.63
+  ],
+  "group:Sustainability Community Group": [
+    -439.24,
+    58.46
+  ],
+  "group:Sustainable Web Interest Group": [
+    -434.4,
+    52.55
+  ],
+  "group:SVG Accessibility Task Force": [
+    -256.33,
+    57.12
+  ],
+  "group:SVG Working Group": [
+    -114.41,
+    -446.31
+  ],
+  "group:Sync on the Web Community Group": [
+    -137.79,
+    -299.18
+  ],
+  "group:Talent Marketplace Signaling Community Group": [
+    -458.66,
+    -237.74
+  ],
+  "group:TC39": [
+    -359.24,
+    247.53
+  ],
+  "group:Technical Architecture Group": [
+    -377.32,
+    -349.44
+  ],
+  "group:Test Utils Workstream": [
+    -266.14,
+    -296.8
+  ],
+  "group:Text and Data Mining Reservation Protocol Community Group": [
+    -297.51,
+    130.62
+  ],
+  "group:The Tourism Structured Web Data Community Group": [
+    -462.33,
+    -300.46
+  ],
+  "group:Threat Modeling Community Group": [
+    -422.64,
+    66.89
+  ],
+  "group:Threats and Harms Community Group": [
+    -425.32,
+    55.62
+  ],
+  "group:Timed Text Working Group": [
+    -152.81,
+    -257.28
+  ],
+  "group:Tracking Protection Working Group": [
+    -302.62,
+    -26.23
+  ],
+  "group:TREE hypermedia Community Group": [
+    -543.45,
+    -254.82
+  ],
+  "group:Typed Context Protocol Community Group": [
+    -497.66,
+    -276.68
+  ],
+  "group:Unhosted Web Community Group": [
+    -537.52,
+    -264.83
+  ],
+  "group:Unified Care Model Community Group": [
+    284.06,
+    -162.13
+  ],
+  "group:Universal DID-Native Addressing (UDNA) Community Group": [
+    -266.38,
+    -504.09
+  ],
+  "group:Universal Health Data Schemas for Privacy-Preserving AI Community Group": [
+    -263.96,
+    -493.47
+  ],
+  "group:URL Workstream": [
+    -13.97,
+    -83.49
+  ],
+  "group:User Journey Graph (UJG) Community Group": [
+    273.09,
+    -300.87
+  ],
+  "group:UTXO Web Wallet Interoperability Community Group": [
+    274.7,
+    -264.91
+  ],
+  "group:Verifiable Credentials Working Group": [
+    -442.15,
+    -95.15
+  ],
+  "group:Verifiable Supply Chain Community Group": [
+    -491.74,
+    -207.79
+  ],
+  "group:Voice Interaction Community Group": [
+    -534.91,
+    -235.75
+  ],
+  "group:W3C Open Source Program Community Group": [
+    29.51,
+    -252.7
+  ],
+  "group:W3C Process Community Group": [
+    -342.64,
+    -334.04
+  ],
+  "group:WAI Interest Group": [
+    281.62,
+    -194.45
+  ],
+  "group:Web & AI Interest Group": [
+    -465.88,
+    72.38
+  ],
+  "group:Web Application Security Working Group": [
+    -134.98,
+    -123.54
+  ],
+  "group:Web Applications Working Group": [
+    -23.86,
+    -18.71
+  ],
+  "group:Web Authentication Working Group": [
+    -407.46,
+    109.29
+  ],
+  "group:Web Bluetooth Community Group": [
+    37.19,
+    -66.5
+  ],
+  "group:Web Components Community Group": [
+    63.41,
+    -287.96
+  ],
+  "group:Web Content Browser for AI Agents Community Group": [
+    -509.65,
+    -230.26
+  ],
+  "group:Web Editing Community Group": [
+    -69.69,
+    -175.95
+  ],
+  "group:Web Editing Working Group": [
+    -66.04,
+    -163.12
+  ],
+  "group:Web Events Working Group": [
+    -62.94,
+    213.31
+  ],
+  "group:Web Fonts Working Group": [
+    -204.48,
+    -379.13
+  ],
+  "group:Web Forensics Community Group": [
+    -430.77,
+    69.99
+  ],
+  "group:Web Frameworks Community Group": [
+    58.48,
+    -278.73
+  ],
+  "group:Web History Community Group": [
+    -531.08,
+    -257.72
+  ],
+  "group:Web Identity & Credentials Adoption Community Group": [
+    -415.65,
+    93.26
+  ],
+  "group:Web IDL Workstream": [
+    -122.32,
+    10.54
+  ],
+  "group:Web Machine Learning Community Group": [
+    -29.67,
+    27.08
+  ],
+  "group:Web Machine Learning Working Group": [
+    -459.95,
+    76.67
+  ],
+  "group:Web Media API Community Group": [
+    -157.85,
+    -279.33
+  ],
+  "group:Web Media Text Tracks Community Group": [
+    -161.49,
+    -262.07
+  ],
+  "group:Web NFC Community Group": [
+    41.05,
+    -59.69
+  ],
+  "group:Web of Things Community Group": [
+    -301.43,
+    -139.13
+  ],
+  "group:Web of Things Japanese Community Group": [
+    57.13,
+    -224.04
+  ],
+  "group:Web of Things Working Group": [
+    -306.81,
+    -146.41
+  ],
+  "group:Web Payment Security Interest Group": [
+    -410.59,
+    120.67
+  ],
+  "group:Web Payments Working Group": [
+    -434.88,
+    131.67
+  ],
+  "group:Web Performance Working Group": [
+    -29.39,
+    154.66
+  ],
+  "group:Web Platform Incubator Community Group": [
+    -50.52,
+    -69.48
+  ],
+  "group:Web Platform Working Group": [
+    -170.24,
+    -53.15
+  ],
+  "group:Web Real-Time Communications Working Group": [
+    129.74,
+    -62.76
+  ],
+  "group:Web Security Working Group": [
+    -192.5,
+    -306.11
+  ],
+  "group:Web Thing Protocol Community Group": [
+    -306.22,
+    -135.96
+  ],
+  "group:Web-based Digital Twins for Smart Cities Interest Group": [
+    46.13,
+    -220.81
+  ],
+  "group:WebAssembly Community Group": [
+    -330.62,
+    213.68
+  ],
+  "group:WebAssembly Working Group": [
+    -338.24,
+    207.07
+  ],
+  "group:WebDX Community Group": [
+    71.07,
     -280.83
   ],
+  "group:WebExtensions Community Group": [
+    -440.99,
+    85.91
+  ],
+  "group:WebExtensions Working Group": [
+    -451.39,
+    100.55
+  ],
+  "group:WebGL Working Group": [
+    -202.85,
+    266.02
+  ],
+  "group:WebTransport Working Group": [
+    -32.98,
+    -139.33
+  ],
+  "group:WebView Community Group": [
+    65.12,
+    -246.87
+  ],
+  "group:XForms Users Community Group": [
+    -317.49,
+    -443.51
+  ],
+  "group:XMLHttpRequest Workstream": [
+    -167.74,
+    -36.21
+  ],
+  "group:XProc Next Community Group": [
+    -318.76,
+    -451.92
+  ],
+  "group:XQuery and XSLT Extensions Community Group": [
+    -310.67,
+    -463.32
+  ],
+  "gyroscope": [
+    -65.55,
+    12.68
+  ],
+  "handwriting-recognition": [
+    -83.69,
+    -71.34
+  ],
+  "hid": [
+    -148.43,
+    23.71
+  ],
+  "hr-time": [
+    -20.47,
+    166.28
+  ],
+  "html": [
+    -76.12,
+    -59.06
+  ],
+  "html-aam": [
+    -281.06,
+    89.64
+  ],
+  "html-aria": [
+    -286.03,
+    78.23
+  ],
+  "html-media-capture": [
+    -99.71,
+    -8.1
+  ],
+  "html-ruby-extensions": [
+    39.41,
+    -290.19
+  ],
+  "html-xml-tf-report": [
+    -386.49,
+    -350.43
+  ],
+  "i18n-glossary": [
+    -282.8,
+    -228.86
+  ],
+  "idempotency-key-header": [
+    -291.87,
+    312.3
+  ],
+  "idle-detection": [
+    -100.93,
+    30.62
+  ],
+  "iframe-media-pausing": [
+    -73.63,
+    -46.24
+  ],
+  "IFT": [
+    -198.53,
+    -387.02
+  ],
+  "image-capture": [
+    150.77,
+    -22.52
+  ],
+  "image-resource": [
+    -14.71,
+    -22.19
+  ],
+  "imsc-hrm": [
+    -149.11,
+    -244.65
+  ],
+  "IndexedDB": [
+    -118.95,
+    -66.11
+  ],
+  "infra": [
+    -4.98,
+    -53.81
+  ],
+  "ink-enhancement": [
+    -56.98,
+    -53.36
+  ],
+  "input-device-capabilities": [
+    -62.39,
+    205.6
+  ],
+  "input-events": [
+    -78.1,
+    -163.27
+  ],
+  "install-element": [
+    -1.83,
+    -92.22
+  ],
+  "intersection-observer": [
+    -59.91,
+    -491.58
+  ],
+  "intervention-reporting": [
+    -48.49,
+    -99.33
+  ],
+  "is-input-pending": [
+    -38.94,
+    205.31
+  ],
+  "iso10918-5": [
+    -240.62,
+    -416.32
+  ],
+  "iso14496-22": [
+    -244.63,
+    -395.51
+  ],
+  "iso18181-2": [
+    -232.31,
+    -410.58
+  ],
+  "isolated-contexts": [
+    -55.15,
+    -137.08
+  ],
+  "isolated-web-apps": [
+    -11.48,
+    -96.19
+  ],
+  "js-self-profiling": [
+    -52.93,
+    -58
+  ],
+  "json-ld": [
+    -413.08,
+    -64.62
+  ],
+  "json-ld-api": [
+    -411.5,
+    -83.17
+  ],
+  "json-ld-framing": [
+    -422.88,
+    -76.13
+  ],
+  "keyboard-lock": [
+    -47.35,
+    182.78
+  ],
+  "keyboard-map": [
+    -55.4,
+    186.46
+  ],
+  "KHR_parallel_shader_compile": [
+    -186.77,
+    295.5
+  ],
+  "largest-contentful-paint": [
+    -13.32,
+    152.64
+  ],
+  "layered-cookies": [
+    -102.84,
+    -130.23
+  ],
+  "layout-instability": [
+    -2.09,
+    154.51
+  ],
+  "llms-standards": [
+    -331.42,
+    -366.73
+  ],
+  "local-font-access": [
+    -110.66,
+    36.94
+  ],
+  "local-network-access": [
+    -125.48,
+    -129.86
+  ],
+  "login-status": [
+    -100.6,
+    -92.35
+  ],
+  "long-animation-frames": [
+    -28.55,
+    162.74
+  ],
+  "longtasks": [
+    -26.07,
+    181.04
+  ],
+  "magnetometer": [
+    -83.25,
+    5.89
+  ],
+  "managed-configuration": [
+    -32.18,
+    -47.8
+  ],
+  "manifest-app-info": [
+    -27.51,
+    -29.63
+  ],
+  "manifest-incubations": [
+    0.67,
+    -82.09
+  ],
+  "mathml": [
+    8.41,
+    -405.35
+  ],
+  "mathml-aam": [
+    -259.74,
+    62.2
+  ],
+  "mathml-core": [
+    -1.41,
+    -398.22
+  ],
+  "media-capabilities": [
+    -167.06,
+    -290.73
+  ],
+  "media-feeds": [
+    -105.14,
+    -139.83
+  ],
+  "media-playback-quality": [
+    -23.1,
+    186.93
+  ],
+  "media-source": [
+    107.69,
+    69.49
+  ],
+  "mediacapture-automation": [
+    175.92,
+    -51.77
+  ],
+  "mediacapture-extensions": [
+    140.65,
+    -25.82
+  ],
+  "mediacapture-fromelement": [
+    139.22,
+    -79.66
+  ],
+  "mediacapture-handle-actions": [
+    188.28,
+    -30.31
+  ],
+  "mediacapture-region": [
+    198.46,
+    -31.23
+  ],
+  "mediacapture-streams": [
+    189.2,
+    -49.63
+  ],
+  "mediacapture-surface-control": [
+    172.2,
+    -45.22
+  ],
+  "mediacapture-transform": [
+    131.84,
+    -75.58
+  ],
+  "mediacapture-viewport": [
+    174.84,
+    -61.15
+  ],
+  "mediaqueries": [
+    47.04,
+    -460.53
+  ],
+  "mediasession": [
+    -85.77,
+    -186.44
+  ],
+  "mediastream-recording": [
+    116.34,
+    -59.12
+  ],
+  "mimesniff": [
+    -87.33,
+    -177.26
+  ],
+  "miniapp-addressing": [
+    106.28,
+    -264.88
+  ],
+  "miniapp-lifecycle": [
+    94.33,
+    -265.63
+  ],
+  "miniapp-manifest": [
+    91.07,
+    -250.2
+  ],
+  "miniapp-packaging": [
+    96.86,
+    -244.02
+  ],
+  "miniapp-white-paper": [
+    105.29,
+    -246.97
+  ],
+  "mixed-content": [
+    -134.55,
+    -130.27
+  ],
+  "model-element": [
+    -51.79,
+    -514.11
+  ],
+  "motion": [
+    -77.87,
+    -458.65
+  ],
+  "mse-byte-stream-format-isobmff": [
+    107.87,
+    57.55
+  ],
+  "mse-byte-stream-format-mp2t": [
+    111.73,
+    84.81
+  ],
+  "mse-byte-stream-format-mpeg-audio": [
+    116.08,
+    66.18
+  ],
+  "mse-byte-stream-format-registry": [
+    116.39,
+    76.59
+  ],
+  "mse-byte-stream-format-webm": [
+    101.65,
+    77.86
+  ],
+  "mst-content-hint": [
+    119.79,
+    -54.23
+  ],
+  "namespaceState": [
+    -367.4,
+    -349.53
+  ],
+  "nav-tracking-mitigations": [
+    -180.07,
+    -97.74
+  ],
+  "navigation-timing": [
+    -15.18,
+    177.73
+  ],
+  "netinfo": [
+    -38.9,
+    -57.53
+  ],
+  "network-error-logging": [
+    -112.12,
+    -136.03
+  ],
+  "network-reporting": [
+    -39.21,
+    -132.98
+  ],
+  "no-vary-search": [
+    -80.15,
+    -112.99
+  ],
+  "notifications": [
+    -21.85,
+    -4.34
+  ],
+  "NV_shader_noperspective_interpolation": [
+    -225.52,
+    286.03
+  ],
+  "observable": [
+    -58.2,
+    -63.12
+  ],
+  "OES_draw_buffers_indexed": [
+    -194.26,
+    258.58
+  ],
+  "OES_element_index_uint": [
+    -224.24,
+    267.41
+  ],
+  "OES_fbo_render_mipmap": [
+    -167.42,
+    285.34
+  ],
+  "OES_sample_variables": [
+    -198.54,
+    235.08
+  ],
+  "OES_shader_multisample_interpolation": [
+    -197.09,
+    305.8
+  ],
+  "OES_standard_derivatives": [
+    -207.62,
+    250.68
+  ],
+  "OES_texture_float": [
+    -216.46,
+    251.8
+  ],
+  "OES_texture_float_linear": [
+    -203.94,
+    255.1
+  ],
+  "OES_texture_half_float": [
+    -202.26,
+    288.57
+  ],
+  "OES_texture_half_float_linear": [
+    -186.84,
+    245.52
+  ],
+  "OES_vertex_array_object": [
+    -236.78,
+    270.91
+  ],
+  "openscreen-application": [
+    -160.83,
+    -295.37
+  ],
+  "openscreen-network": [
+    -185.14,
+    -300.22
+  ],
+  "orientation-event": [
+    -64.27,
+    2.27
+  ],
+  "orientation-sensor": [
+    -75.24,
+    7.6
+  ],
+  "OVR_multiview2": [
+    -229.2,
+    219.88
+  ],
+  "owl-time": [
+    -324.76,
+    -188.02
+  ],
+  "page-lifecycle": [
+    -40.76,
+    -51.88
+  ],
+  "paint-timing": [
+    -13.41,
+    137.56
+  ],
+  "passkey-endpoints": [
+    -180.42,
+    -82.23
+  ],
+  "payment-method-id": [
+    -443.34,
+    124.8
+  ],
+  "payment-method-manifest": [
+    -441.42,
+    137.51
+  ],
+  "payment-request": [
+    -428.84,
+    123.83
+  ],
+  "paymentlink": [
+    -46.06,
+    -53.14
+  ],
+  "pdf-aam": [
+    -270.02,
+    65.59
+  ],
+  "performance-measure-memory": [
+    -61.58,
+    -47.48
+  ],
+  "performance-timeline": [
+    -12.63,
+    163.87
+  ],
+  "periodic-background-sync": [
+    -0.57,
+    -7.3
+  ],
+  "permissions": [
+    -89.28,
+    33.02
+  ],
+  "permissions-policy": [
+    -93.41,
+    16.22
+  ],
+  "permissions-registry": [
+    -100.85,
+    39.28
+  ],
+  "permissions-request": [
+    -140.21,
+    -24.27
+  ],
+  "permissions-revoke": [
+    -69.16,
+    -74.96
+  ],
+  "picture-in-picture": [
+    -163.13,
+    32.61
+  ],
+  "png": [
+    -173.6,
+    -273.38
+  ],
+  "pointer-animations": [
+    -33.66,
+    -369.45
+  ],
+  "pointerevents": [
+    -48.16,
+    207.14
+  ],
+  "pointerlock": [
+    -170.18,
+    27.57
+  ],
+  "portals": [
+    -88.09,
+    -126.75
+  ],
+  "prefer-current-tab": [
+    181.46,
+    -63.37
+  ],
+  "prefetch": [
+    -95.93,
+    -111.22
+  ],
+  "prerendering-revamped": [
+    -159.09,
+    21.1
+  ],
+  "presentation-api": [
+    -134.58,
+    -62.77
+  ],
+  "privacy-principles": [
+    -396.68,
+    -369.46
+  ],
+  "private-click-measurement": [
+    -372.71,
+    87.79
+  ],
+  "promises-guide": [
+    -386.62,
+    -337.57
+  ],
+  "prompt-api": [
+    -41.87,
+    32.94
+  ],
+  "proofreader-api": [
+    -34.2,
+    20.4
+  ],
+  "proximity": [
+    -84.61,
+    21.83
+  ],
+  "pub-manifest": [
+    -273.16,
+    117.46
+  ],
+  "publishing-linking": [
+    -371.17,
+    -338.33
+  ],
+  "push-api": [
+    -15.89,
+    -8.63
+  ],
+  "qb4st": [
+    -339.29,
+    -199.91
+  ],
+  "quirks": [
+    -41.98,
+    -424.74
+  ],
+  "raw-camera-access": [
+    23.28,
+    195.45
+  ],
+  "rdf-canon": [
+    -426.88,
+    -50.44
+  ],
+  "rdf-concepts": [
+    -273.82,
+    -225.5
+  ],
+  "rdf-n-quads": [
+    -291.6,
+    -220.77
+  ],
+  "rdf-n-triples": [
+    -294.94,
+    -210.02
+  ],
+  "rdf-schema": [
+    -344.26,
+    -192.39
+  ],
+  "rdf-semantics": [
+    -265.02,
+    -220.34
+  ],
+  "rdf-trig": [
+    -264.95,
+    -227.94
+  ],
+  "rdf-turtle": [
+    -283.23,
+    -216.19
+  ],
+  "rdf-xml": [
+    -293.55,
+    -203.77
+  ],
+  "real-world-meshing": [
+    25.62,
+    184.89
+  ],
+  "referrer-policy": [
+    -88.91,
+    -119.27
+  ],
+  "remote-playback": [
+    -150.27,
+    -294.42
+  ],
+  "reporting": [
+    -48.9,
+    -112.47
+  ],
+  "requestidlecallback": [
+    -38.2,
+    165.61
+  ],
+  "resize-observer": [
+    -67.83,
+    -483.77
+  ],
+  "resource-timing": [
+    -7.33,
+    174.86
+  ],
+  "responsive-image-client-hints": [
+    -153.47,
+    -23.87
+  ],
+  "rfc2397": [
+    -441.57,
+    -82.48
+  ],
+  "rfc3229": [
+    -50.52,
+    -260.23
+  ],
+  "rfc4120": [
+    -174.27,
+    -502.51
+  ],
+  "rfc5861": [
+    -60.95,
+    -245.44
+  ],
+  "rfc6265": [
+    -111.14,
+    -99.82
+  ],
+  "rfc6265bis": [
+    -127.68,
+    -93.75
+  ],
+  "rfc6266": [
+    -156.35,
+    129.45
+  ],
+  "rfc6386": [
+    162.29,
+    -67.96
+  ],
+  "rfc6454": [
+    -189.21,
+    -291.73
+  ],
+  "rfc6455": [
+    -124.69,
+    -280.42
+  ],
+  "rfc6797": [
+    -27.42,
+    -135.63
+  ],
+  "rfc7034": [
+    -198.65,
+    -310.87
+  ],
+  "rfc7230": [
+    -318.54,
+    -14.54
+  ],
+  "rfc7231": [
+    -120.07,
+    -144.69
+  ],
+  "rfc7232": [
+    -164.62,
+    141.93
+  ],
+  "rfc7233": [
+    -156.95,
+    140.57
+  ],
+  "rfc7234": [
+    -148.55,
+    -114.57
+  ],
+  "rfc7235": [
+    -136.38,
+    147.83
+  ],
+  "rfc7239": [
+    -311.13,
+    -198.07
+  ],
+  "rfc7240": [
+    -50.09,
+    -242.04
+  ],
+  "rfc7469": [
+    -196.85,
+    -294.77
+  ],
+  "rfc7578": [
+    -307.06,
+    -191.08
+  ],
+  "rfc7616": [
+    -492.59,
+    -78.81
+  ],
+  "rfc7617": [
+    -478.82,
+    -93.64
+  ],
+  "rfc7725": [
+    -169.84,
+    133.69
+  ],
+  "rfc7838": [
+    -128.59,
+    155.68
+  ],
+  "rfc7903": [
+    -439.47,
+    -69.15
+  ],
+  "rfc7932": [
+    -199.34,
+    -395.8
+  ],
+  "rfc8246": [
+    -167.88,
+    145.16
+  ],
+  "rfc8288": [
+    -314.5,
+    -186.78
+  ],
+  "rfc8297": [
+    -134.03,
+    160.43
+  ],
+  "rfc8470": [
+    -158.42,
+    162.8
+  ],
+  "rfc8610": [
+    -157.66,
+    -305.85
+  ],
+  "rfc8878": [
+    -186.42,
+    -398.39
+  ],
+  "rfc8942": [
+    -165.23,
+    -7.26
+  ],
+  "rfc9110": [
+    -85.03,
+    -105.88
+  ],
+  "rfc9111": [
+    -11.54,
+    189.96
+  ],
+  "rfc9112": [
+    -306.65,
+    -171.63
+  ],
+  "rfc9113": [
+    -135.74,
+    142.05
+  ],
+  "rfc9114": [
+    -198.66,
+    -406.51
+  ],
+  "rfc9163": [
+    -169.01,
+    150.57
+  ],
+  "rfc9218": [
+    -150.44,
+    139.48
+  ],
+  "rfc9421": [
+    -163.32,
+    155.14
+  ],
+  "rfc9530": [
+    -144.74,
+    139.74
+  ],
+  "rfc9649": [
+    -222.32,
+    -422.77
+  ],
+  "rfc9659": [
+    -148.76,
+    166.34
+  ],
+  "rfc9842": [
+    -3.23,
+    -70.03
+  ],
+  "saa-non-cookie-storage": [
+    -126.77,
+    -44.91
+  ],
+  "savedata": [
+    -37.63,
+    -62.44
+  ],
+  "scheduling-apis": [
+    -65.42,
+    -68.9
+  ],
+  "screen-capture": [
+    183.38,
+    -40.82
+  ],
+  "screen-orientation": [
+    -81.32,
+    -14.17
+  ],
+  "screen-wake-lock": [
+    -104.98,
+    19.43
+  ],
+  "scroll-animations": [
+    -40.67,
+    -367.23
+  ],
+  "scroll-to-text-fragment": [
+    -69.84,
+    -124.03
+  ],
+  "secure-contexts": [
+    -115.14,
+    -127.51
+  ],
+  "secure-payment-confirmation": [
+    -165.43,
+    -88.52
+  ],
+  "security-privacy-questionnaire": [
+    -380.02,
+    -376.61
+  ],
+  "selection-api": [
+    -60.49,
+    -151.79
+  ],
+  "selectors": [
+    44.09,
+    -434.42
+  ],
+  "selectors-nonelement": [
+    55.48,
+    -429.95
+  ],
+  "serial": [
+    -159.21,
+    9.31
+  ],
+  "server-timing": [
+    -315.89,
+    -24.49
+  ],
+  "service-workers": [
+    -129.02,
+    -53.8
+  ],
+  "shacl-core": [
+    -273.58,
+    -158.45
+  ],
+  "shacl-cs": [
+    -239.37,
+    -153.56
+  ],
+  "shacl-inference-rules": [
+    -269.53,
+    -148.67
+  ],
+  "shacl-node-expr": [
+    -256.4,
+    -147.76
+  ],
+  "shacl-profiling": [
+    -269.43,
+    -170.12
+  ],
+  "shacl-sparql": [
+    -259.17,
+    -155.18
+  ],
+  "shacl-ui": [
+    -248.37,
+    -164.15
+  ],
+  "shape-detection-api": [
+    159.98,
+    -29.31
+  ],
+  "signature-based-sri": [
+    -139.55,
+    -110.48
+  ],
+  "sms-one-time-codes": [
+    -63.53,
+    -39.99
+  ],
+  "societal-impact-questionnaire": [
+    -392.37,
+    -340.34
+  ],
+  "soft-navigations": [
+    -3.73,
+    162.58
+  ],
+  "sparql-concepts": [
+    -282.14,
+    -205.13
+  ],
+  "sparql-entailment": [
+    -256.36,
+    -222.93
+  ],
+  "sparql-federated-query": [
+    -258.63,
+    -204.91
+  ],
+  "sparql-graph-store-protocol": [
+    -294.42,
+    -196.71
+  ],
+  "sparql-protocol": [
+    -266.46,
+    -207.32
+  ],
+  "sparql-query": [
+    -261.93,
+    -163.84
+  ],
+  "sparql-results-csv-tsv": [
+    -288.94,
+    -191.21
+  ],
+  "sparql-results-json": [
+    -279.94,
+    -198.83
+  ],
+  "sparql-results-xml": [
+    -279.89,
+    -191
+  ],
+  "sparql-rl": [
+    -255.65,
+    -170.39
+  ],
+  "sparql-service-description": [
+    -257.06,
+    -214.31
+  ],
+  "sparql-update": [
+    -274.05,
+    -211.65
+  ],
+  "speech-api": [
+    -118.21,
+    -44.12
+  ],
+  "sri": [
+    -144.5,
+    -118.83
+  ],
+  "storage": [
+    -119.3,
+    -52.42
+  ],
+  "storage-access": [
+    -117.59,
+    -98.18
+  ],
+  "storage-access-headers": [
+    -106.03,
+    -106.07
+  ],
+  "storage-buckets": [
+    -127.1,
+    -61.78
+  ],
+  "streams": [
+    -45.64,
+    39.31
+  ],
+  "SVG": [
+    -82.25,
+    -473.73
+  ],
+  "svg-aam": [
+    -294.95,
+    90.56
+  ],
+  "svg-animations": [
+    -111.17,
+    -461.89
+  ],
+  "svg-integration": [
+    -112.76,
+    -440.09
+  ],
+  "svg-paths": [
+    -111.84,
+    -436.84
+  ],
+  "svg-strokes": [
+    -119.98,
+    -443.47
+  ],
+  "tc39-async-explicit-resource-management": [
+    -345.98,
+    267.97
+  ],
+  "tc39-await-dictionary": [
+    -332.04,
+    243.75
+  ],
+  "tc39-bigint-math": [
+    -349.3,
+    243.78
+  ],
+  "tc39-canonical-tz": [
+    -356.47,
+    233.16
+  ],
+  "tc39-decorators": [
+    -375.76,
+    242.29
+  ],
+  "tc39-defer-import-eval": [
+    -353.79,
+    261.46
+  ],
+  "tc39-dynamic-code-brand-checks": [
+    -350.98,
+    238.78
+  ],
+  "tc39-error-stack-accessor": [
+    -368.31,
+    238.84
+  ],
+  "tc39-import-text": [
+    -347.57,
+    255.69
+  ],
+  "tc39-intl-duration-format": [
+    -358.62,
+    263.43
+  ],
+  "tc39-intl-era-monthcode": [
+    -366.09,
+    266.85
+  ],
+  "tc39-intl-keep-trailing-zeros": [
+    -362.34,
+    229.51
+  ],
+  "tc39-intl-locale-info": [
+    -350.02,
+    222.99
+  ],
+  "tc39-iterator-chunking": [
+    -345.43,
+    248.84
+  ],
+  "tc39-iterator-includes": [
+    -368.16,
+    231.48
+  ],
+  "tc39-nonextensible-applies-to-private": [
+    -367.93,
+    259.02
+  ],
+  "tc39-regexp-buffer-boundaries": [
+    -333.91,
+    259.39
+  ],
+  "tc39-shadowrealm": [
+    -373.79,
+    255.78
+  ],
+  "tc39-source-phase-imports": [
+    -329.01,
+    197.28
+  ],
+  "tc39-temporal": [
+    -337.28,
+    229.47
+  ],
+  "tc39-thenable-curtailment": [
+    -373.89,
+    249.04
+  ],
+  "test-methodology": [
+    212.76,
+    52.84
+  ],
+  "testutils": [
+    -263.61,
+    -307.41
+  ],
+  "text-detection-api": [
+    164.4,
+    -22.47
+  ],
+  "timing-entrytypes-registry": [
+    -20.25,
+    152.29
+  ],
+  "touch-events": [
+    -55.65,
+    210.95
+  ],
+  "trace-context": [
+    -326.8,
+    -21.38
+  ],
+  "trace-context-amqp": [
+    -295.91,
+    -46.86
+  ],
+  "trace-context-binary": [
+    -298.47,
+    -36.61
+  ],
+  "trace-context-mqtt": [
+    -282.2,
+    -37.42
+  ],
+  "trace-context-protocols-registry": [
+    -323.42,
+    -30.19
+  ],
+  "tracestate-ids-registry": [
+    -281.91,
+    -52.01
+  ],
+  "tracking-dnt": [
+    -308.33,
+    -18.91
+  ],
+  "translation-api": [
+    -57.07,
+    33.55
+  ],
+  "trust-token-api": [
+    -183.06,
+    -38.65
+  ],
+  "trusted-types": [
+    -47.64,
+    -138.43
+  ],
+  "ttml": [
+    -148.65,
+    -264.26
+  ],
+  "ttml-imsc": [
+    -141.34,
+    -251.53
+  ],
+  "ua-client-hints": [
+    -158.42,
+    -1.7
+  ],
+  "uievents": [
+    -48.59,
+    197.75
+  ],
+  "uievents-code": [
+    -43.02,
+    188.52
+  ],
+  "uievents-key": [
+    -57.91,
+    195.83
+  ],
+  "unencoded-digest": [
+    -138.84,
+    166.26
+  ],
+  "upgrade-insecure-requests": [
+    -134.2,
+    -139.5
+  ],
+  "url": [
+    -104.41,
+    -120.47
+  ],
+  "urlpattern": [
+    -7.42,
+    -79
+  ],
+  "urls-in-data": [
+    -375.9,
+    -335.22
+  ],
+  "usb": [
+    -150.62,
+    7.21
+  ],
+  "user-agents": [
+    -377.2,
+    -360.5
+  ],
+  "user-preference-media-features-headers": [
+    -92.2,
+    8.56
+  ],
+  "user-timing": [
+    -28.69,
+    173.44
+  ],
+  "vc-barcodes": [
+    -471.68,
+    -57.83
+  ],
+  "vc-bitstring-status-list": [
+    -459.08,
+    -58.93
+  ],
+  "vc-confidence-method": [
+    -449.54,
+    -77.96
+  ],
+  "vc-data-integrity": [
+    -441.47,
+    -52.85
+  ],
+  "vc-data-model": [
+    -451.59,
+    -86.69
+  ],
+  "vc-di-bbs": [
+    -439.34,
+    -40.69
+  ],
+  "vc-di-ecdsa": [
+    -436.16,
+    -62.29
+  ],
+  "vc-di-eddsa": [
+    -428.68,
+    -36.86
+  ],
+  "vc-di-quantum-resistant": [
+    -426.17,
+    -63.02
+  ],
+  "vc-forgery-defense": [
+    -455.41,
+    -66.43
+  ],
+  "vc-jose-cose": [
+    -449.84,
+    -97.71
+  ],
+  "vc-json-schema": [
+    -457.21,
+    -95.2
+  ],
+  "vc-recognized-entities": [
+    -474.63,
+    -80.42
+  ],
+  "vc-render-method": [
+    -433.94,
+    -89.45
+  ],
+  "vcalm": [
+    -471.47,
+    -90.49
+  ],
+  "vibration": [
+    -110.52,
+    -1.03
+  ],
+  "video-rvfc": [
+    -173.51,
+    -295.18
+  ],
+  "virtual-keyboard": [
+    -63.48,
+    -171.85
+  ],
+  "vocab-dcat": [
+    -324.88,
+    -216.01
+  ],
+  "vocab-owl-time-agg": [
+    -328.58,
+    -176.12
+  ],
+  "vocab-owl-time-rel": [
+    -319.36,
+    -178.17
+  ],
+  "vocab-ssn": [
+    -334.83,
+    -184.99
+  ],
+  "vocab-ssn-ext": [
+    -338.9,
+    -175.87
+  ],
+  "w3c-patent-policy": [
+    -331.16,
+    -339.4
+  ],
+  "w3c-process": [
+    -333.26,
+    -329.51
+  ],
+  "w3c-vision": [
+    -338.86,
+    -358.81
+  ],
+  "wai-aria": [
+    -287.06,
+    86.8
+  ],
+  "wasm-core": [
+    -344.24,
+    210.56
+  ],
+  "wasm-js-api": [
+    -337.43,
+    193.72
+  ],
+  "wasm-web-api": [
+    -343.98,
+    195.27
+  ],
+  "wcag": [
+    -256.55,
+    127.02
+  ],
+  "web-animations": [
+    -23.75,
+    -369.73
+  ],
+  "web-app-launch": [
+    8.95,
+    -82.97
+  ],
+  "web-based-payment-handler": [
+    -427.64,
+    135.63
+  ],
+  "web-locks": [
+    -109.6,
+    -50.77
+  ],
+  "web-nfc": [
+    36.33,
+    -53.13
+  ],
+  "web-otp": [
+    -58.54,
+    -34.22
+  ],
+  "web-share": [
+    16.33,
+    -58.06
+  ],
+  "web-share-target": [
+    23.65,
+    -62.19
+  ],
+  "web-smart-card": [
+    -54.98,
+    -128.83
+  ],
+  "webarch": [
+    -371.1,
+    -346.17
+  ],
+  "webaudio": [
+    -88.67,
+    -45.54
+  ],
+  "webauthn": [
+    -172.14,
+    -85.16
+  ],
+  "webcodecs": [
+    90.98,
+    111.58
+  ],
+  "webcodecs-aac-codec-registration": [
+    67.37,
+    104.45
+  ],
+  "webcodecs-alaw-codec-registration": [
+    101.57,
+    123.08
+  ],
+  "webcodecs-av1-codec-registration": [
+    72.62,
+    119.46
+  ],
+  "webcodecs-avc-codec-registration": [
+    78.92,
+    96.05
+  ],
+  "webcodecs-codec-registry": [
+    89.25,
+    122.58
+  ],
+  "webcodecs-flac-codec-registration": [
+    84.89,
+    101.5
+  ],
+  "webcodecs-hevc-codec-registration": [
+    84.81,
+    132.62
+  ],
+  "webcodecs-mp3-codec-registration": [
+    105.32,
+    105.11
+  ],
+  "webcodecs-opus-codec-registration": [
+    97.16,
+    125.13
+  ],
+  "webcodecs-pcm-codec-registration": [
+    81.72,
+    121.67
+  ],
+  "webcodecs-ulaw-codec-registration": [
+    105.3,
+    117.74
+  ],
+  "webcodecs-video-frame-metadata-registry": [
+    86.27,
+    88.58
+  ],
+  "webcodecs-vorbis-codec-registration": [
+    96.01,
+    135.18
+  ],
+  "webcodecs-vp8-codec-registration": [
+    76.34,
+    101.15
+  ],
+  "webcodecs-vp9-codec-registration": [
+    93.8,
+    97.81
+  ],
+  "webcrypto": [
+    -3.53,
+    -43.36
+  ],
+  "webcrypto-modern-algos": [
+    -14.97,
+    -50.19
+  ],
+  "webcrypto-secure-curves": [
+    -11.18,
+    -39.68
+  ],
+  "webdriver": [
+    -173.77,
+    -98.98
+  ],
+  "webdriver-bidi": [
+    -40.96,
+    44.73
+  ],
+  "webextensions": [
+    -448.3,
+    88.27
+  ],
+  "webextensions-browser-global": [
+    -442.28,
+    97.96
+  ],
+  "WEBGL_blend_equation_advanced_coherent": [
+    -196.97,
+    281.18
+  ],
+  "WEBGL_blend_func_extended": [
+    -167.44,
+    264.63
+  ],
+  "WEBGL_clip_cull_distance": [
+    -193.02,
+    279.61
+  ],
+  "WEBGL_color_buffer_float": [
+    -168.03,
+    292.67
+  ],
+  "WEBGL_compressed_texture_astc": [
+    -200.89,
+    254.87
+  ],
+  "WEBGL_compressed_texture_etc": [
+    -217.93,
+    293.42
+  ],
+  "WEBGL_compressed_texture_etc1": [
+    -186.41,
+    281.53
+  ],
+  "WEBGL_compressed_texture_pvrtc": [
+    -176.14,
+    258.06
+  ],
+  "WEBGL_compressed_texture_s3tc": [
+    -235.35,
+    238.18
+  ],
+  "WEBGL_compressed_texture_s3tc_srgb": [
+    -227.23,
+    249.36
+  ],
+  "WEBGL_debug_renderer_info": [
+    -209.89,
+    283.72
+  ],
+  "WEBGL_debug_shaders": [
+    -216.6,
+    217.19
+  ],
+  "WEBGL_depth_texture": [
+    -224.28,
+    255.87
+  ],
+  "WEBGL_draw_buffers": [
+    -238.41,
+    249.01
+  ],
+  "WEBGL_draw_instanced_base_vertex_base_instance": [
+    -182.84,
+    268.02
+  ],
+  "WEBGL_lose_context": [
+    -237.53,
+    262.75
+  ],
+  "WEBGL_multi_draw": [
+    -202.23,
+    289.15
+  ],
+  "WEBGL_multi_draw_instanced_base_vertex_base_instance": [
+    -177.48,
+    300.26
+  ],
+  "WEBGL_polygon_mode": [
+    -218.21,
+    229.48
+  ],
+  "WEBGL_provoking_vertex": [
+    -186.52,
+    245.22
+  ],
+  "WEBGL_render_shared_exponent": [
+    -242.45,
+    240.32
+  ],
+  "WEBGL_shader_pixel_local_storage": [
+    -236.58,
+    229.93
+  ],
+  "WEBGL_stencil_texturing": [
+    -189.94,
+    229.08
+  ],
+  "webgl1": [
+    -43.4,
+    225.12
+  ],
+  "webgl2": [
+    -118.92,
+    6.18
+  ],
+  "webgpu": [
+    -38.77,
+    234.74
+  ],
+  "webidl": [
+    -104.54,
+    8.8
+  ],
+  "webmcp": [
+    -19.82,
+    38.06
+  ],
+  "webmidi": [
+    -72.73,
+    -34.76
+  ],
+  "webnn": [
+    -12.65,
+    31.02
+  ],
+  "webpackage": [
+    -17.7,
+    -100.03
+  ],
+  "webrtc": [
+    141.36,
+    -69.01
+  ],
+  "webrtc-encoded-transform": [
+    131.76,
+    -55.01
+  ],
+  "webrtc-extensions": [
+    141.31,
+    -59.7
+  ],
+  "webrtc-ice": [
+    123.87,
+    -71.9
+  ],
+  "webrtc-identity": [
+    138.55,
+    -49.77
+  ],
+  "webrtc-priority": [
+    151.84,
+    -67.59
+  ],
+  "webrtc-stats": [
+    151.05,
+    -58.71
+  ],
+  "webrtc-svc": [
+    149.66,
+    -76.45
+  ],
+  "websockets": [
+    -24.35,
+    -123.1
+  ],
+  "webtransport": [
+    -32.04,
+    -128.04
+  ],
+  "webview-usage-and-challenges": [
+    75.32,
+    -244.6
+  ],
+  "webvtt": [
+    2.79,
+    -450.68
+  ],
+  "webxr": [
+    -10.89,
+    218.57
+  ],
+  "webxr-ar-module": [
+    -24.99,
+    214.88
+  ],
+  "webxr-depth-sensing": [
+    -22.47,
+    225.86
+  ],
+  "webxr-dom-overlays": [
+    0.32,
+    205.31
+  ],
+  "webxr-gamepads-module": [
+    3.73,
+    212.54
+  ],
+  "webxr-hand-input": [
+    -15.11,
+    204.62
+  ],
+  "webxr-hit-test": [
+    -8.04,
+    200.05
+  ],
+  "webxr-lighting-estimation": [
+    -124.25,
+    18.92
+  ],
+  "webxr-plane-detection": [
+    -0.15,
+    218.95
+  ],
+  "webxr-webgpu-binding": [
+    -4.65,
+    232.97
+  ],
+  "webxrlayers": [
+    -14.89,
+    232.95
+  ],
   "WGSL": [
-    -174.99,
-    -317.67
+    -38.4,
+    246.27
   ],
   "window-controls-overlay": [
-    -128.21,
-    12.94
+    10.64,
+    -90.71
   ],
   "window-management": [
-    -90.66,
-    -154.49
+    -111.13,
+    27.93
   ],
   "WOFF": [
-    -336.69,
-    -193.94
+    -209.56,
+    -392
   ],
   "wot-architecture": [
-    -345.61,
-    -55.67
+    -305.01,
+    -155.17
   ],
   "wot-binding-registry": [
-    -349.94,
-    -44.64
+    -318.55,
+    -148.54
   ],
   "wot-discovery": [
-    -338.39,
-    -67.25
+    -295.46,
+    -160.42
   ],
   "wot-profile": [
-    -346.96,
-    -68.81
+    -300.15,
+    -166.21
   ],
   "wot-thing-description": [
-    -353.41,
-    -56.66
+    -313.1,
+    -162.43
   ],
   "writing-assistance-apis": [
-    -6.87,
-    -103.31
+    -46.83,
+    26.4
   ],
   "xhr": [
-    -237.08,
-    -0.31
+    -175.2,
+    -39.91
   ],
   "xml-entity-names": [
-    -103.33,
-    -465.1
+    0.96,
+    -411.64
   ],
   "yaml-ld": [
-    -383.72,
-    136.26
+    -403.01,
+    -76.69
   ]
 }

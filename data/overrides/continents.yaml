@@ -1,0 +1,25 @@
+# Continents laid out by hand instead of by clustering.
+#
+# Everything listed here is taken out of the graph before Louvain runs, so these groups get their
+# own continent instead of sitting next to whatever their documents happen to cite. Each entry under
+# `countries` becomes one country. A spec or document comes along when every group it belongs to is
+# on the continent (the TAG's findings, the Advisory Board's reports, the Process Document).
+#
+# Ids are the same as in links.yaml: `group:<full group name>` or a spec id.
+
+- name: W3C
+  countries:
+    - name: Technical Architecture Group
+      members: [group:Technical Architecture Group]
+    - name: Advisory Board
+      members: [group:Advisory Board]
+    - name: Board of Directors
+      members: [group:Board of Directors]
+    - name: Advisory Committee
+      members: [group:Advisory Committee]
+    - name: Process & Policy
+      members:
+        - group:W3C Process Community Group
+        - group:Patents and Standards Interest Group
+        - group:Positive Work Environment Community Group
+        - w3c-process # also edited by the Advisory Board; listed here so it sits with the Process CG

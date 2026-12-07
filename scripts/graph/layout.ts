@@ -31,7 +31,7 @@ const MAX_STRETCH = 0.35; // countries are ellipses, the long side up to 1.35² 
 
 const data: Graph = await readJson(join(BUILD, 'graph.json'));
 const seed: Record<string, P> = exists(SEED_FILE) ? await readJson(SEED_FILE) : {};
-const seeded = Object.keys(seed).length > 0;
+const seeded = Object.keys(seed).some((k) => !k.startsWith('@'));
 const byId = new Map(data.nodes.map((n) => [n.id, n]));
 
 const centroid = (ps: P[]): P => [ps.reduce((s, p) => s + p[0], 0) / ps.length, ps.reduce((s, p) => s + p[1], 0) / ps.length];
@@ -66,7 +66,7 @@ function force(keys: string[], links: Map<string, number>, start: (k: string) =>
 /** Push circles apart until none overlap; for the first `pullFor` rounds also pull them together so they pack tightly. */
 function pack(items: { key: string; p: P; r: number }[], gap: number, pullFor: number) {
   if (items.length < 2) return;
-  for (let it = 0; it < pullFor + 150; it++) {
+  for (let it = 0; it < pullFor + 3000; it++) {
     const c = centroid(items.map((i) => i.p));
     const pull = it < pullFor ? 0.02 : 0; // stop pulling at the end so the last pushes settle overlaps
     for (const i of items) {
@@ -115,6 +115,11 @@ const seedCentroid = (ns: GraphNode[]): P | undefined => {
   return ps.length ? centroid(ps) : undefined;
 };
 
+// The seed also records each country's members (as a hash, under "@country:<anchor>"), so a
+// country whose membership changed is laid out again instead of keeping a stray place.
+const membersFingerprint = (ms: GraphNode[]) => hash(ms.map((m) => m.id).sort().join('\n'));
+const countryFingerprint = new Map<number, number>();
+
 // --- 1. places inside each country -------------------------------------------------
 const local = new Map<string, P>(); // node → offset from its country's centre (the mean of its places)
 const countryRadius = new Map<number, number>();
@@ -127,14 +132,15 @@ for (const k of countries) {
   // stretch into an ellipse of the same area, turned at random, so continents aren't heaps of bubbles
   const h = hash(`shape:${k.anchor}`);
   const stretch = lone || members.length < 4 ? 1 : 1 + ((h % 1000) / 1000) * MAX_STRETCH;
-  // packing treats countries as circles: big enough for the long side, minus a little so they interlock
-  countryRadius.set(k.id, R * (1 + (stretch - 1) * 0.6));
+  // packing treats countries as circles around the long side; any smaller and an ellipse pointing
+  // at its neighbour pokes into it
+  countryRadius.set(k.id, R * stretch);
   const sc = seedCentroid(members);
 
-  // everyone was here last time, and nobody arrived from another country (they'd sit far off):
-  // keep the places exactly where they were
-  const inside = (m: GraphNode) => seed[m.id] && Math.hypot(seed[m.id][0] - sc![0], seed[m.id][1] - sc![1]) <= R * stretch * 1.15 + 1;
-  if (sc && members.every(inside)) {
+  // exactly the same members as last time: keep the places exactly where they were
+  const fingerprint = membersFingerprint(members);
+  countryFingerprint.set(k.id, fingerprint);
+  if (sc && seed[`@country:${k.anchor}`]?.[0] === fingerprint && members.every((m) => seed[m.id])) {
     for (const m of members) local.set(m.id, [seed[m.id][0] - sc[0], seed[m.id][1] - sc[1]]);
     continue;
   }
@@ -251,6 +257,7 @@ const contPos = arrange(
 
 // --- compose -----------------------------------------------------------------------------
 const next: Record<string, P> = {};
+for (const k of countries) next[`@country:${k.anchor}`] = [countryFingerprint.get(k.id)!, (membersOf.get(k.id) ?? []).length];
 for (const n of data.nodes) {
   const cp = contPos.get(String(n.continent))!, ko = countryOffset.get(n.country!)!, lo = local.get(n.id)!;
   n.x = cp[0] + ko[0] + lo[0];

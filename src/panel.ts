@@ -4,7 +4,7 @@ import { formatDate } from './legend.ts';
 import { REPO } from './config.ts';
 const esc = (s: unknown) => String(s ?? '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 const link = (href: string | undefined, text: string) => (href ? `<a href="${esc(href)}" target="_blank" rel="noopener">${esc(text)}</a>` : '');
-const groupTypeLabel = { wg: 'Working group', ig: 'Interest group', cg: 'Community group', other: 'Group' } as const;
+const groupTypeLabel = { wg: 'Working group', ig: 'Interest group', cg: 'Community group', body: 'W3C body', other: 'Group' } as const;
 const nameNote = {
   theme: 'Named for the words its titles have in common.',
   hub: 'Named for the specs everything in it links to most.',
@@ -73,7 +73,7 @@ export class Panel {
     if (!n) return;
     const features = (n.features ?? []).map((f) => [f, this.index.features[f]] as const);
     this.show(`
-      <p class="kind">${n.type === 'group' ? groupTypeLabel[n.groupType ?? 'other'] : n.curated ? 'Specification · curated' : 'Specification'}</p>
+      <p class="kind">${n.type === 'group' ? groupTypeLabel[n.groupType ?? 'other'] : n.curated ? 'Specification · curated' : n.bodyDocument ? 'Document' : 'Specification'}</p>
       <h2 id="panel-title" tabindex="-1">${esc(n.label)}</h2>
       <ul class="links">
         ${n.url ? `<li>${link(n.url, n.type === 'group' ? 'Group homepage' : 'Read the spec')}</li>` : ''}

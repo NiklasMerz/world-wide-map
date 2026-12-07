@@ -13,11 +13,13 @@ export interface GraphNode {
   /** web-features ids attached to this spec */
   features?: string[];
   /** groups: wg | ig | cg from the W3C API, or 'other' (WHATWG, TC39, Khronos…) */
-  groupType?: 'wg' | 'ig' | 'cg' | 'other';
+  groupType?: 'wg' | 'ig' | 'cg' | 'body' | 'other';
   description?: string;
   participants?: number;
   /** true for specs added through data/overrides/specs.yaml */
   curated?: boolean;
+  /** published by a W3C body (TAG, Advisory Board), taken from the W3C API */
+  bodyDocument?: boolean;
   /** activity score that raises hills: log(1 + commits + issues), or the reference fallback. 0 for groups */
   activity: number;
   /** dot size and land radius: activity for specs, participant count for groups */

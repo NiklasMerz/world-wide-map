@@ -21,6 +21,7 @@ The YAML files in [`data/overrides/`](data/overrides) hold the human curation. `
 | [`links.yaml`](data/overrides/links.yaml) | Adds connections between specs or groups that the crawled data doesn't show |
 | [`exclude.yaml`](data/overrides/exclude.yaml) | Leaves a spec series off the map |
 | [`names.yaml`](data/overrides/names.yaml) | Renames a country or continent |
+| [`continents.yaml`](data/overrides/continents.yaml) | Puts groups on a continent of their own, outside the clustering (the W3C bodies) |
 
 ### Ids
 
@@ -92,6 +93,10 @@ continents:
 ```
 
 The anchor can change when the data changes. The build then warns that a name no longer matches anything, and the generated name comes back until you update the key.
+
+### `continents.yaml`: continents laid out by hand
+
+The bodies that run W3C (TAG, Advisory Board, Board of Directors, Advisory Committee) and the groups behind the Process and the Patent Policy share few links with each other, so clustering would scatter them next to whatever their documents cite. `continents.yaml` gives them a continent of their own: each country lists its members by id, and every spec whose groups are all on the continent comes along (the TAG's findings, the Advisory Board's reports). List a spec explicitly to choose its country when its groups span two.
 
 ### Checking your change
 

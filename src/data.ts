@@ -13,10 +13,12 @@ export interface NodeInfo {
   at: [number, number];
   neighbors: string[];
   members?: string[];
-  groupType?: 'wg' | 'ig' | 'cg' | 'other';
+  groupType?: 'wg' | 'ig' | 'cg' | 'body' | 'other';
   description?: string;
   participants?: number;
   curated?: boolean;
+  /** published by a W3C body (TAG, Advisory Board), taken from the W3C API */
+  bodyDocument?: boolean;
   github?: SpecActivity;
 }
 export interface SpecActivity {

@@ -41,3 +41,12 @@ export async function loadNameOverrides(): Promise<NameOverrides> {
   const y = (await load('names.yaml')) ?? {};
   return { countries: y.countries ?? {}, continents: y.continents ?? {} };
 }
+
+export interface FixedContinent {
+  name: string;
+  countries: { name: string; members: string[] }[];
+}
+
+export async function loadFixedContinents(): Promise<FixedContinent[]> {
+  return (await load('continents.yaml')) ?? [];
+}
