@@ -16,7 +16,7 @@ import { appendFile, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { exists, readJson, writeJson } from '../lib/util.ts';
 import { graphql } from '../fetch/github.ts';
-import { diffSnapshots, digestMonth, renderDigest, snapshotFromIndex, type Snapshot } from './diff.ts';
+import { diffSnapshots, digestName, renderDigest, snapshotFromIndex, type Snapshot } from './diff.ts';
 import type { MapIndex } from '../../src/data.ts';
 
 const args = process.argv.slice(2);
@@ -50,12 +50,14 @@ async function write() {
     return;
   }
   const digest = diffSnapshots(prev, cur);
+  const now = new Date();
   const { title, body } = renderDigest(digest, {
+    now,
     site: SITE,
     runUrl: repoUrl && env.GITHUB_RUN_ID ? `${repoUrl}/actions/runs/${env.GITHUB_RUN_ID}` : undefined,
     docsUrl: repoUrl ? `${repoUrl}/blob/main/docs/how-the-map-is-built.md#5-monthly-digest` : undefined,
   });
-  const file = join(dir, `${digestMonth(digest.to).key}.md`);
+  const file = join(dir, `${digestName(now).key}.md`);
   await writeFile(file, `# ${title}\n\n${body}`);
   await writeJson(snapshotPath, cur, true);
   console.log(`digest: wrote ${file} (${body.length} characters) and updated ${snapshotPath}`);

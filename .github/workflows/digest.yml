@@ -1,0 +1,62 @@
+name: Monthly digest
+
+# What changed on the map since last month: compares the deployed map with digests/snapshot.json,
+# commits digests/YYYY-MM.md and the new snapshot, and posts the digest to GitHub Discussions.
+# The map itself is built by pages.yml; this only reads what is live.
+
+on:
+  schedule:
+    - cron: '0 9 1 * *' # 1st of the month
+  workflow_dispatch:
+
+permissions:
+  contents: write # commit the digest
+  discussions: write # post it
+
+concurrency:
+  group: digest
+  cancel-in-progress: false
+
+env:
+  SITE_URL: https://w3map.dev/
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Download the deployed map
+        run: curl -fsSL --retry 3 "${SITE_URL}map/index.json" -o index.json
+
+      # Without a snapshot this only saves the baseline. It won't post the same month twice.
+      - name: Write digest
+        id: digest
+        run: npm run digest -- --index index.json --dir digests
+
+      # Pushes made with GITHUB_TOKEN don't trigger workflows, so this doesn't start a build.
+      - name: Commit digest
+        env:
+          TITLE: ${{ steps.digest.outputs.title }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add digests
+          git diff --cached --quiet && exit 0
+          git commit -m "${TITLE:-Save digest baseline}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Post to GitHub Discussions
+        if: steps.digest.outputs.file
+        run: npm run digest -- --post "${{ steps.digest.outputs.file }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIGEST_CATEGORY: map-updates

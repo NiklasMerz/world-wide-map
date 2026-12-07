@@ -134,6 +134,8 @@ export interface RenderOptions {
   runUrl?: string;
   /** link to docs explaining how the digest is made */
   docsUrl?: string;
+  /** when the digest is made; names it (see digestName) */
+  now?: Date;
 }
 
 const MAX_BODY = 60_000; // GitHub's limit for a discussion body is 65,536 characters
@@ -144,18 +146,25 @@ const date = (iso: string) => new Date(iso).toLocaleDateString('en', { day: 'num
 const baselineText = { high: 'Baseline widely available', low: 'Baseline newly available', false: 'limited availability' } as const;
 const groupTypeText: Record<string, string> = { wg: 'Working group', ig: 'Interest group', cg: 'Community group', body: 'W3C body' };
 
-/** The month a digest covers: the one that ended before the snapshot it was made from. */
-export function digestMonth(to: string): { key: string; name: string } {
-  const d = new Date(to);
-  d.setUTCDate(d.getUTCDate() - 1);
+/**
+ * What a digest is called, from the day it runs. In the first week of a month (the scheduled run
+ * on the 1st, or a rerun) it covers the month that ended: "November 2026", file 2026-11.md. Later
+ * (a manual run) it gets the date instead, so it can't take the name of the coming monthly digest.
+ */
+export function digestName(now: Date): { key: string; name: string } {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  if (now.getUTCDate() <= 7) {
+    const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+    return { key: `${d.getUTCFullYear()}-${pad(d.getUTCMonth() + 1)}`, name: d.toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }) };
+  }
   return {
-    key: `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`,
-    name: d.toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' }),
+    key: `${now.getUTCFullYear()}-${pad(now.getUTCMonth() + 1)}-${pad(now.getUTCDate())}`,
+    name: now.toLocaleDateString('en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }),
   };
 }
 
 export function renderDigest(d: Digest, o: RenderOptions): { title: string; body: string } {
-  const title = `Map update: ${digestMonth(d.to).name}`;
+  const title = `Map update: ${digestName(o.now ?? new Date()).name}`;
   for (const cap of CAPS) {
     const body = renderBody(d, o, cap);
     if (body.length <= MAX_BODY || cap === CAPS.at(-1)) return { title, body: body.length <= MAX_BODY ? body : `${body.slice(0, MAX_BODY - 80)}\n\n…(cut short: too many changes for one post)\n` };

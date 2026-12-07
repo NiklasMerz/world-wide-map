@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { diffSnapshots, digestMonth, renderDigest, type Snapshot } from '../digest/diff.ts';
+import { diffSnapshots, digestName, renderDigest, type Snapshot } from '../digest/diff.ts';
 
 const spec = (label: string, extra: Partial<Snapshot['specs'][string]> = {}) => ({ label, continent: 'CSS', country: 'Layout', url: `https://example.org/${label}`, ...extra });
 const snap = (over: Partial<Snapshot> = {}): Snapshot => ({
@@ -45,9 +45,11 @@ test('the diff finds new, removed and changed things', () => {
 
 test('the digest leaves out empty sections and names the month that ended', () => {
   const d = diffSnapshots(snap(), snap({ generated: '2026-12-01T05:00:00Z' }));
-  const { title, body } = renderDigest(d, { site: 'https://w3map.dev/' });
+  const { title, body } = renderDigest(d, { site: 'https://w3map.dev/', now: new Date('2026-12-01T09:00:00Z') });
   assert.equal(title, 'Map update: November 2026');
-  assert.equal(digestMonth('2026-12-01T05:00:00Z').key, '2026-11');
+  assert.deepEqual(digestName(new Date('2027-01-01T09:00:00Z')), { key: '2026-12', name: 'December 2026' });
+  // a manual run mid-month is named by its date, so it can't take the next monthly digest's name
+  assert.deepEqual(digestName(new Date('2026-12-15T10:00:00Z')), { key: '2026-12-15', name: 'December 15, 2026' });
   assert.match(body, /No new specs, groups or web features/);
   assert.doesNotMatch(body, /## New specs|## Groups|## Web features/);
   assert.match(body, /## Busiest specs \(last 90 days\)/);

@@ -9,6 +9,6 @@ repo's [Discussions](../../discussions/categories/map-updates), where you can co
 - `snapshot.json`: the map as of the last digest, the baseline for the next one. It is replaced
   every month; git history keeps the old ones.
 
-The monthly build writes and commits these files on the 1st of each month (the `digest` job in
-[`.github/workflows/pages.yml`](../.github/workflows/pages.yml)). See
+The [monthly digest workflow](../.github/workflows/digest.yml) writes and commits these files on the
+1st of each month, from the map that is live at the time. See
 [how the map is built](../docs/how-the-map-is-built.md#5-monthly-digest) for the details.

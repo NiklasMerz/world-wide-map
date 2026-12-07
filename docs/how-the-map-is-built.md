@@ -105,9 +105,9 @@ Routes show connections between **countries**, not between single specs. A spec'
 
 `scripts/digest/` → `digests/` and GitHub Discussions
 
-On the 1st of each month, the build also writes a digest of what changed since the last one. Each digest is committed to `digests/YYYY-MM.md` and posted to the repo's Discussions, in the "Map updates" category, so people can follow and discuss it.
+On the 1st of each month, a separate workflow writes a digest of what changed since the last one. Each digest is committed to `digests/YYYY-MM.md` and posted to the repo's Discussions, in the "Map updates" category, so people can follow and discuss it.
 
-- **Baseline:** `digests/snapshot.json` is a compact copy of the last digest's map. It holds the specs (with their maturity, standing and GitHub activity), the W3C groups, and the web features with their Baseline status. Each digest compares the freshly deployed `index.json` with it, then replaces it. Git history keeps the earlier snapshots.
+- **Baseline:** `digests/snapshot.json` is a compact copy of the last digest's map. It holds the specs (with their maturity, standing and GitHub activity), the W3C groups, and the web features with their Baseline status. Each digest compares the live `index.json` on the site with it, then replaces it. The map may be from the build a few days before the 1st; the digest's first line gives the dates of both maps. Git history keeps the earlier snapshots.
 - **What's listed:**
   - new and removed specs, grouped by where new ones landed on the map
   - changes in maturity (the status of the latest published version, e.g. Working Draft → Candidate Recommendation Draft) and standing (e.g. discontinued)
@@ -118,7 +118,11 @@ On the 1st of each month, the build also writes a digest of what changed since t
 - **Length:** lists stop at 40 items (fewer if the post would exceed GitHub's limit), with "…and N more".
 - **If a month fails:** the next digest compares against the last snapshot that exists, and its first line gives the real date range.
 
-The `digest` job in `.github/workflows/pages.yml` runs after the build. Its commit uses `GITHUB_TOKEN`, so it doesn't start another build. Running the workflow by hand with **digest** ticked writes a digest at once. Without a snapshot, it saves the baseline instead. It won't post the same month twice.
+`.github/workflows/digest.yml` runs it. It doesn't build anything: it downloads the deployed `index.json`. Its commit uses `GITHUB_TOKEN`, so it doesn't start a build either.
+
+- **Running it by hand** (Actions → Monthly digest → Run workflow) writes a digest at once. Without a snapshot, it saves the baseline instead.
+- **Names:** in the first week of a month a digest covers the month that ended ("November 2026", `2026-11.md`). Later in the month it is named by date (`2026-12-15.md`), so it can't take the next monthly digest's name.
+- **No duplicates:** it won't post a title that is already in Discussions.
 
 ## Changing the map
 
