@@ -63,13 +63,19 @@ function force(keys: string[], links: Map<string, number>, start: (k: string) =>
   return out;
 }
 
-/** Push circles apart until none overlap; for the first `pullFor` rounds also pull them together so they pack tightly. */
-function pack(items: { key: string; p: P; r: number }[], gap: number, pullFor: number) {
+/**
+ * Push circles apart until none overlap; for the first `pullFor` rounds also pull the loose ones
+ * together so they pack tightly. Circles in `fixed` (they were here last time) are never pulled and
+ * never make way for loose ones, so a newcomer finds a free spot without reshuffling the rest. Two
+ * fixed circles still push each other apart (when one grew).
+ */
+function pack(items: { key: string; p: P; r: number }[], gap: number, pullFor: number, fixed: Set<string> = new Set()) {
   if (items.length < 2) return;
   for (let it = 0; it < pullFor + 3000; it++) {
     const c = centroid(items.map((i) => i.p));
     const pull = it < pullFor ? 0.02 : 0; // stop pulling at the end so the last pushes settle overlaps
     for (const i of items) {
+      if (fixed.has(i.key)) continue;
       i.p[0] += (c[0] - i.p[0]) * pull;
       i.p[1] += (c[1] - i.p[1]) * pull;
     }
@@ -82,13 +88,14 @@ function pack(items: { key: string; p: P; r: number }[], gap: number, pullFor: n
         const min = A.r + B.r + gap;
         if (d >= min) continue;
         if (d < 1e-6) [dx, dy, d] = [1, 0, 1];
-        const push = (min - d) / 2;
-        // bigger circles move less
-        const wa = B.r / (A.r + B.r), wb = A.r / (A.r + B.r);
-        A.p[0] -= (dx / d) * push * 2 * wa;
-        A.p[1] -= (dy / d) * push * 2 * wa;
-        B.p[0] += (dx / d) * push * 2 * wb;
-        B.p[1] += (dy / d) * push * 2 * wb;
+        const push = min - d;
+        // bigger circles move less; a fixed one doesn't move for a loose one
+        const fa = fixed.has(A.key), fb = fixed.has(B.key);
+        const wa = fa === fb ? B.r / (A.r + B.r) : fa ? 0 : 1, wb = 1 - wa;
+        A.p[0] -= (dx / d) * push * wa;
+        A.p[1] -= (dy / d) * push * wa;
+        B.p[0] += (dx / d) * push * wb;
+        B.p[1] += (dy / d) * push * wb;
         moved = true;
       }
     if (!moved && pull === 0) break;
@@ -196,7 +203,9 @@ function arrange(keys: string[], radius: (k: string) => number, links: Map<strin
       return w ? [x / w + jitter[0], y / w + jitter[1]] : [mid[0] + ring(k, ringR)[0], mid[1] + ring(k, ringR)[1]];
     };
     items = keys.map((k) => ({ key: k, p: [...(known.get(k) ?? near(k))] as P, r: radius(k) }));
-    pack(items, gap, known.size === keys.length ? 0 : 150);
+    // newcomers already start next to what they link to; pulling them to the middle would plough
+    // through the rest, so only push overlaps apart, mostly moving the newcomers
+    pack(items, gap, 0, new Set(known.keys()));
   } else {
     const pos = force(keys, links, (k) => ring(k, ringR), (k) => radius(k) / SPACING);
     // force layouts work in their own units; scale to the circles' sizes before packing
