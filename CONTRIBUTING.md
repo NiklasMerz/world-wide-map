@@ -108,6 +108,18 @@ npm run dev            # look at the result
 
 `data/layout-seed.json` stores the last node positions so the geography stays stable between builds. Rebuilding updates it. Commit the change only if you mean to move the committed baseline; CI keeps its own copy between runs.
 
+## Monthly digest
+
+The digest posted to Discussions on the 1st of each month is built by `npm run digest` (see [how the map is built](docs/how-the-map-is-built.md#5-monthly-digest)). To try it locally without posting:
+
+```sh
+mkdir -p /tmp/digest && cp digests/snapshot.json /tmp/digest/
+npm run data:offline
+npm run digest -- --dir /tmp/digest   # writes /tmp/digest/YYYY-MM.md
+```
+
+One-time setup for the repo: enable **Discussions** (Settings → General → Features), and create an **Announcement** category called "Map updates" with the slug `map-updates`. With an Announcement category, only maintainers and the workflow start threads, and everyone can comment. If `main` is ever protected against direct pushes, allow `github-actions[bot]` to push, or the digest job can't commit.
+
 ## Running locally
 
 ```sh

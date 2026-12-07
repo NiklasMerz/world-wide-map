@@ -64,12 +64,12 @@ function parseRepo(url: string): Repo | undefined {
 
 const dirOf = (p?: string) => (p && p.includes('/') ? p.slice(0, p.lastIndexOf('/')) : '');
 
-async function graphql(query: string, token: string): Promise<any> {
+export async function graphql(query: string, token: string, variables?: Record<string, unknown>): Promise<any> {
   for (let attempt = 0; attempt < 4; attempt++) {
     const res = await fetch('https://api.github.com/graphql', {
       method: 'POST',
       headers: { authorization: `bearer ${token}`, 'content-type': 'application/json', 'user-agent': 'worldwidemap' },
-      body: JSON.stringify({ query }),
+      body: JSON.stringify({ query, variables }),
     });
     if (res.ok) return res.json();
     // secondary rate limits come back as 403 with retry-after

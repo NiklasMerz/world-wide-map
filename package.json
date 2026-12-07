@@ -12,6 +12,7 @@
     "data": "npm run fetch && npm run data:build",
     "data:offline": "npm run fetch -- --offline && npm run data:build",
     "data:build": "npm run graph && npm run cluster && npm run layout && npm run geo",
+    "digest": "tsx scripts/digest/index.ts",
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",

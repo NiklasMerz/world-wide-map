@@ -44,6 +44,8 @@ for (const s of index.results) {
     groups: (s.groups ?? []).map((g: any) => g.name),
     standing: s.standing,
     status: s.nightly?.status,
+    // maturity of the published version (Working Draft, Candidate Recommendation, …); none for living standards
+    trStatus: s.release?.status,
     features: [],
     activity: 0,
   });
@@ -73,7 +75,7 @@ for (const g of w3c)
     if (d.status === 'Retired') continue;
     nodes.set(d.shortname, {
       id: d.shortname, type: 'spec', label: d.title, url: d.url, org: 'W3C', groups: [g.name],
-      status: d.status, description: d.description, bodyDocument: true, features: [], activity: 0,
+      status: d.status, trStatus: d.status, description: d.description, bodyDocument: true, features: [], activity: 0,
     });
     urlToSeries.set(normUrl(d.url), d.shortname);
     bodyDocs++;

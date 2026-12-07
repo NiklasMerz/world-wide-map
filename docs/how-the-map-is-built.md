@@ -101,6 +101,25 @@ Routes show connections between **countries**, not between single specs. A spec'
 4. A route between two countries on the same continent is a solid **flight** line. A route between continents is a dashed **ferry** line.
 5. Routes appear from zoom 3.5. They get wider with the square root of their weight.
 
+## 5. Monthly digest
+
+`scripts/digest/` → `digests/` and GitHub Discussions
+
+On the 1st of each month, the build also writes a digest of what changed since the last one. Each digest is committed to `digests/YYYY-MM.md` and posted to the repo's Discussions, in the "Map updates" category, so people can follow and discuss it.
+
+- **Baseline:** `digests/snapshot.json` is a compact copy of the last digest's map. It holds the specs (with their maturity, standing and GitHub activity), the W3C groups, and the web features with their Baseline status. Each digest compares the freshly deployed `index.json` with it, then replaces it. Git history keeps the earlier snapshots.
+- **What's listed:**
+  - new and removed specs, grouped by where new ones landed on the map
+  - changes in maturity (the status of the latest published version, e.g. Working Draft → Candidate Recommendation Draft) and standing (e.g. discontinued)
+  - W3C groups that started or closed (closed groups drop out of the W3C API's list of open groups)
+  - new web features, and Baseline changes
+  - the ten busiest specs
+- **Activity:** the counts cover the last 90 days, like the hills, not just the past month, and the digest says so. "Biggest increases" compares them with the counts in the last snapshot.
+- **Length:** lists stop at 40 items (fewer if the post would exceed GitHub's limit), with "…and N more".
+- **If a month fails:** the next digest compares against the last snapshot that exists, and its first line gives the real date range.
+
+The `digest` job in `.github/workflows/pages.yml` runs after the build. Its commit uses `GITHUB_TOKEN`, so it doesn't start another build. Running the workflow by hand with **digest** ticked writes a digest at once. Without a snapshot, it saves the baseline instead. It won't post the same month twice.
+
 ## Changing the map
 
 Most changes are a YAML edit and a rebuild.

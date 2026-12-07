@@ -5,7 +5,13 @@ on:
     branches: [main]
   schedule:
     - cron: '17 4 * * 1,4' # Monday and Thursday, after webref's nightly crawl; keeps the layout-seed cache from expiring (7 days)
+    - cron: '41 5 1 * *' # 1st of the month: also writes the monthly digest (see the digest job)
   workflow_dispatch:
+    inputs:
+      digest:
+        description: Write the monthly digest now (the first time, this only saves the baseline)
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -61,6 +67,13 @@ jobs:
         with:
           path: dist
 
+      # the digest compares exactly what was deployed
+      - uses: actions/upload-artifact@v5
+        with:
+          name: map-index
+          path: public/map/index.json
+          retention-days: 1
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
@@ -70,3 +83,55 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  # Monthly "what's new" digest: compares the map with digests/snapshot.json, commits
+  # digests/YYYY-MM.md and the new snapshot, and posts the digest to GitHub Discussions.
+  # Pushes made with GITHUB_TOKEN don't trigger workflows, so the commit doesn't start a new build.
+  digest:
+    needs: build
+    if: github.event.schedule == '41 5 1 * *' || inputs.digest
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      discussions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: map-index
+          path: map-index
+
+      - name: Write digest
+        id: digest
+        run: npm run digest -- --index map-index/index.json --dir digests
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit digest
+        env:
+          TITLE: ${{ steps.digest.outputs.title }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add digests
+          git diff --cached --quiet && exit 0
+          git commit -m "${TITLE:-Save digest baseline}"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Post to GitHub Discussions
+        if: steps.digest.outputs.file
+        run: npm run digest -- --post "${{ steps.digest.outputs.file }}"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DIGEST_CATEGORY: map-updates

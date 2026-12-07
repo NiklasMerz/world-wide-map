@@ -10,6 +10,8 @@ export interface GraphNode {
   groups?: string[];
   standing?: string;
   status?: string;
+  /** maturity of the published version, e.g. \"Candidate Recommendation Draft\" */
+  trStatus?: string;
   /** web-features ids attached to this spec */
   features?: string[];
   /** groups: wg | ig | cg from the W3C API, or 'other' (WHATWG, TC39, Khronos…) */

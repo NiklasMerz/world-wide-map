@@ -79,7 +79,7 @@ export class Panel {
         ${n.url ? `<li>${link(n.url, n.type === 'group' ? 'Group homepage' : 'Read the spec')}</li>` : ''}
         ${n.repo ? `<li>${link(n.repo, 'Repository')} · ${link(n.repo + '/issues', 'issues')}</li>` : ''}
       </ul>
-      ${n.type === 'spec' && (n.org || n.status) ? `<p class="meta">${esc(n.org)}${n.status ? ` · ${esc(n.status)}` : ''}${n.standing && n.standing !== 'good' ? ` · ${esc(n.standing)}` : ''}</p>` : ''}
+      ${n.type === 'spec' && (n.org || n.status) ? `<p class="meta">${esc(n.org)}${n.trStatus || n.status ? ` · ${esc(n.trStatus || n.status)}` : ''}${n.standing && n.standing !== 'good' ? ` · ${esc(n.standing)}` : ''}</p>` : ''}
       ${n.type === 'spec' ? this.activity(n) : ''}
       ${n.participants ? `<p class="meta">${n.participants} participants (sets the size of the group's dot)</p>` : ''}
       ${n.description ? `<p class="desc">${esc(n.description.length > 400 ? n.description.slice(0, 400) + '…' : n.description)}</p>` : ''}

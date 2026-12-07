@@ -209,7 +209,7 @@ const index = {
   continents: data.continents,
   countries: data.countries,
   nodes: Object.fromEntries(nodes.map((n) => [n.id, {
-    label: n.label, type: n.type, url: n.url, repo: n.repo, org: n.org, groups: n.groups, status: n.status, standing: n.standing,
+    label: n.label, type: n.type, url: n.url, repo: n.repo, org: n.org, groups: n.groups, status: n.status, trStatus: n.trStatus, standing: n.standing,
     groupType: n.groupType, description: n.description, participants: n.participants, curated: n.curated, bodyDocument: n.bodyDocument, github: n.github,
     continent: n.continent, country: n.country, features: n.features, at: toLngLat([n.x!, n.y!]),
     neighbors: (neighbors.get(n.id) ?? []).sort((a, b) => b.w - a.w).slice(0, 10).map((x) => x.id),

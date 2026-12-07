@@ -6,6 +6,8 @@ export interface NodeInfo {
   org?: string;
   groups?: string[];
   status?: string;
+  /** maturity of the published version, e.g. \"Candidate Recommendation Draft\" */
+  trStatus?: string;
   standing?: string;
   continent: number;
   country: number;
