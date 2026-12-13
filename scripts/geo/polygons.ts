@@ -10,7 +10,7 @@ export function signedArea(r: Ring): number {
   return a / 2;
 }
 
-function inside(p: Pt, r: Ring): boolean {
+export function inside(p: Pt, r: Ring): boolean {
   let c = false;
   for (let i = 0, j = r.length - 1; i < r.length; j = i++) {
     const [xi, yi] = r[i], [xj, yj] = r[j];

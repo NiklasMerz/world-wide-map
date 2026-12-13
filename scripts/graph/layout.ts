@@ -182,14 +182,27 @@ for (const k of countries) {
  */
 function arrange(keys: string[], radius: (k: string) => number, links: Map<string, number>, seedPos: (k: string) => P | undefined, gap: number, ringR: number): Map<string, P> {
   const known = new Map(keys.flatMap((k) => (seedPos(k) ? [[k, seedPos(k)!] as [string, P]] : [])));
-  // something that moved here from elsewhere (a country now on another continent) is far from
-  // the rest; place it like a newcomer
-  if (known.size > 1)
-    for (const [k, p] of [...known]) {
-      const others = [...known].filter(([o]) => o !== k);
-      const touching = others.some(([o, q]) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= radius(k) + radius(o) + gap * 1.5 + SPACING);
-      if (!touching) known.delete(k);
+  // Things that moved here from elsewhere (countries now on another continent) sit far from the
+  // rest. Only the biggest group of known circles that touch each other keeps its places; the others
+  // are placed like newcomers, or a continent made of three old ones would sprawl across the map.
+  if (known.size > 1) {
+    const touching = (a: string, b: string) => {
+      const [p, q] = [known.get(a)!, known.get(b)!];
+      return Math.hypot(p[0] - q[0], p[1] - q[1]) <= radius(a) + radius(b) + gap * 1.5 + SPACING;
+    };
+    const left = new Set(known.keys());
+    let best: string[] = [], bestArea = -1;
+    while (left.size) {
+      const [start] = left;
+      const group = [start];
+      left.delete(start);
+      for (let i = 0; i < group.length; i++)
+        for (const o of [...left]) if (touching(group[i], o)) { group.push(o); left.delete(o); }
+      const area = group.reduce((s, k) => s + radius(k) ** 2, 0);
+      if (area > bestArea) [best, bestArea] = [group, area];
     }
+    for (const k of [...known.keys()]) if (!best.includes(k)) known.delete(k);
+  }
   let items: { key: string; p: P; r: number }[];
   if (known.size) {
     const near = (k: string): P => {
@@ -199,12 +212,32 @@ function arrange(keys: string[], radius: (k: string) => number, links: Map<strin
         [x, y, w] = [x + p[0] * lw, y + p[1] * lw, w + lw];
       }
       const mid = centroid([...known.values()]);
-      const jitter = ring(k, radius(k));
-      return w ? [x / w + jitter[0], y / w + jitter[1]] : [mid[0] + ring(k, ringR)[0], mid[1] + ring(k, ringR)[1]];
+      return w ? [x / w, y / w] : mid;
     };
-    items = keys.map((k) => ({ key: k, p: [...(known.get(k) ?? near(k))] as P, r: radius(k) }));
-    // newcomers already start next to what they link to; pulling them to the middle would plough
-    // through the rest, so only push overlaps apart, mostly moving the newcomers
+    // Each newcomer (biggest first) takes the free spot nearest to what it links to, or to the
+    // middle when it links to nothing here, searching outwards in a spiral. Pushing it into place
+    // instead would either shove the others aside or, without a pull, leave it far out at sea.
+    const placed: { key: string; p: P; r: number }[] = [...known].map(([k, p]) => ({ key: k, p: [...p] as P, r: radius(k) }));
+    const fresh = keys.filter((k) => !known.has(k)).sort((a, b) => radius(b) - radius(a) || a.localeCompare(b));
+    for (const k of fresh) {
+      const target = near(k), r = radius(k);
+      const free = (p: P) => placed.every((o) => Math.hypot(p[0] - o.p[0], p[1] - o.p[1]) >= o.r + r + gap);
+      const step = Math.max(1, (r + gap) / 6);
+      const turn = ring(k, 1); // where on each circle to start, from the key
+      let spot: P = target;
+      search: for (let d = 0; ; d += step) {
+        const n = d === 0 ? 1 : Math.max(8, Math.ceil((2 * Math.PI * d) / step));
+        for (let i = 0; i < n; i++) {
+          const a = Math.atan2(turn[1], turn[0]) + (2 * Math.PI * i) / n;
+          const p: P = [target[0] + d * Math.cos(a), target[1] + d * Math.sin(a)];
+          if (free(p)) { spot = p; break search; }
+        }
+      }
+      placed.push({ key: k, p: spot, r });
+    }
+    const at = new Map(placed.map((i) => [i.key, i.p]));
+    items = keys.map((k) => ({ key: k, p: at.get(k)!, r: radius(k) }));
+    // the newcomers fit; only push apart known circles that grew into each other
     pack(items, gap, 0, new Set(known.keys()));
   } else {
     const pos = force(keys, links, (k) => ring(k, ringR), (k) => radius(k) / SPACING);

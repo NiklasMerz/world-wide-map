@@ -67,7 +67,8 @@ A single force layout over everything leaves countries interleaved: a spec pulle
 
 - A country whose places were all in the seed keeps them exactly where they were.
 - A country with new places is laid out again, starting from the old positions.
-- Countries and continents start at their old positions; new ones start next to what they link to most. Overlaps are then pushed apart, without pulling everything together again.
+- Countries and continents stay at their old positions. Of those that touch each other, only the biggest connected group counts as known, so countries gathered from several old continents don't stretch their new one across the map.
+- New ones (and the rest) take the free spot nearest to what they link to most, or to the middle, found by searching outwards in a spiral. They never push known ones aside; known ones only push each other apart when one grew.
 
 So an unchanged graph gives exactly the same map. A new spec reshapes only its own country, and only nudges its neighbours. CI keeps its own copy of the seed between runs, and the committed file is the fallback.
 

@@ -4,7 +4,7 @@ import { Delaunay } from 'd3-delaunay';
 import { contours } from 'd3-contour';
 import { createNoise2D } from 'simplex-noise';
 import { BUILD, OUT, readJson, rng, writeJson } from '../lib/util.ts';
-import { mergeCells, type Pt, type Ring } from './polygons.ts';
+import { inside, mergeCells, type Pt, type Ring } from './polygons.ts';
 import type { Graph, GraphNode } from '../lib/types.ts';
 
 const W = 1000; // world width in abstract units
@@ -68,6 +68,25 @@ for (let i = 0; i < pts.length; i++) {
   if (!cell) continue;
   (byCountry.get(node.country!) ?? byCountry.set(node.country!, []).get(node.country!)!).push(cell);
   (byContinent.get(node.continent!) ?? byContinent.set(node.continent!, []).get(node.continent!)!).push(cell);
+}
+
+// A filler cell can touch the rest of its country at a corner only and end up a speck of land of
+// its own. Drop every piece of a country that has none of its places in it.
+{
+  const placesOf = new Map<number, Pt[]>();
+  for (const n of nodes) (placesOf.get(n.country!) ?? placesOf.set(n.country!, []).get(n.country!)!).push([n.x!, n.y!]);
+  const specks = new Set<Ring>();
+  for (const [id, cells] of byCountry) {
+    const polys = mergeCells(cells);
+    if (polys.length < 2) continue;
+    const empty = polys.filter((p) => !placesOf.get(id)!.some((q) => inside(q, p[0])));
+    if (empty.length === polys.length) continue;
+    for (const c of cells) {
+      const mid: Pt = [c.reduce((s, q) => s + q[0], 0) / c.length, c.reduce((s, q) => s + q[1], 0) / c.length];
+      if (empty.some((p) => inside(mid, p[0]))) specks.add(c);
+    }
+  }
+  for (const m of [byCountry, byContinent]) for (const [id, cells] of m) m.set(id, cells.filter((c) => !specks.has(c)));
 }
 
 const fc = (features: any[]) => ({ type: 'FeatureCollection', features });
