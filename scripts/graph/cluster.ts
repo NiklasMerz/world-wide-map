@@ -10,7 +10,7 @@ import UndirectedGraph from 'graphology';
 import louvain from 'graphology-communities-louvain';
 import { BUILD, readJson, rng, writeJson } from '../lib/util.ts';
 import { loadFixedContinents, loadNameOverrides } from '../lib/overrides.ts';
-import { nameClusters, type ClusterName, type ClusterToName } from './names.ts';
+import { continentName, nameClusters, type ClusterName, type ClusterToName } from './names.ts';
 import type { Continent, Country, Graph, GraphNode } from '../lib/types.ts';
 
 const SEED = 42;
@@ -199,7 +199,14 @@ const continents: Continent[] = ordered.map((members, ci) => {
   for (const m of members) m.continent = ci;
   // a continent with one country (every island) goes by that country's name
   const only = countryParts[ci].length === 1 && ci !== archipelago && !fixedAt.has(ci) ? countries.find((k) => k.continent === ci)! : undefined;
-  const fallback = only ? { name: only.name, source: only.nameSource } : continentNames[ci];
+  // otherwise its own theme if strong, else its central country and the theme or next country
+  const size = (k: Country) => flat[k.id].members.length;
+  const own = countries
+    .filter((k) => k.continent === ci)
+    .sort((a, b) => Number(flat[b.id].members.some((m) => m.id === anchor)) - Number(flat[a.id].members.some((m) => m.id === anchor)) || size(b) - size(a) || a.id - b.id);
+  const fallback = only
+    ? { name: only.name, source: only.nameSource }
+    : ci === archipelago || fixedAt.has(ci) ? continentNames[ci] : continentName(continentNames[ci], own);
   const { name, source } = override('continents', anchor, fallback);
   return { id: ci, island: members.length < 3, archipelago: ci === archipelago || undefined, anchor, name, nameSource: source, subtitle: subtitleOf(members) };
 });

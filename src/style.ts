@@ -210,22 +210,6 @@ export function mapStyle(base: string): StyleSpecification {
         paint: { 'text-color': C.inkText, 'text-halo-color': C.halo, 'text-halo-width': 1.6 },
       },
       {
-        id: 'continent-labels',
-        type: 'symbol',
-        source: 'labels',
-        filter: ['all', ['==', ['get', 'kind'], 'continent'], ['>', ['get', 'countries'], 1]],
-        maxzoom: 4.9,
-        layout: {
-          'text-field': ['get', 'name'],
-          'text-font': FONT_ITALIC,
-          'text-size': ['interpolate', ['linear'], ['zoom'], 1, ['interpolate', ['linear'], ['get', 'size'], 20, 10, 150, 13], 4.5, ['interpolate', ['linear'], ['get', 'size'], 20, 16, 150, 22]],
-          'text-letter-spacing': 0.06,
-          'text-max-width': 10,
-          'symbol-sort-key': ['-', ['get', 'size']],
-        },
-        paint: { 'text-color': C.ink, 'text-halo-color': C.halo, 'text-halo-width': 2 },
-      },
-      {
         id: 'island-labels',
         type: 'symbol',
         source: 'labels',
@@ -239,6 +223,27 @@ export function mapStyle(base: string): StyleSpecification {
           'symbol-sort-key': ['-', ['get', 'size']],
         },
         paint: { 'text-color': C.ink, 'text-halo-color': C.halo, 'text-halo-width': 1.8 },
+      },
+      // after the islands: MapLibre places the upper layer's labels first, so a continent's name
+      // wins over an islet's
+      {
+        id: 'continent-labels',
+        type: 'symbol',
+        source: 'labels',
+        filter: ['all', ['==', ['get', 'kind'], 'continent'], ['>', ['get', 'countries'], 1]],
+        maxzoom: 4.9,
+        layout: {
+          'text-field': ['get', 'name'],
+          'text-font': FONT_ITALIC,
+          'text-size': ['interpolate', ['linear'], ['zoom'], 1, ['interpolate', ['linear'], ['get', 'size'], 20, 10, 150, 13], 4.5, ['interpolate', ['linear'], ['get', 'size'], 20, 16, 150, 22]],
+          'text-letter-spacing': 0.06,
+          'text-max-width': 8,
+          // when the middle is taken, a little above or below rather than no name at all
+          'text-variable-anchor': ['center', 'top', 'bottom'],
+          'text-radial-offset': 0.8,
+          'symbol-sort-key': ['-', ['get', 'size']],
+        },
+        paint: { 'text-color': C.ink, 'text-halo-color': C.halo, 'text-halo-width': 2 },
       },
       // The selected place always shows, whatever the label collisions or zoom say
       {

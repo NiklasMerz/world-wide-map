@@ -68,7 +68,7 @@ export interface Graph {
   countries?: Country[];
 }
 
-export type NameSource = 'theme' | 'hub' | 'override';
+export type NameSource = 'theme' | 'hub' | 'countries' | 'override';
 
 export interface Continent {
   id: number;

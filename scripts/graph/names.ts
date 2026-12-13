@@ -8,10 +8,13 @@
  *   2. Hubs: when no word is shared by enough members, the cluster is named for the specs everything
  *      in it links to, its most connected members: "Fetch & URL".
  *   3. Duplicates get the hub added: three WebXR countries → "WebXR", "WebXR Layers", …
+ *
+ * A continent is broader than its title words: unless a theme is strong ("CSS", "WebGL"), it is
+ * named for its central country and the theme or next country: "SPARQL & WoT", "TC39 & WebAssembly".
  */
 import type { GraphNode } from '../lib/types.ts';
 
-export type NameSource = 'theme' | 'hub' | 'override';
+export type NameSource = 'theme' | 'hub' | 'countries' | 'override';
 
 export interface ClusterToName {
   members: GraphNode[];
@@ -24,6 +27,8 @@ export interface ClusterToName {
 export interface ClusterName {
   name: string;
   source: NameSource;
+  /** for a theme: the share of members whose titles contain it */
+  cover?: number;
 }
 
 const STOP = new Set(
@@ -61,13 +66,20 @@ export function termsOf(title: string): string[] {
 // "Credentials" and "Credential", "Events" and "Event" are one term
 const keyOf = (t: string) => t.toLowerCase().replace(/(?<=\w\w)s\b/g, '');
 
-/** A spec's name as a place name: "Cookies: HTTP State Management Mechanism" → "Cookies", "Fullscreen API" → "Fullscreen". */
+// what a spec title ends with that says nothing about its topic
+const TAIL = new Set('api module specification protocol application format data compressed mechanism'.split(' '));
+
+/**
+ * A spec's name as a place name: "Cookies: HTTP State Management Mechanism" → "Cookies",
+ * "Fullscreen API" → "Fullscreen", "Open Screen Application Protocol" → "Open Screen".
+ */
 export function shortName(n: Pick<GraphNode, 'label' | 'type'>): string {
   let s = cleanTitle(n);
   if (n.type === 'group') s = s.replace(/\s+(Working|Community|Interest|Business) Group$|\s+Workstream$|\s+Task Force$/, '');
   if (s.includes(':') && s.indexOf(':') > 2) s = s.slice(0, s.indexOf(':'));
-  s = s.replace(/^The\s+/, '').replace(/\s+(API|Module|Specification)$/, '').trim();
-  return s;
+  const words = s.replace(/^The\s+/, '').trim().split(/\s+/);
+  while (words.length > 1 && TAIL.has(words[words.length - 1].toLowerCase())) words.pop();
+  return words.join(' ');
 }
 
 interface Term { key: string; form: string; n: number; weight: number; who: Set<string> }
@@ -101,6 +113,34 @@ function termTable(c: ClusterToName): Map<string, Term> {
 function joinHubs(a: string, b: string) {
   const [wa, wb] = [a.split(' '), b.split(' ')];
   return wa.length > 1 && wb.length > 1 && wa[0] === wb[0] ? `${a} & ${wb.slice(1).join(' ')}` : `${a} & ${b}`;
+}
+
+/** A theme in at least this share of a continent's titles names it; weaker ones only help. */
+export const STRONG_THEME = 0.3;
+const MAX_CONTINENT_NAME = 32;
+
+/**
+ * A continent's name from its countries, unless its own theme is strong. `countries` must come
+ * central first (the one holding the continent's most connected spec), then by size.
+ * "SPARQL" (in 23% of titles) on a continent of SPARQL, WoT, SHACL… → "SPARQL & WoT";
+ * "Agents" (14%) on one of RDF, Agentic Integrity, … → "RDF & Agents".
+ */
+export function continentName(theme: ClusterName, countries: { name: string }[]): ClusterName {
+  if (theme.source === 'theme' && (theme.cover ?? 0) >= STRONG_THEME) return theme;
+  if (!countries.length) return theme;
+  // a country called "Fetch & URL" stands for its first topic: "Fetch"
+  const short = (name: string) => name.split(' & ')[0];
+  const words = (name: string) => name.split(/[\s&]+/).filter(Boolean).map(keyOf);
+  const overlap = (a: string, b: string) => words(a).some((w) => words(b).includes(w));
+  // by priority: the central country, the theme, the other countries by size
+  const parts = [short(countries[0].name), ...(theme.source === 'theme' ? theme.name.split(' & ') : []), ...countries.slice(1).map((k) => short(k.name))];
+  // the first pair that is short enough, so a long first name doesn't leave the second out
+  for (let i = 0; i < parts.length; i++)
+    for (let j = i + 1; j < parts.length; j++) {
+      const name = `${parts[i]} & ${parts[j]}`;
+      if (!overlap(parts[i], parts[j]) && name.length <= MAX_CONTINENT_NAME) return { name, source: 'countries' };
+    }
+  return { name: parts[0], source: 'countries' };
 }
 
 export interface NameOptions {
@@ -153,7 +193,10 @@ export function nameClusters(clusters: ClusterToName[], { minCover }: NameOption
       }
       pick.push(best);
     }
-    if (pick.length) return { name: pick.map((p) => p.form).join(' & '), source: 'theme' };
+    if (pick.length) {
+      const who = new Set(pick.flatMap((p) => [...p.who]));
+      return { name: pick.map((p) => p.form).join(' & '), source: 'theme', cover: who.size / size };
+    }
     const [h1, h2] = c.hubs;
     if (!h1) return { name: 'Unnamed', source: 'hub' };
     const one = shortName(h1.node);

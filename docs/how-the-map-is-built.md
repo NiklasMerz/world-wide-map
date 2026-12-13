@@ -44,10 +44,14 @@ The same graph always gives the same clusters.
 A country is the area where a set of specs comes together, and it is named for what they share:
 
 1. **Theme:** the words and two-word phrases common in the titles of its specs and groups, and rare elsewhere (tf-idf, with "Module", "Level 3", "API", "Working Group" and similar filler removed). For a country, a word must also be rare among the other countries of its continent, so not every CSS country is called "CSS". A word must appear in at least a quarter of the members (an eighth for continents). A phrase wins over its words when it is nearly as common ("Second Screen", not "Screen"), and a second theme is added when it is nearly as strong and covers other members ("SPARQL & RDF").
-2. **Hubs:** when no word is shared widely enough, the name comes from the one or two members everything else links to most ("HTML & Web IDL", "TC39").
+2. **Hubs:** when no word is shared widely enough, the name comes from the one or two members everything else links to most ("HTML & Web IDL", "TC39"). Spec names lose their generic tails: "Open Screen Application Protocol" is "Open Screen".
 3. **No duplicates:** when two countries end up with the same name, the bigger keeps it and the other takes its hub's name.
 
-A continent with only one country, and every island, goes by that country's name. The panel says which rule named a country. Names can be replaced by hand in `data/overrides/names.yaml`.
+A continent with only one country, and every island, goes by that country's name.
+
+A bigger continent mixes several topics, so one word rarely fits it. It keeps its theme only when that is in at least 30% of its titles (`STRONG_THEME`): "CSS", "WebGL", "Capture & WebRTC". Otherwise it is named for its countries (`continentName`): the central country (the one holding the continent's most connected spec), then its theme, then the other countries by size, taking the first pair that fits in 32 characters. A country "Fetch & URL" counts as "Fetch". So "SPARQL" (in 23% of the titles) becomes "SPARQL & WoT", and the continent whose most connected spec is CDDL is "Open Screen & Color on the Web".
+
+The panel says which rule named a country. Names can be replaced by hand in `data/overrides/names.yaml`.
 
 ## 3. Positions
 

@@ -8,6 +8,7 @@ const groupTypeLabel = { wg: 'Working group', ig: 'Interest group', cg: 'Communi
 const nameNote = {
   theme: 'Named for the words its titles have in common.',
   hub: 'Named for the specs everything in it links to most.',
+  countries: 'Named for its central country, and for the topic or country next in line.',
   override: 'Name chosen by hand in <code>data/overrides/names.yaml</code>.',
 } as const;
 
